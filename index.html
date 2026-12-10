@@ -49,6 +49,10 @@
     .text-accent { color: var(--brand-accent); }
     .text-on-accent { color: var(--brand-accent-text); }
 
+    /* Ocultar barra de rolagem mantendo funcionalidade se necessário */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
@@ -77,10 +81,10 @@
     .animate-modal-in { animation: modalSpringIn 0.38s cubic-bezier(0.34, 1.45, 0.64, 1) forwards; }
 
     @keyframes stepSlideIn {
-      0% { opacity: 0; transform: translateX(14px); }
-      100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-step-in { animation: stepSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-step-in { animation: stepSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes backdropFadeIn {
       0% { opacity: 0; }
@@ -95,7 +99,6 @@
         background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Micro-interação de brilho nos botões principais */
     .btn-shine {
       position: relative;
       overflow: hidden;
@@ -114,7 +117,6 @@
       left: 140%;
     }
 
-    /* Card arejado com animações e spotlight suave */
     .kb-card {
       position: relative;
       overflow: hidden;
@@ -304,9 +306,9 @@
           </div>
         </div>
 
-        <!-- Seletor de Produto -->
+        <!-- Seletor de Produto (Sem barra de rolagem horizontal) -->
         <div class="mt-5 pt-4 border-t border-white/15">
-          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/20 p-1 rounded-2xl overflow-x-auto max-w-full">
+          <div id="productTabsContainer" class="relative inline-flex flex-wrap sm:flex-nowrap items-center bg-black/20 p-1 rounded-2xl no-scrollbar max-w-full">
             <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent pointer-events-none"></div>
 
             <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer">
@@ -335,19 +337,54 @@
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8">
-      <!-- Barra de Busca e Filtros -->
+      <!-- Barra de Busca e Filtros 100% Customizados (Zero <select> nativo) -->
       <div class="flex flex-col lg:flex-row gap-3 mb-6">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
           <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Buscar artigo... (atalho: /)" class="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-200 bg-white focus:border-brand outline-none text-sm transition" />
         </div>
 
-        <select id="categoryFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
-        <select id="scopeFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
-        <select id="tagFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
-        <select id="modalityFilter" onchange="renderArticles(false)" class="hidden px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
+        <!-- Dropdown Customizado: Filtro Categoria -->
+        <div class="custom-select-wrapper relative" id="wrap-categoryFilter">
+          <input type="hidden" id="categoryFilter" value="all" />
+          <button type="button" onclick="toggleCustomSelect('categoryFilter')" class="w-full lg:w-48 px-4 py-3 rounded-2xl border border-gray-200 hover:border-brand bg-white text-xs sm:text-sm font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+            <span id="label-categoryFilter" class="truncate">Categoria: Todas</span>
+            <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="menu-categoryFilter" class="cs-menu hidden absolute left-0 right-0 lg:w-56 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-30 max-h-60 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+        </div>
 
-        <button type="button" id="favFilterBtn" onclick="toggleFavFilter()" class="px-4 py-3 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm font-semibold text-gray-600 hover:border-brand transition cursor-pointer">
+        <!-- Dropdown Customizado: Filtro Escopo -->
+        <div class="custom-select-wrapper relative" id="wrap-scopeFilter">
+          <input type="hidden" id="scopeFilter" value="all" />
+          <button type="button" onclick="toggleCustomSelect('scopeFilter')" class="w-full lg:w-44 px-4 py-3 rounded-2xl border border-gray-200 hover:border-brand bg-white text-xs sm:text-sm font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+            <span id="label-scopeFilter" class="truncate">Escopo: Todos</span>
+            <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="menu-scopeFilter" class="cs-menu hidden absolute left-0 right-0 lg:w-52 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-30 max-h-60 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+        </div>
+
+        <!-- Dropdown Customizado: Filtro Tag -->
+        <div class="custom-select-wrapper relative" id="wrap-tagFilter">
+          <input type="hidden" id="tagFilter" value="all" />
+          <button type="button" onclick="toggleCustomSelect('tagFilter')" class="w-full lg:w-40 px-4 py-3 rounded-2xl border border-gray-200 hover:border-brand bg-white text-xs sm:text-sm font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+            <span id="label-tagFilter" class="truncate">Tag: Todas</span>
+            <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="menu-tagFilter" class="cs-menu hidden absolute left-0 right-0 lg:w-48 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-30 max-h-60 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+        </div>
+
+        <!-- Dropdown Customizado: Filtro Modalidade -->
+        <div class="custom-select-wrapper relative hidden" id="wrap-modalityFilter">
+          <input type="hidden" id="modalityFilter" value="all" />
+          <button type="button" onclick="toggleCustomSelect('modalityFilter')" class="w-full lg:w-48 px-4 py-3 rounded-2xl border border-gray-200 hover:border-brand bg-white text-xs sm:text-sm font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+            <span id="label-modalityFilter" class="truncate">Modalidade: Todas</span>
+            <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="menu-modalityFilter" class="cs-menu hidden absolute left-0 right-0 lg:w-56 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-30 max-h-60 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+        </div>
+
+        <button type="button" id="favFilterBtn" onclick="toggleFavFilter()" class="px-4 py-3 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm font-semibold text-gray-600 hover:border-brand transition cursor-pointer shrink-0">
           ★ Favoritos
         </button>
       </div>
@@ -370,11 +407,10 @@
   </div>
 
   <!-- =====================================================================
-       MODAL EDITOR EM 2 ETAPAS (1. DADOS DO ARTIGO -> 2. CHECKLIST)
+       MODAL EDITOR EM 2 ETAPAS (100% SELETORES CUSTOMIZADOS)
        ===================================================================== -->
   <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 sm:p-6 animate-backdrop">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
-      <!-- Cabeçalho com Indicador de Etapa -->
       <div class="bg-brand theme-transition text-white px-7 py-5 flex items-center justify-between shrink-0">
         <div>
           <span id="modalProductLabel" class="text-xs font-bold uppercase tracking-wider text-accent block mb-0.5">Espresso • Etapa 1 de 2</span>
@@ -395,45 +431,77 @@
               <label class="block text-xs font-bold text-gray-600 mb-1.5">Título *</label>
               <input type="text" id="artTitle" required placeholder="Ex: Como desativar usuários em massa" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
             </div>
-            <div>
+
+            <!-- Seletor Customizado de Produto com Ícone Oficial -->
+            <div class="custom-select-wrapper relative" id="wrap-artProduct">
               <label class="block text-xs font-bold text-gray-600 mb-1.5">Produto *</label>
-              <select id="artProduct" onchange="selectFormProduct(this.value, false)" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 bg-white outline-none focus:border-brand">
-                <option value="espresso">Espresso</option>
-                <option value="sankhya_despesas">Sankhya Despesas</option>
-                <option value="sankhya_beneficios">Sankhya Benefícios</option>
-              </select>
+              <input type="hidden" id="artProduct" value="espresso" />
+              <button type="button" onclick="toggleCustomSelect('artProduct')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-semibold text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span class="flex items-center gap-2 truncate">
+                  <span id="prodDropIconWrap" class="w-6 h-6 rounded-lg bg-[#360072] flex items-center justify-center p-1 shrink-0 transition-colors">
+                    <img id="prodDropIcon" src="./logo-espresso.png?v=3" alt="" class="w-full h-full object-contain" />
+                  </span>
+                  <span id="label-artProduct" class="truncate">Espresso</span>
+                </span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="menu-artProduct" class="cs-menu hidden absolute right-0 sm:left-0 w-56 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 space-y-1 animate-step-in"></div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <!-- Categoria Customizada -->
+            <div class="custom-select-wrapper relative" id="wrap-artCategory">
               <label class="block text-xs font-bold text-gray-600 mb-1.5">Categoria *</label>
-              <select id="artCategory" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1.5">Escopo *</label>
-              <select id="artScope" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1.5">Analista Responsável *</label>
-              <select id="artAuthor" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
-            </div>
-
-            <!-- Caixinha suspensa de Tags -->
-            <div class="relative" id="tagsDropdownContainer">
-              <label class="block text-xs font-bold text-gray-600 mb-1.5">Tags</label>
-              <button type="button" onclick="toggleTagsDropdown()" id="tagsDropdownBtn" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 flex items-center justify-between outline-none focus:border-brand cursor-pointer">
-                <span id="tagsDropdownLabel" class="truncate text-gray-400">Selecionar tags...</span>
-                <svg class="w-4 h-4 text-gray-400 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <input type="hidden" id="artCategory" />
+              <button type="button" onclick="toggleCustomSelect('artCategory')" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-medium text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span id="label-artCategory" class="truncate">Selecionar...</span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
-              <div id="tagsDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-xl p-2.5 z-30 max-h-48 overflow-y-auto custom-scroll space-y-1"></div>
+              <div id="menu-artCategory" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 max-h-52 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
             </div>
 
-            <div id="artModalityWrapper" class="hidden sm:col-span-2">
+            <!-- Escopo Customizado -->
+            <div class="custom-select-wrapper relative" id="wrap-artScope">
+              <label class="block text-xs font-bold text-gray-600 mb-1.5">Escopo *</label>
+              <input type="hidden" id="artScope" />
+              <button type="button" onclick="toggleCustomSelect('artScope')" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-medium text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span id="label-artScope" class="truncate">Selecionar...</span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="menu-artScope" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 max-h-52 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+            </div>
+
+            <!-- Analista Customizado -->
+            <div class="custom-select-wrapper relative" id="wrap-artAuthor">
+              <label class="block text-xs font-bold text-gray-600 mb-1.5">Analista Responsável *</label>
+              <input type="hidden" id="artAuthor" />
+              <button type="button" onclick="toggleCustomSelect('artAuthor')" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-medium text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span id="label-artAuthor" class="truncate">Selecionar...</span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="menu-artAuthor" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 max-h-52 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+            </div>
+
+            <!-- Tags Multi-Seleção Customizada -->
+            <div class="custom-select-wrapper relative" id="wrap-artTags">
+              <label class="block text-xs font-bold text-gray-600 mb-1.5">Tags</label>
+              <button type="button" onclick="toggleCustomSelect('artTags')" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-medium text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span id="tagsDropdownLabel" class="truncate text-gray-400">Selecionar tags...</span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="menu-artTags" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-40 max-h-52 overflow-y-auto custom-scroll space-y-1 animate-step-in"></div>
+            </div>
+
+            <!-- Modalidade Customizada -->
+            <div class="custom-select-wrapper relative hidden sm:col-span-2" id="wrap-artModality">
               <label class="block text-xs font-bold text-gray-600 mb-1.5">Modalidade</label>
-              <select id="artModality" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
+              <input type="hidden" id="artModality" value="Geral" />
+              <button type="button" onclick="toggleCustomSelect('artModality')" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 hover:border-brand bg-white text-sm font-medium text-gray-800 flex items-center justify-between transition cursor-pointer">
+                <span id="label-artModality" class="truncate">Geral</span>
+                <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="menu-artModality" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 max-h-52 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
             </div>
           </div>
 
@@ -454,7 +522,7 @@
             <div id="inlineImagesManager" class="hidden mt-2.5 space-y-2"></div>
           </div>
 
-          <!-- Opção de ativar Resposta ao Cliente apenas quando fizer sentido para este artigo -->
+          <!-- Resposta ao Cliente opcional -->
           <div class="p-4 rounded-2xl border border-gray-200/90 bg-gray-50/70 space-y-3">
             <label class="flex items-center justify-between cursor-pointer select-none">
               <div>
@@ -486,26 +554,28 @@
           <div id="attachmentsListEditor" class="hidden grid grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- ETAPA 2: CONSTRUTOR DE CHECKLIST PELO ANALISTA -->
+        <!-- ETAPA 2: CONSTRUTOR DE CHECKLIST -->
         <div id="editorStep2" class="hidden p-7 space-y-5 overflow-y-auto custom-scroll flex-1 animate-step-in">
           <div>
             <h4 class="text-base font-bold text-gray-900">Checklist de Execução (Opcional)</h4>
             <p class="text-xs text-gray-500 mt-1 leading-relaxed">
-              Crie os itens que o analista deverá conferir durante o atendimento (etapas, quantidades, validações). Se não precisar de checklist neste artigo, basta clicar em <strong>Pular e Salvar Artigo</strong>.
+              Crie os itens que o analista deverá conferir durante o atendimento (etapas, quantidades, validações). Se não precisar de checklist neste artigo, clique em <strong>Pular e Salvar Artigo</strong>.
             </p>
           </div>
 
-          <!-- Adicionar novo item no checklist -->
           <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
+              <!-- Seletor Customizado: Tipo do Item de Checklist -->
+              <div class="custom-select-wrapper relative" id="wrap-chkNewType">
                 <label class="block text-xs font-bold text-gray-600 mb-1">Tipo do Item</label>
-                <select id="chkNewType" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand">
-                  <option value="Verificação">Verificação / Passo</option>
-                  <option value="Quantidade">Quantidade / Conferência</option>
-                  <option value="Atenção">Ponto de Atenção</option>
-                </select>
+                <input type="hidden" id="chkNewType" value="Verificação / Passo" />
+                <button type="button" onclick="toggleCustomSelect('chkNewType')" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 hover:border-brand bg-white text-xs font-semibold text-gray-800 flex items-center justify-between transition cursor-pointer">
+                  <span id="label-chkNewType" class="truncate">Verificação / Passo</span>
+                  <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="menu-chkNewType" class="cs-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 space-y-0.5 animate-step-in"></div>
               </div>
+
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-gray-600 mb-1">Descrição do Item</label>
                 <div class="flex gap-2">
@@ -518,11 +588,10 @@
             </div>
           </div>
 
-          <!-- Lista de itens adicionados ao checklist -->
           <div id="checklistBuilderList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Rodapé Dinâmico das 2 Etapas -->
+        <!-- Rodapé Dinâmico -->
         <div class="px-7 py-4 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0">
           <div>
             <button type="button" id="editorBackBtn" onclick="goToEditorStep(1)" class="hidden px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-200/60 transition cursor-pointer">
@@ -534,13 +603,11 @@
           </div>
 
           <div class="flex items-center gap-2.5">
-            <!-- Botão Próximo na Etapa 1 -->
             <button type="button" id="editorNextBtn" onclick="goToEditorStep(2)" class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold bg-brand hover:bg-brand-dark text-white transition cursor-pointer">
               <span>Próximo</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
 
-            <!-- Botão Pular ou Salvar Artigo na Etapa 2 -->
             <button type="submit" id="saveArticleBtn" class="hidden btn-shine px-6 py-2.5 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent transition cursor-pointer">
               Pular e Salvar Artigo
             </button>
@@ -551,11 +618,10 @@
   </div>
 
   <!-- =====================================================================
-       MODAL CENTRALIZADO DE LEITURA (BARRA STICKY NO CHECKLIST)
+       MODAL CENTRALIZADO DE LEITURA
        ===================================================================== -->
   <div id="viewModal" onclick="closeViewModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 sm:p-6 animate-backdrop">
     <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
-      <!-- Barra Superior -->
       <div class="px-7 py-4 border-b border-gray-100 flex items-center justify-between gap-3 shrink-0 bg-white">
         <div id="viewBadges" class="flex flex-wrap items-center gap-2"></div>
 
@@ -575,7 +641,6 @@
         </div>
       </div>
 
-      <!-- Cabeçalho Editorial + Abas -->
       <div class="px-7 sm:px-9 pt-6 pb-0 border-b border-gray-100 shrink-0">
         <h2 id="viewTitle" class="text-xl sm:text-2xl font-extrabold text-gray-900 leading-snug"></h2>
         <p id="viewMeta" class="text-xs text-gray-400 mt-2"></p>
@@ -598,7 +663,6 @@
         </div>
       </div>
 
-      <!-- Corpo Rolável -->
       <div id="viewScrollBody" class="flex-1 px-7 sm:px-9 py-7 overflow-y-auto custom-scroll relative">
         <!-- Aba 1: Artigo -->
         <div id="viewPaneFull" class="space-y-7 animate-step-in">
@@ -640,7 +704,7 @@
           <div id="checklistItemsContainer" class="space-y-3 pb-4"></div>
         </div>
 
-        <!-- Aba 3: Resposta ao Cliente (exibida apenas quando ativada no artigo) -->
+        <!-- Aba 3: Resposta ao Cliente -->
         <div id="viewPaneReply" class="hidden space-y-4 animate-step-in">
           <div class="flex items-center justify-between">
             <div>
@@ -654,18 +718,31 @@
           <textarea id="customerReplyBox" rows="10" readonly class="w-full p-4 rounded-2xl border border-gray-200 bg-gray-50 text-sm text-gray-800 leading-relaxed outline-none cursor-default select-all"></textarea>
         </div>
 
-        <!-- Aba 4: Discussão Interna -->
+        <!-- Aba 4: Discussão Interna (Seletores 100% Customizados) -->
         <div id="viewPaneThread" class="hidden space-y-5 animate-step-in">
           <div id="threadMessagesList" class="space-y-3"></div>
 
           <form onsubmit="postThreadComment(event)" class="pt-4 border-t border-gray-100 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select id="threadAuthorSelect" required class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-700 outline-none focus:border-brand"></select>
-              <select id="threadTypeSelect" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-700 outline-none focus:border-brand">
-                <option value="Complemento">Complemento</option>
-                <option value="Dúvida">Dúvida</option>
-                <option value="Atualização">Atualização</option>
-              </select>
+              <!-- Seletor Customizado: Colaborador -->
+              <div class="custom-select-wrapper relative" id="wrap-threadAuthor">
+                <input type="hidden" id="threadAuthor" />
+                <button type="button" onclick="toggleCustomSelect('threadAuthor')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 hover:border-brand bg-white text-xs font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+                  <span id="label-threadAuthor" class="truncate">Colaborador</span>
+                  <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="menu-threadAuthor" class="cs-menu hidden absolute bottom-full mb-1.5 left-0 right-0 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 max-h-44 overflow-y-auto custom-scroll space-y-0.5 animate-step-in"></div>
+              </div>
+
+              <!-- Seletor Customizado: Tipo de Interação -->
+              <div class="custom-select-wrapper relative" id="wrap-threadType">
+                <input type="hidden" id="threadType" value="Complemento" />
+                <button type="button" onclick="toggleCustomSelect('threadType')" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 hover:border-brand bg-white text-xs font-semibold text-gray-700 flex items-center justify-between transition cursor-pointer">
+                  <span id="label-threadType" class="truncate">Complemento</span>
+                  <svg class="cs-chev w-4 h-4 text-gray-400 shrink-0 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="menu-threadType" class="cs-menu hidden absolute bottom-full mb-1.5 left-0 right-0 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-1.5 z-40 space-y-0.5 animate-step-in"></div>
+              </div>
             </div>
             <div class="flex gap-2.5">
               <input type="text" id="threadCommentInput" required placeholder="Adicionar comentário ou dúvida..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
@@ -677,7 +754,6 @@
         </div>
       </div>
 
-      <!-- Rodapé -->
       <div class="px-7 py-4 bg-gray-50/70 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0">
         <button type="button" id="helpfulBtn" onclick="toggleArticleHelpful()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">
           <span id="helpfulBtnText">Útil (0)</span>
@@ -794,7 +870,80 @@
   </div>
 
   <script>
-    // ================= BLOQUEIO DE SCROLL DE FUNDO QUANDO MODAL ESTIVER ABERTO =================
+    // ================= MOTOR UNIVERSAL DE DROPDOWNS CUSTOMIZADOS =================
+    function closeAllCustomSelects(exceptId = null) {
+      document.querySelectorAll('.custom-select-wrapper').forEach(wrap => {
+        const id = wrap.id.replace('wrap-', '');
+        if (id === exceptId) return;
+        const menu = wrap.querySelector('.cs-menu');
+        const chev = wrap.querySelector('.cs-chev');
+        if (menu) menu.classList.add('hidden');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      });
+    }
+
+    function toggleCustomSelect(id) {
+      const wrap = document.getElementById(`wrap-${id}`);
+      if (!wrap) return;
+      const menu = wrap.querySelector('.cs-menu');
+      const chev = wrap.querySelector('.cs-chev');
+      const isHidden = menu.classList.contains('hidden');
+      closeAllCustomSelects(id);
+      menu.classList.toggle('hidden');
+      if (chev) chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Popula qualquer dropdown customizado de seleção única
+    function buildCustomSelectOptions(id, options, selectedValue, onSelectCallback) {
+      const hiddenInput = document.getElementById(id);
+      const labelEl = document.getElementById(`label-${id}`);
+      const menuEl = document.getElementById(`menu-${id}`);
+      if (!hiddenInput || !menuEl) return;
+
+      const validOpt = options.find(o => o.value === selectedValue) || options[0] || { value: '', label: 'Selecionar...' };
+      hiddenInput.value = validOpt.value;
+      if (labelEl) labelEl.textContent = validOpt.displayLabel || validOpt.label;
+
+      menuEl.innerHTML = options.map(opt => {
+        const isSel = opt.value === validOpt.value;
+        const iconHtml = opt.icon
+          ? `<span class="w-5 h-5 rounded-md ${opt.iconBg || 'bg-gray-100'} flex items-center justify-center p-0.5 shrink-0"><img src="${opt.icon}" class="w-full h-full object-contain" /></span>`
+          : '';
+        return `
+          <button type="button" onclick="handleCustomOptionClick('${id}', '${escapeJsStr(opt.value)}', '${escapeJsStr(opt.displayLabel || opt.label)}')" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${isSel ? 'bg-brand-soft text-brand font-bold' : 'text-gray-700 hover:bg-gray-50'}">
+            <span class="flex items-center gap-2 truncate">${iconHtml}<span class="truncate">${escapeHtml(opt.label)}</span></span>
+            ${isSel ? `<svg class="w-3.5 h-3.5 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      customSelectCallbacks[id] = onSelectCallback;
+      customSelectOptionsStore[id] = options;
+    }
+
+    const customSelectCallbacks = {};
+    const customSelectOptionsStore = {};
+
+    function handleCustomOptionClick(id, val, displayLabel) {
+      closeAllCustomSelects();
+      const opts = customSelectOptionsStore[id] || [];
+      buildCustomSelectOptions(id, opts, val, customSelectCallbacks[id]);
+      if (typeof customSelectCallbacks[id] === 'function') {
+        customSelectCallbacks[id](val, displayLabel);
+      }
+    }
+
+    function escapeJsStr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-wrapper')) {
+        closeAllCustomSelects();
+      }
+    });
+
+    // ================= BLOQUEIO DE SCROLL DE FUNDO =================
     function syncBodyScrollLock() {
       const modalIds = ['articleModal', 'viewModal', 'paramsModal', 'vaultWizardModal', 'lightboxModal'];
       const anyOpen = modalIds.some(id => {
@@ -913,7 +1062,7 @@
 
     let formInlineImages = [];
     let formAttachments = [];
-    let formChecklistItems = []; // [{ id, type, text }]
+    let formChecklistItems = [];
 
     function getActiveConfig(prodId = currentProduct) {
       if (!kbConfigsByProduct[prodId]) {
@@ -928,20 +1077,13 @@
       return cfg;
     }
 
-    document.addEventListener('click', (e) => {
-      const container = document.getElementById('tagsDropdownContainer');
-      const menu = document.getElementById('tagsDropdownMenu');
-      if (container && menu && !container.contains(e.target)) {
-        menu.classList.add('hidden');
-      }
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
           closeLightbox();
           return;
         }
+        closeAllCustomSelects();
         closeArticleModal();
         closeViewModal();
         closeParamsModal();
@@ -994,7 +1136,7 @@
       document.getElementById('brandSubSignature').textContent = prod.subSignature;
 
       populateFilterSelectsForProduct(productId);
-      updateTabSlider();
+      requestAnimationFrame(updateTabSlider);
       renderArticles(animateCards);
     }
 
@@ -1008,7 +1150,8 @@
         if (isSelected) {
           tab.style.color = activeTheme.accentText;
           slider.style.width = `${tab.offsetWidth}px`;
-          slider.style.transform = `translateX(${tab.offsetLeft - 4}px)`;
+          slider.style.height = `${tab.offsetHeight}px`;
+          slider.style.transform = `translate(${tab.offsetLeft - 4}px, ${tab.offsetTop - 4}px)`;
         } else {
           tab.style.color = 'rgba(255, 255, 255, 0.88)';
         }
@@ -1400,26 +1543,39 @@
     function populateFilterSelectsForProduct(prodId) {
       const cfg = getActiveConfig(prodId);
 
-      document.getElementById('categoryFilter').innerHTML =
-        `<option value="all">Categoria: Todas</option>` +
-        cfg.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      buildCustomSelectOptions(
+        'categoryFilter',
+        [{ value: 'all', label: 'Todas as Categorias', displayLabel: 'Categoria: Todas' }, ...cfg.categories.map(c => ({ value: c, label: c, displayLabel: c }))],
+        'all',
+        () => renderArticles(false)
+      );
 
-      document.getElementById('scopeFilter').innerHTML =
-        `<option value="all">Escopo: Todos</option>` +
-        cfg.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      buildCustomSelectOptions(
+        'scopeFilter',
+        [{ value: 'all', label: 'Todos os Escopos', displayLabel: 'Escopo: Todos' }, ...cfg.scopes.map(s => ({ value: s, label: s, displayLabel: s }))],
+        'all',
+        () => renderArticles(false)
+      );
 
-      document.getElementById('tagFilter').innerHTML =
-        `<option value="all">Tag: Todas</option>` +
-        cfg.tags.map(t => `<option value="${escapeHtml(t)}">#${escapeHtml(t)}</option>`).join('');
+      buildCustomSelectOptions(
+        'tagFilter',
+        [{ value: 'all', label: 'Todas as Tags', displayLabel: 'Tag: Todas' }, ...cfg.tags.map(t => ({ value: t, label: `#${t}`, displayLabel: `#${t}` }))],
+        'all',
+        () => renderArticles(false)
+      );
 
-      const modFilter = document.getElementById('modalityFilter');
+      const modWrap = document.getElementById('wrap-modalityFilter');
       if (cfg.modalities && cfg.modalities.length > 0) {
-        modFilter.innerHTML = `<option value="all">Modalidade: Todas</option>` +
-          cfg.modalities.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-        modFilter.classList.remove('hidden');
+        buildCustomSelectOptions(
+          'modalityFilter',
+          [{ value: 'all', label: 'Todas as Modalidades', displayLabel: 'Modalidade: Todas' }, ...cfg.modalities.map(m => ({ value: m, label: m, displayLabel: m }))],
+          'all',
+          () => renderArticles(false)
+        );
+        modWrap.classList.remove('hidden');
       } else {
-        modFilter.classList.add('hidden');
-        modFilter.value = 'all';
+        modWrap.classList.add('hidden');
+        document.getElementById('modalityFilter').value = 'all';
       }
     }
 
@@ -1438,10 +1594,7 @@
 
     function clearAllFilters() {
       document.getElementById('searchInput').value = '';
-      document.getElementById('categoryFilter').value = 'all';
-      document.getElementById('scopeFilter').value = 'all';
-      document.getElementById('tagFilter').value = 'all';
-      document.getElementById('modalityFilter').value = 'all';
+      populateFilterSelectsForProduct(currentProduct);
       if (onlyFavorites) toggleFavFilter();
       else renderArticles(false);
     }
@@ -1515,32 +1668,73 @@
       `;}).join('');
     }
 
-    // ================= EDITOR EM 2 ETAPAS + CHECKLIST CUSTOMIZADO =================
+    // ================= EDITOR EM 2 ETAPAS (COM TODOS OS SELETORES CUSTOMIZADOS) =================
+    function syncCustomProductDropdownUI(prodId) {
+      const prod = PRODUCTS[prodId] || PRODUCTS.espresso;
+      document.getElementById('prodDropIcon').src = prod.logoSrc;
+      const iconWrap = document.getElementById('prodDropIconWrap');
+      iconWrap.className = prodId === 'espresso'
+        ? 'w-6 h-6 rounded-lg bg-[#360072] flex items-center justify-center p-1 shrink-0 transition-colors'
+        : 'w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center p-1 shrink-0 transition-colors';
+    }
+
     function selectFormProduct(prodId, preserveValues = false) {
       document.getElementById('artProduct').value = prodId;
+      syncCustomProductDropdownUI(prodId);
       updateEditorStepHeader();
       applyBrandPalette(prodId);
 
+      // Constrói dropdown customizado de Produto
+      buildCustomSelectOptions(
+        'artProduct',
+        [
+          { value: 'espresso', label: 'Espresso', icon: './logo-espresso.png?v=3', iconBg: 'bg-[#360072]' },
+          { value: 'sankhya_despesas', label: 'Sankhya Despesas', icon: './logo-sankhya-despesas.png?v=3', iconBg: 'bg-emerald-50' },
+          { value: 'sankhya_beneficios', label: 'Sankhya Benefícios', icon: './logo-sankhya-beneficios.png?v=3', iconBg: 'bg-green-50' }
+        ],
+        prodId,
+        (chosen) => selectFormProduct(chosen, false)
+      );
+
       const cfg = getActiveConfig(prodId);
 
-      document.getElementById('artCategory').innerHTML =
-        cfg.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      const curCat = preserveValues ? document.getElementById('artCategory').value : cfg.categories[0];
+      buildCustomSelectOptions(
+        'artCategory',
+        cfg.categories.map(c => ({ value: c, label: c })),
+        curCat,
+        null
+      );
 
-      document.getElementById('artScope').innerHTML =
-        cfg.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      const curScope = preserveValues ? document.getElementById('artScope').value : cfg.scopes[0];
+      buildCustomSelectOptions(
+        'artScope',
+        cfg.scopes.map(s => ({ value: s, label: s })),
+        curScope,
+        null
+      );
 
-      document.getElementById('artAuthor').innerHTML =
-        cfg.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+      const curAuthor = preserveValues ? document.getElementById('artAuthor').value : cfg.analysts[0];
+      buildCustomSelectOptions(
+        'artAuthor',
+        cfg.analysts.map(a => ({ value: a, label: a })),
+        curAuthor,
+        null
+      );
 
-      const modWrapper = document.getElementById('artModalityWrapper');
-      const modSelect = document.getElementById('artModality');
+      const modWrapper = document.getElementById('wrap-artModality');
       if (cfg.modalities && cfg.modalities.length > 0) {
-        modSelect.innerHTML = `<option value="Geral">Geral</option>` +
-          cfg.modalities.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        const curMod = preserveValues ? document.getElementById('artModality').value : 'Geral';
+        buildCustomSelectOptions(
+          'artModality',
+          [{ value: 'Geral', label: 'Geral' }, ...cfg.modalities.map(m => ({ value: m, label: m }))],
+          curMod,
+          null
+        );
         modWrapper.classList.remove('hidden');
       } else {
         modWrapper.classList.add('hidden');
-        modSelect.innerHTML = `<option value="Geral">Geral</option>`;
+        document.getElementById('artModality').value = 'Geral';
       }
 
       if (!preserveValues) {
@@ -1558,13 +1752,23 @@
 
     function goToEditorStep(step) {
       if (step === 2) {
-        // Valida os campos obrigatórios da Etapa 1 antes de avançar para o Checklist
         const title = document.getElementById('artTitle');
         const symptom = document.getElementById('artSymptom');
         const solution = document.getElementById('artSolution');
         if (!title.value.trim()) { title.focus(); showToast('Preencha o título do artigo.'); return; }
         if (!symptom.value.trim()) { symptom.focus(); showToast('Preencha o sintoma / contexto.'); return; }
         if (!solution.value.trim()) { solution.focus(); showToast('Preencha a solução do artigo.'); return; }
+
+        buildCustomSelectOptions(
+          'chkNewType',
+          [
+            { value: 'Verificação / Passo', label: 'Verificação / Passo' },
+            { value: 'Quantidade / Conferência', label: 'Quantidade / Conferência' },
+            { value: 'Ponto de Atenção', label: 'Ponto de Atenção' }
+          ],
+          document.getElementById('chkNewType').value || 'Verificação / Passo',
+          null
+        );
       }
 
       editorCurrentStep = step;
@@ -1649,14 +1853,10 @@
       document.getElementById('artCustomerReplyWrapper').classList.toggle('hidden', !enabled);
     }
 
-    function toggleTagsDropdown() {
-      document.getElementById('tagsDropdownMenu').classList.toggle('hidden');
-    }
-
     function renderTagsDropdownMenu(tagsList = null) {
       const prodId = document.getElementById('artProduct').value;
       const list = tagsList || getActiveConfig(prodId).tags;
-      const menu = document.getElementById('tagsDropdownMenu');
+      const menu = document.getElementById('menu-artTags');
 
       if (!list.length) {
         menu.innerHTML = `<div class="px-3 py-2 text-xs text-gray-400">Nenhuma tag cadastrada</div>`;
@@ -1720,7 +1920,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     }
 
     function openArticleModal(id = null) {
-      document.getElementById('tagsDropdownMenu').classList.add('hidden');
+      closeAllCustomSelects();
       if (id) {
         const art = articles.find(a => a.id === id);
         if (!art) return;
@@ -1731,13 +1931,14 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         formInlineImages = JSON.parse(JSON.stringify(art.inlineImages || []));
         formAttachments = JSON.parse(JSON.stringify(art.attachments || []));
         formChecklistItems = JSON.parse(JSON.stringify(art.checklist || []));
-        selectFormProduct(targetProduct, true);
 
-        document.getElementById('artTitle').value = art.title;
         document.getElementById('artCategory').value = art.category;
         document.getElementById('artScope').value = art.scope;
         document.getElementById('artAuthor').value = art.author;
         document.getElementById('artModality').value = art.modality || 'Geral';
+        selectFormProduct(targetProduct, true);
+
+        document.getElementById('artTitle').value = art.title;
         document.getElementById('artSymptom').value = art.symptom;
         document.getElementById('artSolution').value = art.solution;
 
@@ -1772,6 +1973,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     }
 
     function closeArticleModal() {
+      closeAllCustomSelects();
       document.getElementById('articleModal').classList.add('hidden');
       document.getElementById('articleModal').classList.remove('flex');
       applyBrandPalette(currentProduct);
@@ -1837,6 +2039,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
 
     // ================= MODAL CENTRALIZADO DE LEITURA =================
     function openViewModal(id) {
+      closeAllCustomSelects();
       const art = articles.find(a => a.id === id);
       if (!art) return;
       currentViewingArticle = art;
@@ -1877,12 +2080,10 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       updateHelpfulButtonUI();
       updateViewFavButton();
 
-      // Checklist customizado criado pelo analista
       const customChecklist = art.checklist || [];
       document.getElementById('checklistTabBadge').textContent = customChecklist.length;
       buildInteractiveChecklist(customChecklist);
 
-      // Resposta ao cliente: exibe a aba SOMENTE se o analista ativou a opção neste artigo
       const replyTabBtn = document.getElementById('viewTabReplyBtn');
       const hasReply = Boolean(art.hasCustomerReply || (art.customerReply && art.customerReply.trim()));
       if (hasReply) {
@@ -1896,8 +2097,22 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       }
 
       const cfg = getActiveConfig(prodId);
-      document.getElementById('threadAuthorSelect').innerHTML =
-        cfg.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+      buildCustomSelectOptions(
+        'threadAuthor',
+        cfg.analysts.map(a => ({ value: a, label: a })),
+        cfg.analysts[0] || '',
+        null
+      );
+      buildCustomSelectOptions(
+        'threadType',
+        [
+          { value: 'Complemento', label: 'Complemento' },
+          { value: 'Dúvida', label: 'Dúvida' },
+          { value: 'Atualização', label: 'Atualização' }
+        ],
+        'Complemento',
+        null
+      );
       renderThreadMessages();
 
       document.getElementById('viewEditBtn').onclick = () => { closeViewModal(); openArticleModal(art.id); };
@@ -1911,6 +2126,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     }
 
     function closeViewModal() {
+      closeAllCustomSelects();
       document.getElementById('viewModal').classList.add('hidden');
       document.getElementById('viewModal').classList.remove('flex');
       syncBodyScrollLock();
@@ -2026,8 +2242,8 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
 
       const newComment = {
         id: 'cmt_' + Date.now(),
-        author: document.getElementById('threadAuthorSelect').value,
-        type: document.getElementById('threadTypeSelect').value,
+        author: document.getElementById('threadAuthor').value,
+        type: document.getElementById('threadType').value,
         text,
         createdAt: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
       };
