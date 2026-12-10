@@ -28,41 +28,150 @@
     .bg-mint { background-color: var(--espresso-mint); }
     .hover\:bg-mint-dark:hover { background-color: var(--espresso-mint-hover); }
     .text-mint { color: var(--espresso-mint); }
-
-    /* Scrollbar discreta */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #EFECEF; }
-    ::-webkit-scrollbar-thumb { background: #C4BBD3; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #360072; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- HEADER ESPRESSO -->
-  <header class="bg-espresso text-white relative overflow-hidden shadow-lg">
-    <!-- Elemento gráfico esquerdo (onda menta) -->
-    <svg class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
+  <!-- =====================================================================
+       BLOCO DE COFRE CRIPTOGRAFADO (PREENCHA APÓS GERAR NO ASSISTENTE)
+       Nenhuma senha ou token fica legível aqui — apenas dados cifrados AES-GCM
+       ===================================================================== -->
+  <script>
+    const VAULT_CONFIG = {
+      // Cole aqui o bloco gerado pelo "Assistente de Cofre" na tela de login:
+      owner: "",
+      repo: "",
+      analystBlob: "",
+      adminBlob: ""
+    };
+  </script>
+
+  <!-- TELA DE BLOQUEIO / LOGIN -->
+  <div id="loginScreen" class="fixed inset-0 bg-espresso z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <!-- Grafismos Espresso -->
+    <svg class="hidden md:block absolute left-10 top-10 w-24 h-8 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
       <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
     </svg>
-
-    <!-- Elemento gráfico direito (explosão menta) -->
-    <svg class="hidden lg:block absolute -right-10 -top-6 w-48 h-48 opacity-95 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    <svg class="hidden lg:block absolute -right-12 -bottom-12 w-64 h-64 opacity-90 pointer-events-none" viewBox="0 0 200 200" fill="none">
       <polygon points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
     </svg>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        
-        <!-- Logo Oficial Espresso + Título -->
-        <div class="flex items-center gap-4">
-          <div class="flex items-center gap-2.5">
-            <!-- Ícone Copo Espresso -->
-            <svg class="w-9 h-10 shrink-0" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative z-10">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-espresso flex items-center justify-center mb-3 shadow-md">
+          <svg class="w-8 h-9" viewBox="0 0 64 76" fill="none">
+            <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
+            <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
+            <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
+            <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
+            <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
+            <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold text-espresso">Espresso Support KB</h1>
+        <p class="text-xs text-gray-500 mt-1">Acesso restrito ao time de Suporte</p>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Senha de Acesso (Analista ou Admin)</label>
+          <input type="password" id="loginPassword" required placeholder="Digite sua senha de acesso..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-espresso focus:ring-2 focus:ring-purple-200 outline-none text-sm" />
+        </div>
+
+        <p id="loginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl border border-red-100"></p>
+
+        <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
+          Desbloquear Base de Conhecimento
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
+        <span class="text-gray-400">Criptografia AES-256 local</span>
+        <button type="button" onclick="openVaultWizard()" class="font-bold text-espresso hover:underline cursor-pointer">
+          Gerar Chaves do Cofre
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ASSISTENTE GERADOR DE COFRE (PRIMEIRA CONFIGURAÇÃO) -->
+  <div id="vaultWizardModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+        <h3 class="text-base font-bold">Gerador de Cofre Criptografado (GitHub Privado)</h3>
+        <button onclick="closeVaultWizard()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form onsubmit="generateVaultBlobs(event)" class="p-6 space-y-4">
+        <p class="text-xs text-gray-600 bg-purple-50 p-3 rounded-xl border border-purple-100 leading-relaxed">
+          Preencha os dados do seu <strong>repositório privado</strong> e defina as duas senhas. O navegador vai cifrar o Token para que ele possa ficar salvo com segurança no código sem expor senhas.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Usuário GitHub *</label>
+            <input type="text" id="wizOwner" required placeholder="seu-usuario" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Repositório Privado *</label>
+            <input type="text" id="wizRepo" required placeholder="espresso-kb-dados" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Personal Access Token (Read & Write no repo privado) *</label>
+          <input type="password" id="wizToken" required placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Senha dos Analistas *</label>
+            <input type="text" id="wizAnalystPass" required placeholder="Ex: suporte2026" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Senha dos Admins *</label>
+            <input type="text" id="wizAdminPass" required placeholder="Ex: admin@espresso" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-bold bg-espresso text-white hover:bg-espresso-dark cursor-pointer">
+          Gerar Código Criptografado
+        </button>
+
+        <div id="wizOutputBox" class="hidden space-y-2 pt-2">
+          <label class="block text-xs font-bold text-emerald-700">1. Copie este bloco e substitua o <code class="bg-gray-100 px-1">VAULT_CONFIG</code> no topo do seu <code class="bg-gray-100 px-1">index.html</code>:</label>
+          <textarea id="wizOutputCode" rows="6" readonly class="w-full p-3 rounded-xl bg-gray-900 text-mint font-mono text-[11px]"></textarea>
+          <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-mint text-espresso cursor-pointer">
+            Copiar Bloco Gerado
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APLICAÇÃO PRINCIPAL (EXIBIDA APÓS LOGIN)
+       ===================================================================== -->
+  <div id="appContainer" class="hidden flex-1 flex-col">
+    <!-- HEADER ESPRESSO -->
+    <header class="bg-espresso text-white relative overflow-hidden shadow-lg">
+      <svg class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
+        <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <svg class="hidden lg:block absolute -right-10 -top-6 w-48 h-48 opacity-95 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <polygon points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-10 shrink-0" viewBox="0 0 64 76" fill="none">
               <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
               <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
               <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
-              <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
-              <!-- Grão de café -->
+              <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
               <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
               <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
               <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
@@ -70,186 +179,112 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-mint border border-mint/30">
-                  Support KB
-                </span>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-mint border border-mint/30">Support KB</span>
               </div>
               <p class="text-xs text-purple-200 mt-0.5">Base de Conhecimento do Time de Suporte</p>
             </div>
           </div>
-        </div>
 
-        <!-- Ações do Cabeçalho -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Status GitHub -->
-          <div id="ghStatusBadge" class="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-purple-100">
-            <span id="ghStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="ghStatusText">Modo Local</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Perfil Logado -->
+            <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-mint"></span>
+
+            <!-- Botão Parametrizações (Somente Admin) -->
+            <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
+              ⚙️ Parametrizações
+            </button>
+
+            <!-- Novo Artigo (Analista e Admin) -->
+            <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
+              + Novo Artigo
+            </button>
+
+            <!-- Sair -->
+            <button onclick="logout()" title="Bloquear tela" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-red-500/80 text-white transition cursor-pointer">
+              Sair
+            </button>
           </div>
-
-          <!-- Botão Configurar GitHub -->
-          <button onclick="openGithubModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
-            <svg class="w-4 h-4 text-mint" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            Configurar GitHub
-          </button>
-
-          <!-- Botão Exportar -->
-          <button onclick="exportJSON()" title="Baixar backup em JSON" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            Exportar
-          </button>
-
-          <!-- Botão Novo Artigo -->
-          <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            Novo Artigo
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-    <!-- Barra de Busca e Filtros -->
-    <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-4 sm:p-5 mb-6">
-      <div class="flex flex-col lg:flex-row gap-3">
-        <!-- Input de Busca -->
-        <div class="relative flex-1">
-          <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-          </svg>
-          <input
-            type="text"
-            id="searchInput"
-            oninput="renderArticles()"
-            placeholder="Pesquisar por erro, sintoma, regra de negócio, tag ou analista..."
-            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-espresso focus:ring-2 focus:ring-purple-200 outline-none text-sm transition"
-          />
-        </div>
-
-        <!-- Filtro Categoria -->
-        <select id="categoryFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 focus:border-espresso outline-none bg-white">
-          <option value="all">Todas as Categorias</option>
-          <option value="Bug / Troubleshooting">Bug / Troubleshooting</option>
-          <option value="Workaround / Contorno">Workaround / Contorno</option>
-          <option value="Regra de Negócio">Regra de Negócio</option>
-          <option value="Processo Interno">Processo Interno</option>
-          <option value="Dúvida Frequente">Dúvida Frequente</option>
-        </select>
-
-        <!-- Filtro Escopo -->
-        <select id="scopeFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 focus:border-espresso outline-none bg-white">
-          <option value="all">Todos os Escopos</option>
-          <option value="Pontual">🎯 Problema Pontual</option>
-          <option value="Abrangente">📘 Guia Abrangente</option>
-        </select>
-      </div>
-
-      <!-- Barra de Tags Ativas / Resumo -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500">
-        <div id="activeTagContainer" class="flex items-center gap-2">
-          <span>Dica: clique em uma #tag nos cards para filtrar rapidamente.</span>
-        </div>
-        <div class="font-semibold text-espresso">
-          <span id="articleCount">0</span> artigo(s) registrado(s)
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- ESTADO VAZIO (Inicial) -->
-    <div id="emptyState" class="bg-white rounded-3xl border-2 border-dashed border-purple-200 p-12 text-center max-w-2xl mx-auto my-8">
-      <div class="w-16 h-16 rounded-2xl bg-purple-100 text-espresso flex items-center justify-center mx-auto mb-4">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-        </svg>
+    <!-- CONTEÚDO -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Busca e Filtros Dinâmicos -->
+      <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-4 sm:p-5 mb-6">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <input type="text" id="searchInput" oninput="renderArticles()" placeholder="Pesquisar por erro, sintoma, regra, tag ou analista..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
+          <select id="categoryFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
+          <select id="scopeFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500">
+          <div id="activeTagContainer">Clique em uma #tag nos cards para filtrar.</div>
+          <div class="font-semibold text-espresso"><span id="articleCount">0</span> artigo(s)</div>
+        </div>
       </div>
-      <h2 class="text-xl font-bold text-espresso mb-2">Nenhum artigo registrado ainda</h2>
-      <p class="text-sm text-gray-600 mb-6 leading-relaxed">
-        Esta base está pronta para o time de Suporte da Espresso documentar soluções de bugs, contornos, regras de negócio e processos internos.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-espresso hover:bg-espresso-dark text-white shadow-md transition cursor-pointer">
-          <svg class="w-4 h-4 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Criar Primeiro Artigo
-        </button>
-        <button onclick="openGithubModal()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-purple-50 hover:bg-purple-100 text-espresso transition cursor-pointer">
-          Conectar ao GitHub
-        </button>
+
+      <!-- Estado Vazio -->
+      <div id="emptyState" class="hidden bg-white rounded-3xl border-2 border-dashed border-purple-200 p-12 text-center max-w-2xl mx-auto my-8">
+        <h2 class="text-xl font-bold text-espresso mb-2">Nenhum artigo registrado ainda</h2>
+        <p class="text-sm text-gray-600 mb-6">Clique abaixo para criar o primeiro registro da base de conhecimento.</p>
+        <button onclick="openArticleModal()" class="px-5 py-3 rounded-xl text-sm font-bold bg-espresso text-white shadow-md cursor-pointer">+ Criar Primeiro Artigo</button>
       </div>
-    </div>
 
-    <!-- GRID DE CARDS -->
-    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <!-- Grid de Cards -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+  </div>
 
-  </main>
-
-  <!-- MODAL: CRIAR / EDITAR ARTIGO -->
+  <!-- MODAL: CRIAR / EDITAR ARTIGO (USA OPÇÕES PARAMETRIZADAS) -->
   <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-purple-100">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
-        <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo de Conhecimento</h3>
+        <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo</h3>
         <button onclick="closeArticleModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <form id="articleForm" onsubmit="saveArticle(event)" class="p-6 space-y-4">
+      <form onsubmit="saveArticle(event)" class="p-6 space-y-4">
         <input type="hidden" id="editArticleId" />
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Título do Problema ou Assunto *</label>
-          <input type="text" id="artTitle" required placeholder="Ex: Erro ao exportar relatório de reembolso em CSV" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
+          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Título *</label>
+          <input type="text" id="artTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Categoria *</label>
-            <select id="artCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm bg-white">
-              <option value="Bug / Troubleshooting">Bug / Troubleshooting</option>
-              <option value="Workaround / Contorno">Workaround / Contorno</option>
-              <option value="Regra de Negócio">Regra de Negócio</option>
-              <option value="Processo Interno">Processo Interno</option>
-              <option value="Dúvida Frequente">Dúvida Frequente</option>
-            </select>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Categoria *</label>
+            <select id="artCategory" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
           </div>
-
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Escopo do Conhecimento *</label>
-            <select id="artScope" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm bg-white">
-              <option value="Pontual">🎯 Pontual (Erro ou caso específico)</option>
-              <option value="Abrangente">📘 Abrangente (Processo ou regra geral)</option>
-            </select>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Escopo *</label>
+            <select id="artScope" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Analista Responsável *</label>
-            <input type="text" id="artAuthor" required placeholder="Seu nome" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Tags (separadas por vírgula)</label>
-            <input type="text" id="artTags" placeholder="ex: reembolso, csv, erp, financeiro" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Analista Responsável *</label>
+            <select id="artAuthor" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Sintoma / Contexto (O que o cliente relata) *</label>
-          <textarea id="artSymptom" rows="2" required placeholder="Descreva rapidamente o cenário ou mensagem de erro..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm"></textarea>
+          <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Tags Oficiais (selecione uma ou mais)</label>
+          <div id="artTagsSelector" class="flex flex-wrap gap-2 p-3 rounded-xl border border-gray-200 bg-gray-50 min-h-[46px]"></div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Solução / Passo a Passo para o Suporte *</label>
-          <textarea id="artSolution" rows="5" required placeholder="1. Acesse o painel...&#10;2. Verifique o parâmetro...&#10;3. Oriente o cliente ou escale para N2..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm"></textarea>
+          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Sintoma / Contexto *</label>
+          <textarea id="artSymptom" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm"></textarea>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
-          <button type="button" onclick="closeArticleModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancelar</button>
-          <button type="submit" id="saveArticleBtn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
-            Salvar Artigo
-          </button>
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Solução / Passo a Passo *</label>
+          <textarea id="artSolution" rows="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancelar</button>
+          <button type="submit" id="saveArticleBtn" class="px-6 py-2 rounded-xl text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md cursor-pointer">Salvar Artigo</button>
         </div>
       </form>
     </div>
@@ -257,225 +292,318 @@
 
   <!-- MODAL: VISUALIZAR ARTIGO -->
   <div id="viewModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-purple-100">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="bg-espresso text-white px-6 py-5 rounded-t-3xl flex items-start justify-between gap-4">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-2" id="viewBadges"></div>
-          <h3 id="viewTitle" class="text-xl font-bold leading-snug"></h3>
+          <div id="viewBadges" class="flex flex-wrap gap-2 mb-2"></div>
+          <h3 id="viewTitle" class="text-xl font-bold"></h3>
         </div>
         <button onclick="closeViewModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
-
       <div class="p-6 space-y-5">
-        <div class="bg-purple-50/70 border border-purple-100 rounded-2xl p-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-espresso block mb-1">Sintoma / Contexto</span>
+        <div class="bg-purple-50 border border-purple-100 rounded-2xl p-4">
+          <span class="text-xs font-bold uppercase text-espresso block mb-1">Sintoma / Contexto</span>
           <p id="viewSymptom" class="text-sm text-gray-700 whitespace-pre-line"></p>
         </div>
-
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-espresso">Solução / Procedimento</span>
-            <button onclick="copySolution()" id="copyBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-mint/30 hover:bg-mint text-espresso transition cursor-pointer">
-              📋 Copiar Solução
-            </button>
+            <span class="text-xs font-bold uppercase text-espresso">Solução / Procedimento</span>
+            <button onclick="copySolution()" id="copyBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-mint/30 hover:bg-mint text-espresso cursor-pointer">📋 Copiar Solução</button>
           </div>
-          <div id="viewSolution" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-sm text-gray-800 whitespace-pre-line leading-relaxed"></div>
+          <div id="viewSolution" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-sm text-gray-800 whitespace-pre-line"></div>
         </div>
-
         <div id="viewTags" class="flex flex-wrap gap-1.5"></div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-100 text-xs text-gray-500">
+        <div class="flex items-center justify-between pt-4 border-t border-gray-100 text-xs text-gray-500">
           <div id="viewMeta"></div>
-          <div class="flex items-center gap-2">
-            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-purple-100 hover:bg-purple-200 text-espresso transition cursor-pointer">Editar</button>
-            <button id="viewDeleteBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">Excluir</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CONFIGURAR GITHUB -->
-  <div id="githubModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-purple-100 overflow-hidden">
-      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-mint" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          <h3 class="text-base font-bold">Sincronizar com Repositório GitHub</h3>
-        </div>
-        <button onclick="closeGithubModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <form onsubmit="saveGithubConfig(event)" class="p-6 space-y-4">
-        <p class="text-xs text-gray-600 leading-relaxed bg-purple-50 p-3 rounded-xl border border-purple-100">
-          Os artigos serão lidos e salvos automaticamente no arquivo <code class="font-bold text-espresso">artigos.json</code> dentro do seu repositório.
-        </p>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Usuário ou Organização GitHub *</label>
-          <input type="text" id="ghOwner" required placeholder="ex: seu-usuario" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Nome do Repositório *</label>
-          <input type="text" id="ghRepo" required placeholder="ex: espresso-support-kb" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Personal Access Token (Permissão Contents: Read & Write)</label>
-          <input type="password" id="ghToken" placeholder="github_pat_..." class="w-full px-3.5 py-2 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
-          <span class="text-[11px] text-gray-400 mt-1 block">Deixe em branco se quiser apenas ler artigos de um repositório público.</span>
-        </div>
-
-        <div class="flex items-center justify-between pt-3 border-t border-gray-100">
-          <button type="button" onclick="disconnectGithub()" class="text-xs font-semibold text-red-500 hover:underline cursor-pointer">Desconectar</button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeGithubModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancelar</button>
-            <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-mint hover:bg-mint-dark text-espresso shadow-sm cursor-pointer">Salvar e Conectar</button>
+            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-purple-100 text-espresso cursor-pointer">Editar</button>
+            <button id="viewDeleteBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-red-50 text-red-600 cursor-pointer">Excluir</button>
           </div>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST DE FEEDBACK -->
+  <!-- MODAL: PARAMETRIZAÇÕES (SOMENTE ADMIN) -->
+  <div id="paramsModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+        <h3 class="text-lg font-bold">⚙️ Parametrizações da Base (Admin)</h3>
+        <button onclick="closeParamsModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Escopos -->
+        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Escopos</h4>
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
+            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+          </div>
+          <ul id="list-scopes" class="space-y-1.5 text-xs"></ul>
+        </div>
+
+        <!-- Categorias -->
+        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Categorias</h4>
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
+            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+          </div>
+          <ul id="list-categories" class="space-y-1.5 text-xs"></ul>
+        </div>
+
+        <!-- Analistas -->
+        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Analistas Responsáveis</h4>
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
+            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+          </div>
+          <ul id="list-analysts" class="space-y-1.5 text-xs"></ul>
+        </div>
+
+        <!-- Tags -->
+        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Tags Padronizadas</h4>
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="newTagInput" placeholder="Ex: reembolso" class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
+            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+          </div>
+          <ul id="list-tags" class="space-y-1.5 text-xs"></ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-gray-50 border-t flex justify-end gap-3 rounded-b-3xl">
+        <button onclick="closeParamsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 cursor-pointer">Fechar</button>
+        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-mint hover:bg-mint-dark text-espresso shadow-sm cursor-pointer">
+          Salvar Parametrizações no GitHub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 bg-espresso text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-mint/40">
     <span class="w-2 h-2 rounded-full bg-mint"></span>
-    <span id="toastMsg">Salvo com sucesso!</span>
+    <span id="toastMsg"></span>
   </div>
 
   <script>
-    const LOCAL_KEY = 'espresso_support_kb_v2';
-    const GH_CONFIG_KEY = 'espresso_gh_config_v1';
-    const FILE_PATH = 'artigos.json';
-
+    // Estado da Sessão (fica apenas na memória da aba, nunca exposto no HTML)
+    let session = { role: null, token: null };
     let articles = [];
+    let articlesSha = null;
+    let configSha = null;
     let activeTag = null;
+    let selectedFormTags = [];
     let currentViewingArticle = null;
-    let ghFileSha = null;
 
-    // Inicialização
-    document.addEventListener('DOMContentLoaded', async () => {
-      await loadInitialData();
-    });
+    // Configuração padrão caso config.json ainda não tenha sido salvo
+    let kbConfig = {
+      scopes: ['Pontual', 'Abrangente'],
+      categories: ['Bug / Troubleshooting', 'Workaround / Contorno', 'Regra de Negócio', 'Processo Interno', 'Dúvida Frequente'],
+      analysts: ['Equipe Suporte'],
+      tags: ['reembolso', 'integracao', 'app', 'cartao', 'faturamento']
+    };
 
-    function getGhConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(GH_CONFIG_KEY)) || null;
-      } catch {
-        return null;
+    // ================= CRIPTOGRAFIA WEB CRYPTO (AES-GCM 256) =================
+    async function deriveKey(password, salt) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptPayload(payloadObj, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt);
+      const encoded = new TextEncoder().encode(JSON.stringify(payloadObj));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+
+      const combined = new Uint8Array(salt.length + iv.length + cipher.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, 16);
+      combined.set(new Uint8Array(cipher), 28);
+      return btoa(String.fromCharCode(...combined));
+    }
+
+    async function decryptPayload(base64Blob, password) {
+      const raw = Uint8Array.from(atob(base64Blob), c => c.charCodeAt(0));
+      const salt = raw.slice(0, 16);
+      const iv = raw.slice(16, 28);
+      const data = raw.slice(28);
+      const key = await deriveKey(password, salt);
+      const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(decrypted));
+    }
+
+    // ================= ASSISTENTE DE COFRE =================
+    function openVaultWizard() {
+      document.getElementById('vaultWizardModal').classList.remove('hidden');
+      document.getElementById('vaultWizardModal').classList.add('flex');
+    }
+    function closeVaultWizard() {
+      document.getElementById('vaultWizardModal').classList.add('hidden');
+      document.getElementById('vaultWizardModal').classList.remove('flex');
+    }
+
+    async function generateVaultBlobs(e) {
+      e.preventDefault();
+      const owner = document.getElementById('wizOwner').value.trim();
+      const repo = document.getElementById('wizRepo').value.trim();
+      const token = document.getElementById('wizToken').value.trim();
+      const analystPass = document.getElementById('wizAnalystPass').value;
+      const adminPass = document.getElementById('wizAdminPass').value;
+
+      const analystBlob = await encryptPayload({ role: 'analyst', token }, analystPass);
+      const adminBlob = await encryptPayload({ role: 'admin', token }, adminPass);
+
+      const snippet = `const VAULT_CONFIG = {\n  owner: "${owner}",\n  repo: "${repo}",\n  analystBlob: "${analystBlob}",\n  adminBlob: "${adminBlob}"\n};`;
+      document.getElementById('wizOutputCode').value = snippet;
+      document.getElementById('wizOutputBox').classList.remove('hidden');
+    }
+
+    function copyVaultCode() {
+      navigator.clipboard.writeText(document.getElementById('wizOutputCode').value);
+      showToast('Bloco VAULT_CONFIG copiado!');
+    }
+
+    // ================= AUTENTICAÇÃO =================
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginError');
+      errBox.classList.add('hidden');
+
+      if (!VAULT_CONFIG.owner || !VAULT_CONFIG.repo || (!VAULT_CONFIG.analystBlob && !VAULT_CONFIG.adminBlob)) {
+        errBox.textContent = 'Cofre ainda não configurado. Clique em "Gerar Chaves do Cofre" abaixo para configurar.';
+        errBox.classList.remove('hidden');
+        return;
       }
-    }
 
-    function updateGhBadge(status, text) {
-      const dot = document.getElementById('ghStatusDot');
-      const label = document.getElementById('ghStatusText');
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full ';
-      if (status === 'connected') dot.className += 'bg-mint';
-      else if (status === 'syncing') dot.className += 'bg-blue-400 animate-ping';
-      else if (status === 'error') dot.className += 'bg-red-400';
-      else dot.className += 'bg-amber-400';
-    }
+      let unlocked = null;
+      // Tenta descriptografar como Admin primeiro
+      if (VAULT_CONFIG.adminBlob) {
+        try { unlocked = await decryptPayload(VAULT_CONFIG.adminBlob, pass); } catch {}
+      }
+      // Se não for Admin, tenta como Analista
+      if (!unlocked && VAULT_CONFIG.analystBlob) {
+        try { unlocked = await decryptPayload(VAULT_CONFIG.analystBlob, pass); } catch {}
+      }
 
-    async function loadInitialData() {
-      const cfg = getGhConfig();
-      if (cfg && cfg.owner && cfg.repo) {
-        await fetchFromGithub(cfg);
+      if (!unlocked || !unlocked.token) {
+        errBox.textContent = 'Senha incorreta. Acesso negado.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      session = { role: unlocked.role, token: unlocked.token };
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appContainer').classList.remove('hidden');
+      document.getElementById('appContainer').classList.add('flex');
+
+      const roleBadge = document.getElementById('roleBadge');
+      if (session.role === 'admin') {
+        roleBadge.textContent = '🛡️ Perfil: Admin';
+        document.getElementById('adminParamsBtn').classList.remove('hidden');
       } else {
-        articles = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-        updateGhBadge('local', 'Modo Local');
-        renderArticles();
+        roleBadge.textContent = '👤 Perfil: Analista';
+        document.getElementById('adminParamsBtn').classList.add('hidden');
       }
+
+      await syncAllFromGithub();
     }
 
-    // Ler artigos.json do GitHub
-    async function fetchFromGithub(cfg) {
-      updateGhBadge('syncing', 'Sincronizando...');
+    function logout() {
+      session = { role: null, token: null };
+      articles = [];
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('appContainer').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    // ================= SINCRONIZAÇÃO GITHUB PRIVADO =================
+    async function ghGetFile(path) {
+      const res = await fetch(`https://api.github.com/repos/${VAULT_CONFIG.owner}/${VAULT_CONFIG.repo}/contents/${path}?t=${Date.now()}`, {
+        headers: {
+          'Authorization': `Bearer ${session.token}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error('Erro de leitura no GitHub');
+      const data = await res.json();
+      const json = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
+      return { sha: data.sha, content: json };
+    }
+
+    async function ghPutFile(path, contentObj, sha, commitMsg) {
+      const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(contentObj, null, 2))));
+      const body = { message: commitMsg, content: contentBase64 };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(`https://api.github.com/repos/${VAULT_CONFIG.owner}/${VAULT_CONFIG.repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${session.token}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('Falha ao gravar no repositório privado');
+      const data = await res.json();
+      return data.content.sha;
+    }
+
+    async function syncAllFromGithub() {
       try {
-        const headers = { 'Accept': 'application/vnd.github.v3+json' };
-        if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
-
-        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${FILE_PATH}?t=${Date.now()}`;
-        const res = await fetch(url, { headers });
-
-        if (res.status === 404) {
-          // Arquivo artigos.json ainda não existe no repositório (base vazia)
-          ghFileSha = null;
+        const cfgFile = await ghGetFile('config.json');
+        if (cfgFile) {
+          configSha = cfgFile.sha;
+          kbConfig = cfgFile.content;
+        }
+        const artFile = await ghGetFile('artigos.json');
+        if (artFile) {
+          articlesSha = artFile.sha;
+          articles = artFile.content;
+        } else {
           articles = [];
-          updateGhBadge('connected', `GitHub: ${cfg.repo}`);
-          renderArticles();
-          return;
         }
-
-        if (!res.ok) throw new Error('Falha ao conectar com GitHub');
-
-        const data = await res.json();
-        ghFileSha = data.sha;
-        const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-        articles = JSON.parse(decoded || '[]');
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(articles));
-        updateGhBadge('connected', `GitHub: ${cfg.repo}`);
+        populateDynamicSelects();
         renderArticles();
       } catch (err) {
-        console.error(err);
-        articles = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-        updateGhBadge('error', 'Erro GitHub (Usando Local)');
-        showToast('Não foi possível ler do GitHub. Verifique usuário/repositório/token.');
-        renderArticles();
+        showToast('Erro ao acessar repositório privado: verifique o Token.');
       }
     }
 
-    // Gravar artigos.json no GitHub
-    async function pushToGithub(updatedArticles) {
-      const cfg = getGhConfig();
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(updatedArticles));
+    function populateDynamicSelects() {
+      const catFilter = document.getElementById('categoryFilter');
+      catFilter.innerHTML = `<option value="all">Todas as Categorias</option>` +
+        kbConfig.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
-      if (!cfg || !cfg.owner || !cfg.repo) return true;
-      if (!cfg.token) {
-        showToast('Salvo localmente (adicione um Token para gravar no GitHub).');
-        return true;
-      }
+      const scopeFilter = document.getElementById('scopeFilter');
+      scopeFilter.innerHTML = `<option value="all">Todos os Escopos</option>` +
+        kbConfig.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
 
-      updateGhBadge('syncing', 'Salvando no GitHub...');
-      try {
-        const jsonStr = JSON.stringify(updatedArticles, null, 2);
-        const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      document.getElementById('artCategory').innerHTML =
+        kbConfig.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
-        const body = {
-          message: `Atualiza base de conhecimento (${new Date().toLocaleString('pt-BR')})`,
-          content: contentBase64
-        };
-        if (ghFileSha) body.sha = ghFileSha;
+      document.getElementById('artScope').innerHTML =
+        kbConfig.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
 
-        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${FILE_PATH}`, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${cfg.token}`,
-            'Accept': 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(body)
-        });
-
-        if (!res.ok) {
-          const errData = await res.json();
-          throw new Error(errData.message || 'Erro ao salvar no GitHub');
-        }
-
-        const result = await res.json();
-        ghFileSha = result.content.sha;
-        updateGhBadge('connected', `GitHub: ${cfg.repo}`);
-        return true;
-      } catch (err) {
-        console.error(err);
-        updateGhBadge('error', 'Falha ao salvar no GitHub');
-        showToast('Erro ao salvar no GitHub: ' + err.message);
-        return false;
-      }
+      document.getElementById('artAuthor').innerHTML =
+        kbConfig.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     }
 
-    // Renderização dos Cards
+    // ================= ARTIGOS =================
     function renderArticles() {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cat = document.getElementById('categoryFilter').value;
@@ -490,25 +618,14 @@
           art.symptom.toLowerCase().includes(query) ||
           art.solution.toLowerCase().includes(query) ||
           art.author.toLowerCase().includes(query) ||
-          (art.tags && art.tags.some(t => t.toLowerCase().includes(query)));
-
+          (art.tags && art.tags.some(t => t.includes(query)));
         return matchesCat && matchesScope && matchesTag && matchesQuery;
       });
 
       document.getElementById('articleCount').textContent = filtered.length;
-
-      // Tag ativa UI
-      const tagContainer = document.getElementById('activeTagContainer');
-      if (activeTag) {
-        tagContainer.innerHTML = `
-          <span>Filtrando pela tag:</span>
-          <button onclick="clearTagFilter()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-espresso text-white font-semibold cursor-pointer">
-            #${activeTag} <span>&times;</span>
-          </button>
-        `;
-      } else {
-        tagContainer.innerHTML = `<span>Dica: clique em uma #tag nos cards para filtrar rapidamente.</span>`;
-      }
+      document.getElementById('activeTagContainer').innerHTML = activeTag
+        ? `Filtrando tag: <button onclick="activeTag=null;renderArticles()" class="px-2 py-0.5 rounded-full bg-espresso text-white font-bold cursor-pointer">#${activeTag} &times;</button>`
+        : `Clique em uma #tag nos cards para filtrar.`;
 
       const emptyState = document.getElementById('emptyState');
       const grid = document.getElementById('articlesGrid');
@@ -517,70 +634,54 @@
         emptyState.classList.remove('hidden');
         grid.innerHTML = '';
         return;
-      } else {
-        emptyState.classList.add('hidden');
       }
+      emptyState.classList.add('hidden');
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-gray-200">
-            <p class="text-sm font-semibold text-gray-600">Nenhum artigo encontrado para os filtros aplicados.</p>
+      grid.innerHTML = filtered.map(art => `
+        <div onclick="openViewModal('${art.id}')" class="bg-white rounded-2xl border border-purple-100 hover:border-espresso/40 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-espresso">${escapeHtml(art.category)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(art.scope)}</span>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">${escapeHtml(art.title)}</h3>
+            <p class="text-xs text-gray-600 line-clamp-3 mb-4">${escapeHtml(art.symptom)}</p>
           </div>
-        `;
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles()" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 text-espresso cursor-pointer">#${t}</button>`).join('')}
+            </div>
+            <div class="pt-3 border-t border-gray-100 flex justify-between text-[11px] text-gray-400">
+              <span class="font-semibold text-gray-600">✍️ ${escapeHtml(art.author)}</span>
+              <span>${art.updatedAt}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFormTagSelector() {
+      const box = document.getElementById('artTagsSelector');
+      if (!kbConfig.tags.length) {
+        box.innerHTML = `<span class="text-xs text-gray-400">Nenhuma tag parametrizada pelo Admin.</span>`;
         return;
       }
-
-      grid.innerHTML = filtered.map(art => {
-        const scopeBadge = art.scope === 'Pontual'
-          ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">🎯 Pontual</span>`
-          : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">📘 Abrangente</span>`;
-
-        const tagsHtml = (art.tags || []).map(tag =>
-          `<button onclick="event.stopPropagation(); filterByTag('${tag}')" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 hover:bg-purple-100 text-espresso transition cursor-pointer">#${tag}</button>`
-        ).join('');
-
-        return `
-          <div onclick="openViewModal('${art.id}')" class="bg-white rounded-2xl border border-purple-100 hover:border-espresso/40 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between cursor-pointer group">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-purple-100 text-espresso">${art.category}</span>
-                ${scopeBadge}
-              </div>
-
-              <h3 class="text-base font-bold text-gray-900 group-hover:text-espresso transition mb-2 line-clamp-2">${escapeHtml(art.title)}</h3>
-              <p class="text-xs text-gray-600 line-clamp-3 leading-relaxed mb-4">${escapeHtml(art.symptom)}</p>
-            </div>
-
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-4">${tagsHtml}</div>
-              <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
-                <span class="font-semibold text-gray-600">✍️ ${escapeHtml(art.author)}</span>
-                <span>${art.updatedAt}</span>
-              </div>
-            </div>
-          </div>
-        `;
+      box.innerHTML = kbConfig.tags.map(tag => {
+        const active = selectedFormTags.includes(tag);
+        return `<button type="button" onclick="toggleFormTag('${tag}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer ${active ? 'bg-espresso text-white border-espresso' : 'bg-white text-gray-600 border-gray-200 hover:border-espresso'}">#${tag}</button>`;
       }).join('');
     }
 
-    function filterByTag(tag) {
-      activeTag = tag;
-      renderArticles();
+    function toggleFormTag(tag) {
+      if (selectedFormTags.includes(tag)) selectedFormTags = selectedFormTags.filter(t => t !== tag);
+      else selectedFormTags.push(tag);
+      renderFormTagSelector();
     }
 
-    function clearTagFilter() {
-      activeTag = null;
-      renderArticles();
-    }
-
-    // Modal Criar/Editar
-    function openArticleModal(articleId = null) {
-      const modal = document.getElementById('articleModal');
-      const form = document.getElementById('articleForm');
-      form.reset();
-
-      if (articleId) {
-        const art = articles.find(a => a.id === articleId);
+    function openArticleModal(id = null) {
+      populateDynamicSelects();
+      if (id) {
+        const art = articles.find(a => a.id === id);
         if (!art) return;
         document.getElementById('modalTitle').textContent = 'Editar Artigo';
         document.getElementById('editArticleId').value = art.id;
@@ -588,22 +689,25 @@
         document.getElementById('artCategory').value = art.category;
         document.getElementById('artScope').value = art.scope;
         document.getElementById('artAuthor').value = art.author;
-        document.getElementById('artTags').value = (art.tags || []).join(', ');
         document.getElementById('artSymptom').value = art.symptom;
         document.getElementById('artSolution').value = art.solution;
+        selectedFormTags = [...(art.tags || [])];
       } else {
-        document.getElementById('modalTitle').textContent = 'Novo Artigo de Conhecimento';
+        document.getElementById('modalTitle').textContent = 'Novo Artigo';
         document.getElementById('editArticleId').value = '';
+        document.getElementById('artTitle').value = '';
+        document.getElementById('artSymptom').value = '';
+        document.getElementById('artSolution').value = '';
+        selectedFormTags = [];
       }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      renderFormTagSelector();
+      document.getElementById('articleModal').classList.remove('hidden');
+      document.getElementById('articleModal').classList.add('flex');
     }
 
     function closeArticleModal() {
-      const modal = document.getElementById('articleModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('articleModal').classList.add('hidden');
+      document.getElementById('articleModal').classList.remove('flex');
     }
 
     async function saveArticle(e) {
@@ -613,160 +717,145 @@
       btn.textContent = 'Salvando...';
 
       const id = document.getElementById('editArticleId').value;
-      const tagsRaw = document.getElementById('artTags').value;
-      const tags = tagsRaw.split(',').map(t => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean);
-
-      const newEntry = {
+      const entry = {
         id: id || 'art_' + Date.now(),
         title: document.getElementById('artTitle').value.trim(),
         category: document.getElementById('artCategory').value,
         scope: document.getElementById('artScope').value,
-        author: document.getElementById('artAuthor').value.trim(),
-        tags,
+        author: document.getElementById('artAuthor').value,
+        tags: selectedFormTags,
         symptom: document.getElementById('artSymptom').value.trim(),
         solution: document.getElementById('artSolution').value.trim(),
         updatedAt: new Date().toLocaleDateString('pt-BR')
       };
 
-      let updated;
-      if (id) {
-        updated = articles.map(a => a.id === id ? newEntry : a);
-      } else {
-        updated = [newEntry, ...articles];
-      }
-
-      const ok = await pushToGithub(updated);
-      if (ok) {
+      const updated = id ? articles.map(a => a.id === id ? entry : a) : [entry, ...articles];
+      try {
+        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `Atualiza artigo: ${entry.title}`);
         articles = updated;
         renderArticles();
         closeArticleModal();
-        showToast(id ? 'Artigo atualizado!' : 'Artigo registrado com sucesso!');
+        showToast('Artigo salvo no repositório privado!');
+      } catch (err) {
+        showToast(err.message);
       }
-
       btn.disabled = false;
       btn.textContent = 'Salvar Artigo';
     }
 
-    // Modal Visualizar
     function openViewModal(id) {
       const art = articles.find(a => a.id === id);
       if (!art) return;
       currentViewingArticle = art;
-
       document.getElementById('viewBadges').innerHTML = `
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint text-espresso">${art.category}</span>
-        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${art.scope === 'Pontual' ? '🎯 Pontual' : '📘 Abrangente'}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint text-espresso">${escapeHtml(art.category)}</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.scope)}</span>
       `;
       document.getElementById('viewTitle').textContent = art.title;
       document.getElementById('viewSymptom').textContent = art.symptom;
       document.getElementById('viewSolution').textContent = art.solution;
-      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t =>
-        `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-50 text-espresso">#${t}</span>`
-      ).join('');
-      document.getElementById('viewMeta').textContent = `Registrado por ${art.author} • Atualizado em ${art.updatedAt}`;
-
-      document.getElementById('viewEditBtn').onclick = () => {
-        closeViewModal();
-        openArticleModal(art.id);
-      };
+      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-50 text-espresso">#${t}</span>`).join('');
+      document.getElementById('viewMeta').textContent = `Por ${art.author} • ${art.updatedAt}`;
+      document.getElementById('viewEditBtn').onclick = () => { closeViewModal(); openArticleModal(art.id); };
       document.getElementById('viewDeleteBtn').onclick = () => deleteArticle(art.id);
-
-      const modal = document.getElementById('viewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('viewModal').classList.remove('hidden');
+      document.getElementById('viewModal').classList.add('flex');
     }
 
     function closeViewModal() {
-      const modal = document.getElementById('viewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('viewModal').classList.add('hidden');
+      document.getElementById('viewModal').classList.remove('flex');
     }
 
     async function deleteArticle(id) {
-      if (!confirm('Tem certeza que deseja excluir este artigo?')) return;
+      if (!confirm('Excluir este artigo?')) return;
       const updated = articles.filter(a => a.id !== id);
-      const ok = await pushToGithub(updated);
-      if (ok) {
+      try {
+        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, 'Remove artigo');
         articles = updated;
         renderArticles();
         closeViewModal();
         showToast('Artigo excluído.');
+      } catch (err) {
+        showToast(err.message);
       }
     }
 
     function copySolution() {
       if (!currentViewingArticle) return;
       navigator.clipboard.writeText(currentViewingArticle.solution);
-      const btn = document.getElementById('copyBtn');
-      btn.textContent = '✅ Copiado!';
-      setTimeout(() => { btn.textContent = '📋 Copiar Solução'; }, 2000);
+      document.getElementById('copyBtn').textContent = '✅ Copiado!';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = '📋 Copiar Solução'; }, 2000);
     }
 
-    // Modal GitHub
-    function openGithubModal() {
-      const cfg = getGhConfig() || {};
-      document.getElementById('ghOwner').value = cfg.owner || '';
-      document.getElementById('ghRepo').value = cfg.repo || '';
-      document.getElementById('ghToken').value = cfg.token || '';
-
-      const modal = document.getElementById('githubModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    // ================= PARAMETRIZAÇÕES (ADMIN) =================
+    function openParamsModal() {
+      if (session.role !== 'admin') return;
+      renderParamsLists();
+      document.getElementById('paramsModal').classList.remove('hidden');
+      document.getElementById('paramsModal').classList.add('flex');
     }
 
-    function closeGithubModal() {
-      const modal = document.getElementById('githubModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function closeParamsModal() {
+      document.getElementById('paramsModal').classList.add('hidden');
+      document.getElementById('paramsModal').classList.remove('flex');
     }
 
-    async function saveGithubConfig(e) {
-      e.preventDefault();
-      const cfg = {
-        owner: document.getElementById('ghOwner').value.trim(),
-        repo: document.getElementById('ghRepo').value.trim(),
-        token: document.getElementById('ghToken').value.trim()
-      };
-      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
-      closeGithubModal();
-      await fetchFromGithub(cfg);
+    function renderParamsLists() {
+      ['scopes', 'categories', 'analysts', 'tags'].forEach(key => {
+        const ul = document.getElementById(`list-${key}`);
+        ul.innerHTML = kbConfig[key].map((item, idx) => `
+          <li class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-gray-200">
+            <span>${key === 'tags' ? '#' : ''}${escapeHtml(item)}</span>
+            <button type="button" onclick="removeParamItem('${key}', ${idx})" class="text-red-500 font-bold hover:text-red-700 cursor-pointer">&times;</button>
+          </li>
+        `).join('');
+      });
     }
 
-    function disconnectGithub() {
-      localStorage.removeItem(GH_CONFIG_KEY);
-      ghFileSha = null;
-      closeGithubModal();
-      updateGhBadge('local', 'Modo Local');
-      showToast('Desconectado do GitHub.');
+    function addParamItem(key, inputId) {
+      const input = document.getElementById(inputId);
+      let val = input.value.trim();
+      if (!val) return;
+      if (key === 'tags') val = val.replace(/^#/, '').toLowerCase();
+      if (!kbConfig[key].includes(val)) {
+        kbConfig[key].push(val);
+        renderParamsLists();
+      }
+      input.value = '';
     }
 
-    // Exportar JSON
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(articles, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `espresso-support-kb-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+    function removeParamItem(key, idx) {
+      kbConfig[key].splice(idx, 1);
+      renderParamsLists();
     }
 
-    // Utilitários
+    async function saveParamsToGithub() {
+      if (session.role !== 'admin') return;
+      const btn = document.getElementById('saveParamsBtn');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      try {
+        configSha = await ghPutFile('config.json', kbConfig, configSha, 'Atualiza parametrizações da base');
+        populateDynamicSelects();
+        closeParamsModal();
+        showToast('Parametrizações salvas para toda a equipe!');
+      } catch (err) {
+        showToast(err.message);
+      }
+      btn.disabled = false;
+      btn.textContent = 'Salvar Parametrizações no GitHub';
+    }
+
     function showToast(msg) {
-      const toast = document.getElementById('toast');
+      const t = document.getElementById('toast');
       document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3200);
+      t.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
   </script>
 </body>
