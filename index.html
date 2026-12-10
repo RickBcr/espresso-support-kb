@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espresso & Sankhya | Base de Conhecimento — Suporte</title>
+  <title>Espresso & Sankhya | Suporte</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
       --brand-bg: #F6F5FA;
       --brand-soft: #F3E8FF;
       --brand-border: #E5D4FA;
-      --brand-glow: rgba(54, 0, 114, 0.18);
+      --brand-glow: rgba(54, 0, 114, 0.16);
     }
 
     body {
@@ -54,38 +54,33 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
 
+    /* Animações fluidas e expressivas */
     @keyframes brandPopIn {
-      0% { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(4px); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); filter: blur(4px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     .animate-brand-in { animation: brandPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
     @keyframes cardCascadeIn {
-      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-card-cascade {
       opacity: 0;
-      animation: cardCascadeIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cardCascadeIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes modalSpringIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      0% { opacity: 0; transform: scale(0.93) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-modal-in { animation: modalSpringIn 0.36s cubic-bezier(0.34, 1.45, 0.64, 1) forwards; }
-
-    @keyframes drawerSpringIn {
-      0% { opacity: 0; transform: translateX(48px) scale(0.98); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
-    }
-    .animate-drawer-in { animation: drawerSpringIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes backdropFadeIn {
       0% { opacity: 0; }
       100% { opacity: 1; }
     }
-    .animate-backdrop { animation: backdropFadeIn 0.28s ease forwards; }
+    .animate-backdrop { animation: backdropFadeIn 0.26s ease forwards; }
 
     .tab-pill-indicator {
       transition:
@@ -94,6 +89,7 @@
         background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Card arejado com animações e spotlight suave */
     .kb-card {
       position: relative;
       overflow: hidden;
@@ -111,7 +107,7 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
-      opacity: 0.78;
+      opacity: 0.75;
       transition: opacity 0.28s ease, height 0.28s ease;
       z-index: 2;
     }
@@ -119,7 +115,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), var(--brand-glow), transparent 70%);
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), var(--brand-glow), transparent 70%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
@@ -127,7 +123,7 @@
     }
     .kb-card:hover {
       transform: translateY(-5px) scale(1.008);
-      box-shadow: 0 22px 38px -14px var(--brand-glow), 0 8px 16px -6px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 22px 38px -14px var(--brand-glow), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
       border-color: var(--brand-primary);
     }
     .kb-card:hover::before {
@@ -143,9 +139,9 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-black/10">
+<body class="min-h-screen flex flex-col">
 
-  <!-- COFRE CRIPTOGRAFADO CONFIGURADO -->
+  <!-- COFRE CRIPTOGRAFADO -->
   <script>
     const VAULT_CONFIG = {
       owner: "RickBcr",
@@ -155,612 +151,460 @@
     };
   </script>
 
-  <!-- Inputs ocultos para seleção de imagens -->
+  <!-- Inputs ocultos para imagens -->
   <input type="file" id="inlineImgInput" accept="image/*" class="hidden" onchange="handleInlineImgFile(event)" />
   <input type="file" id="attachImgInput" accept="image/*" multiple class="hidden" onchange="handleAttachImgFiles(event)" />
 
-  <!-- TELA DE BLOQUEIO / LOGIN -->
-  <div id="loginScreen" class="fixed inset-0 bg-brand theme-transition z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/5 blur-3xl"></div>
-      <div class="absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/15 blur-3xl"></div>
-    </div>
-
-    <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-8 sm:p-9 shadow-2xl relative z-10 border border-white/40 animate-modal-in">
-      <div class="flex flex-col items-center text-center mb-7">
-        <div class="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center mb-4 shadow-lg overflow-hidden p-3">
+  <!-- =====================================================================
+       TELA DE LOGIN AREJADA
+       ===================================================================== -->
+  <div id="loginScreen" class="fixed inset-0 bg-brand theme-transition z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 sm:p-10 shadow-2xl animate-modal-in">
+      <div class="flex flex-col items-center text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-4 p-3 shadow-md">
           <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
         </div>
-        <div class="flex items-baseline gap-1.5">
+        <div class="flex items-baseline gap-2">
           <h1 class="text-2xl font-extrabold tracking-tight text-brand">Espresso</h1>
-          <span class="text-xs font-medium text-gray-400">by Sankhya</span>
+          <span class="text-sm font-medium text-gray-400">by Sankhya</span>
         </div>
-        <p class="text-xs text-gray-500 mt-1.5">Base de Conhecimento • Suporte Especializado</p>
+        <p class="text-sm text-gray-500 mt-1.5">Documentação Interna • Suporte</p>
       </div>
 
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Senha de Acesso</label>
-          <input type="password" id="loginPassword" required placeholder="Digite sua senha de analista ou admin..." class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-brand focus:ring-4 focus:ring-black/5 outline-none text-sm transition" />
+          <input type="password" id="loginPassword" required placeholder="Digite sua senha de acesso..." class="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:border-brand outline-none text-sm transition" />
         </div>
 
-        <p id="loginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl border border-red-100"></p>
+        <p id="loginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl"></p>
 
-        <button type="submit" id="loginBtn" class="w-full py-3.5 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md hover:shadow-lg transition cursor-pointer">
-          Desbloquear Plataforma
+        <button type="submit" id="loginBtn" class="w-full py-3.5 rounded-2xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm hover:shadow transition cursor-pointer">
+          Entrar
         </button>
       </form>
 
-      <div class="mt-7 pt-4 border-t border-gray-100 flex items-center justify-between text-[11px]">
-        <span class="text-gray-400 inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          AES-256 Local
-        </span>
-        <button type="button" onclick="openVaultWizard()" class="font-bold text-brand hover:underline cursor-pointer">
-          Gerar Chaves do Cofre
+      <div class="mt-7 pt-5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+        <span>AES-256 Local</span>
+        <button type="button" onclick="openVaultWizard()" class="font-semibold text-brand hover:underline cursor-pointer">
+          Configurar Cofre
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: ASSISTENTE GERADOR DE COFRE -->
-  <div id="vaultWizardModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 animate-backdrop">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+  <!-- MODAL: GERADOR DE COFRE -->
+  <div id="vaultWizardModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 animate-backdrop">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
       <div class="bg-brand text-white px-6 py-4 flex items-center justify-between shrink-0">
         <h3 class="text-base font-bold">Gerador de Cofre Criptografado</h3>
-        <button onclick="closeVaultWizard()" aria-label="Fechar" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
+        <button onclick="closeVaultWizard()" aria-label="Fechar" class="w-8 h-8 rounded-xl hover:bg-white/15 flex items-center justify-center text-white transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <form onsubmit="generateVaultBlobs(event)" class="p-6 space-y-4 overflow-y-auto custom-scroll">
-        <p class="text-xs text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200/80 leading-relaxed">
-          Preencha os dados do seu <strong>repositório privado</strong> e defina as duas senhas. O navegador cifra o Token localmente sem expor credenciais.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Usuário GitHub *</label>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Usuário GitHub</label>
             <input type="text" id="wizOwner" required placeholder="seu-usuario" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Repositório Privado *</label>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Repositório Privado</label>
             <input type="text" id="wizRepo" required placeholder="espresso-kb-dados" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Personal Access Token (Read & Write) *</label>
+          <label class="block text-xs font-bold text-gray-600 mb-1.5">Personal Access Token</label>
           <input type="password" id="wizToken" required placeholder="github_pat_..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Senha dos Analistas *</label>
-            <input type="text" id="wizAnalystPass" required placeholder="Ex: suporte2026" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Senha Analistas</label>
+            <input type="text" id="wizAnalystPass" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Senha dos Admins *</label>
-            <input type="text" id="wizAdminPass" required placeholder="Ex: admin@espresso" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Senha Admins</label>
+            <input type="text" id="wizAdminPass" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold bg-brand text-white hover:bg-brand-dark transition cursor-pointer">
-          Gerar Código Criptografado
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-brand text-white hover:bg-brand-dark transition cursor-pointer">
+          Gerar Código
         </button>
 
-        <div id="wizOutputBox" class="hidden space-y-2 pt-2">
-          <label class="block text-xs font-bold text-emerald-700">Substitua o <code class="bg-gray-100 px-1 rounded">VAULT_CONFIG</code> no topo do <code class="bg-gray-100 px-1 rounded">index.html</code>:</label>
-          <textarea id="wizOutputCode" rows="5" readonly class="w-full p-3 rounded-xl bg-gray-900 text-emerald-300 font-mono text-[11px] custom-scroll"></textarea>
+        <div id="wizOutputBox" class="hidden space-y-2.5 pt-2">
+          <textarea id="wizOutputCode" rows="4" readonly class="w-full p-3.5 rounded-xl bg-gray-900 text-emerald-300 font-mono text-xs custom-scroll"></textarea>
           <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent text-on-accent cursor-pointer">
-            Copiar Bloco Gerado
+            Copiar Bloco
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL -->
+  <!-- =====================================================================
+       APLICAÇÃO PRINCIPAL (ESPAÇADA, FLUÍDA E LEGÍVEL)
+       ===================================================================== -->
   <div id="appContainer" class="hidden flex-1 flex-col">
-    <header class="bg-brand theme-transition text-white relative overflow-hidden shadow-md">
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
-        <div class="absolute left-1/3 -bottom-24 w-72 h-72 rounded-full bg-black/15 blur-2xl"></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 relative z-10">
+    <header class="bg-brand theme-transition text-white shadow-sm">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-5">
         <!-- Linha Superior -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div id="brandIdentityBox" class="flex items-center gap-4 animate-brand-in">
-            <div id="brandLogoSlot" class="h-12 px-3 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm theme-transition">
-              <img id="brandLogoImg" src="./logo-espresso.png?v=3" alt="Logo do Produto" class="h-8 w-auto object-contain" />
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div id="brandIdentityBox" class="flex items-center gap-3.5 animate-brand-in">
+            <div id="brandLogoSlot" class="h-11 px-3 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 theme-transition">
+              <img id="brandLogoImg" src="./logo-espresso.png?v=3" alt="Logo" class="h-7 w-auto object-contain" />
             </div>
-            <div>
-              <div class="flex flex-wrap items-baseline gap-2">
-                <span id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
-                <span id="brandSubSignature" class="text-xs font-medium text-white/80 tracking-wide">by Sankhya</span>
-                <span id="brandBadge" class="ml-1 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/15 text-accent border border-white/20 theme-transition">Suporte</span>
-              </div>
-              <p id="brandSubtitle" class="text-xs text-white/80 mt-0.5">Base de Conhecimento • Gestão de Despesas Corporativas</p>
+            <div class="flex items-baseline gap-2">
+              <span id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
+              <span id="brandSubSignature" class="text-sm font-medium text-white/75">by Sankhya</span>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="roleBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-black/20 border border-white/15 text-white/95"></span>
+          <div class="flex items-center gap-2.5">
+            <span id="roleBadge" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 text-white/95"></span>
 
-            <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
               Parametrizações
             </button>
 
-            <button onclick="openArticleModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent theme-transition shadow-sm hover:shadow cursor-pointer">
+            <button onclick="openArticleModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent theme-transition shadow-xs cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               Novo Artigo
             </button>
 
-            <button onclick="logout()" title="Bloquear tela" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-black/20 hover:bg-red-500/85 text-white/90 hover:text-white transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <button onclick="logout()" class="px-3 py-2 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer">
               Sair
             </button>
           </div>
         </div>
 
-        <!-- Barra de Abas de Produto -->
-        <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between flex-wrap gap-3">
-          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/20 backdrop-blur-xs p-1 rounded-2xl border border-white/15 overflow-x-auto max-w-full">
-            <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent shadow-sm pointer-events-none"></div>
+        <!-- Seletor de Produto -->
+        <div class="mt-5 pt-4 border-t border-white/15">
+          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/20 p-1 rounded-2xl overflow-x-auto max-w-full">
+            <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent pointer-events-none"></div>
 
-            <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
+            <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer">
               <span class="w-5 h-5 rounded-md bg-[#360072] flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
               </span>
               <span>Espresso</span>
             </button>
 
-            <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
+            <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer">
               <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-sankhya-despesas.png?v=3" alt="Sankhya Despesas" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Despesas</span>
             </button>
 
-            <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
+            <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer">
               <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-sankhya-beneficios.png?v=3" alt="Sankhya Benefícios" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Benefícios</span>
             </button>
           </div>
-
-          <span id="productScopeHint" class="text-[11px] text-white/85 font-medium">
-            Base exclusiva • Espresso by Sankhya
-          </span>
         </div>
       </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
-      <!-- Barra de Busca e Filtros -->
-      <div class="bg-white rounded-2xl shadow-xs border border-brand-subtle theme-transition p-4 sm:p-5 mb-6">
-        <div class="flex flex-col lg:flex-row gap-3">
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Buscar por erro, sintoma, regra ou tag... (atalho: /)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand focus:ring-4 focus:ring-black/5 outline-none text-sm theme-transition" />
-          </div>
-
-          <select id="categoryFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white outline-none focus:border-brand"></select>
-          <select id="scopeFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white outline-none focus:border-brand"></select>
-          <select id="modalityFilter" onchange="renderArticles(false)" class="hidden px-3.5 py-2.5 rounded-xl border border-brand-subtle text-sm font-semibold text-brand bg-brand-soft/60 outline-none focus:border-brand"></select>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8">
+      <!-- Barra de Busca e Filtros Espaçada -->
+      <div class="flex flex-col lg:flex-row gap-3 mb-6">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Buscar artigo... (atalho: /)" class="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-200 bg-white focus:border-brand outline-none text-sm transition" />
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-gray-100 text-xs text-gray-500">
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" id="favFilterBtn" onclick="toggleFavFilter()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-gray-200 text-gray-600 hover:border-brand hover:text-brand font-semibold transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-              Favoritos
-            </button>
-            <div id="activeTagContainer">Clique em uma #tag nos cards para filtrar.</div>
-          </div>
-          <div class="font-semibold text-brand theme-transition"><span id="articleCount">0</span> artigo(s)</div>
-        </div>
+        <select id="categoryFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
+        <select id="scopeFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
+        <select id="tagFilter" onchange="renderArticles(false)" class="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
+        <select id="modalityFilter" onchange="renderArticles(false)" class="hidden px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none focus:border-brand"></select>
+
+        <button type="button" id="favFilterBtn" onclick="toggleFavFilter()" class="px-4 py-3 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm font-semibold text-gray-600 hover:border-brand transition cursor-pointer">
+          ★ Favoritos
+        </button>
+      </div>
+
+      <!-- Contador -->
+      <div class="flex items-center justify-between mb-5 text-xs sm:text-sm text-gray-500">
+        <span id="productCountLabel" class="font-medium">0 artigos</span>
+        <button id="clearFiltersBtn" onclick="clearAllFilters()" class="hidden text-brand font-bold hover:underline cursor-pointer">Limpar filtros</button>
       </div>
 
       <!-- Estado Vazio -->
-      <div id="emptyState" class="hidden bg-white rounded-3xl border border-brand-subtle theme-transition p-12 text-center max-w-xl mx-auto my-10 shadow-xs animate-modal-in">
-        <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand mx-auto mb-4 flex items-center justify-center">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        </div>
-        <h2 id="emptyStateTitle" class="text-lg font-bold text-gray-900 mb-1.5">Nenhum artigo registrado neste produto</h2>
-        <p class="text-xs text-gray-500 mb-6">Crie o primeiro registro para compartilhar soluções rápidas com o time.</p>
-        <button onclick="openArticleModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white theme-transition shadow-sm cursor-pointer">+ Criar Primeiro Artigo</button>
+      <div id="emptyState" class="hidden bg-white rounded-3xl border border-gray-200/80 p-14 text-center max-w-md mx-auto my-12 animate-modal-in">
+        <h2 id="emptyStateTitle" class="text-lg font-bold text-gray-900 mb-2">Nenhum artigo encontrado</h2>
+        <p class="text-sm text-gray-500 mb-6">Crie o primeiro registro para este produto.</p>
+        <button onclick="openArticleModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand hover:bg-brand-dark text-white transition cursor-pointer">+ Novo Artigo</button>
       </div>
 
-      <!-- Grade de Cards -->
-      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <!-- Grade de Cards Arejados e Animados -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </main>
   </div>
 
   <!-- =====================================================================
-       MODAL EDITOR COM VÍNCULO À BASE OFICIAL + JEITO ESPRESSO DE ATENDER
+       MODAL EDITOR (ESPAÇADO, COM TAGS EM CAIXINHA SUSPENSA)
        ===================================================================== -->
-  <div id="articleModal" class="fixed inset-0 bg-black/65 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-5 animate-backdrop">
-    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
-      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          </div>
-          <div>
-            <span id="modalProductLabel" class="text-[10px] font-bold uppercase tracking-widest text-accent block">Espresso</span>
-            <h3 id="modalTitle" class="text-base sm:text-lg font-bold">Novo Artigo na Base</h3>
-          </div>
+  <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 sm:p-6 animate-backdrop">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand theme-transition text-white px-7 py-5 flex items-center justify-between shrink-0">
+        <div>
+          <span id="modalProductLabel" class="text-xs font-bold uppercase tracking-wider text-accent block mb-0.5">Espresso</span>
+          <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo</h3>
         </div>
-        <button onclick="closeArticleModal()" aria-label="Fechar" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
+        <button onclick="closeArticleModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl hover:bg-white/15 flex items-center justify-center text-white transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <form onsubmit="saveArticle(event)" class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-        <!-- Coluna Esquerda: Formulário -->
-        <div class="lg:col-span-7 p-6 space-y-5 overflow-y-auto custom-scroll border-b lg:border-b-0 lg:border-r border-gray-100">
-          <input type="hidden" id="editArticleId" />
+      <form onsubmit="saveArticle(event)" class="p-7 space-y-5 overflow-y-auto custom-scroll">
+        <input type="hidden" id="editArticleId" />
 
-          <div class="space-y-3">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">1. Produto de Destino (altera o tema automaticamente)</label>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-form-prod="espresso" onclick="selectFormProduct('espresso')" class="form-prod-btn px-3 py-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer">
-                  Espresso
-                </button>
-                <button type="button" data-form-prod="sankhya_despesas" onclick="selectFormProduct('sankhya_despesas')" class="form-prod-btn px-3 py-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer">
-                  Sankhya Despesas
-                </button>
-                <button type="button" data-form-prod="sankhya_beneficios" onclick="selectFormProduct('sankhya_beneficios')" class="form-prod-btn px-3 py-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer">
-                  Sankhya Benefícios
-                </button>
-              </div>
-              <input type="hidden" id="artProduct" value="espresso" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">2. Título do Artigo *</label>
-              <input type="text" id="artTitle" oninput="handleEditorTextChange()" required placeholder="Ex: Erro ao sincronizar reembolso aprovado no ERP" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition" />
-            </div>
+        <!-- Produto e Título -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Título *</label>
+            <input type="text" id="artTitle" required placeholder="Ex: Como desativar usuários em massa" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
-
-          <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/70 space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Categoria *</label>
-                <select id="artCategory" onchange="updateEditorPreview()" required class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Analista Responsável *</label>
-                <select id="artAuthor" onchange="updateEditorPreview()" required class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand"></select>
-              </div>
-            </div>
-
-            <div id="artModalityWrapper" class="hidden">
-              <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Modalidade / Frente</label>
-              <select id="artModality" onchange="updateEditorPreview()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand"></select>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1.5">Escopo do Impacto *</label>
-              <div id="artScopePills" class="flex flex-wrap gap-2"></div>
-              <input type="hidden" id="artScope" required />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1.5">Tags Oficiais deste Produto</label>
-              <div id="artTagsSelector" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">3. Sintoma / Cenário Relatado *</label>
-              <textarea id="artSymptom" oninput="handleEditorTextChange()" rows="2" required placeholder="Descreva o comportamento observado pelo cliente ou mensagem de erro..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
-            </div>
-
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <label class="text-[11px] font-bold uppercase text-gray-500">4. Solução Interna / Passo a Passo *</label>
-                <div class="inline-flex flex-wrap items-center gap-1 bg-gray-100 p-1 rounded-xl text-[11px]">
-                  <button type="button" onclick="insertSnippet('1. ')" class="px-2 py-0.5 rounded-lg hover:bg-white font-semibold text-gray-700 cursor-pointer">+ Passo</button>
-                  <button type="button" onclick="insertSnippet('• ')" class="px-2 py-0.5 rounded-lg hover:bg-white font-semibold text-gray-700 cursor-pointer">• Lista</button>
-                  <button type="button" onclick="insertSnippet('⚠️ Atenção: ')" class="px-2 py-0.5 rounded-lg hover:bg-white font-semibold text-amber-700 cursor-pointer">Aviso</button>
-                  <button type="button" onclick="triggerInlineImageUpload()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-brand text-white font-bold shadow-2xs hover:bg-brand-dark cursor-pointer">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                    + Imagem no Texto
-                  </button>
-                </div>
-              </div>
-              <textarea id="artSolution" oninput="handleEditorTextChange()" onpaste="handleSolutionPaste(event)" rows="5" required placeholder="Escreva o passo a passo técnico. Você pode colar prints (Ctrl+V) aqui ou clicar em '+ Imagem no Texto' para inserir logo abaixo da linha..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
-
-              <div id="inlineImagesManager" class="hidden mt-2 space-y-1.5"></div>
-            </div>
-
-            <!-- Campo de Artigo da Base de Conhecimento Oficial (Puxado automaticamente ou selecionado) -->
-            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200/90 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <label class="text-[11px] font-bold uppercase tracking-wider text-brand block">5. Artigo da Base de Conhecimento Oficial</label>
-                  <span class="text-[11px] text-gray-500">Sugerido automaticamente conforme o assunto ou selecione manualmente</span>
-                </div>
-                <button type="button" onclick="autoDetectKbRef(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-gray-200 hover:border-brand text-brand cursor-pointer">
-                  Detectar Automaticamente
-                </button>
-              </div>
-              <select id="artKbRefSelect" onchange="updateEditorPreview()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand"></select>
-            </div>
-
-            <!-- Campo editável de Resposta Oficial ao Cliente (Jeito Espresso de Atender) -->
-            <div class="bg-brand-soft/55 p-4 rounded-2xl border border-brand-subtle space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <label class="text-[11px] font-bold uppercase tracking-wider text-brand block">6. Resposta ao Cliente (Jeito Espresso de Atender)</label>
-                  <span class="text-[11px] text-gray-500">Um dedo de prosa e um cafezinho: Contextualização → Solução → Encerramento aberto</span>
-                </div>
-                <button type="button" onclick="fillCustomerReplyFromSolution()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-brand-subtle text-brand hover:bg-brand hover:text-white transition cursor-pointer">
-                  Gerar no Jeito Espresso
-                </button>
-              </div>
-              <textarea id="artCustomerReply" rows="5" placeholder="Personalize aqui a resposta pronta no Jeito Espresso de Atender (ou deixe em branco para gerar automaticamente a partir da solução)..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
-            </div>
-
-            <!-- Imagens em Anexo -->
-            <div class="bg-gray-50/90 p-4 rounded-2xl border border-dashed border-gray-300 space-y-3">
-              <div class="flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-gray-700 block">7. Imagens em Anexo (Opcional)</span>
-                  <span class="text-[11px] text-gray-500">Para referenciar como "Conforme imagem em anexo" no final do artigo</span>
-                </div>
-                <button type="button" onclick="document.getElementById('attachImgInput').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-gray-200 hover:border-brand text-brand shadow-2xs transition cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-                  Anexar Imagem
-                </button>
-              </div>
-              <div id="attachmentsListEditor" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-            </div>
-          </div>
-
-          <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-100">
-            <button type="button" onclick="closeArticleModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition cursor-pointer">Cancelar</button>
-            <button type="submit" id="saveArticleBtn" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm transition cursor-pointer">Publicar Artigo</button>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Produto *</label>
+            <select id="artProduct" onchange="selectFormProduct(this.value, false)" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 bg-white outline-none focus:border-brand">
+              <option value="espresso">Espresso</option>
+              <option value="sankhya_despesas">Sankhya Despesas</option>
+              <option value="sankhya_beneficios">Sankhya Benefícios</option>
+            </select>
           </div>
         </div>
 
-        <!-- Coluna Direita: Pré-Visualização Viva -->
-        <div class="hidden lg:flex lg:col-span-5 bg-gray-50/90 p-6 flex-col justify-between overflow-y-auto custom-scroll">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Pré-visualização ao vivo</span>
-              <span id="previewProdPill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-brand text-white">Espresso</span>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-sm space-y-4">
-              <div class="flex flex-wrap gap-1.5" id="previewBadges"></div>
-              <h4 id="previewTitle" class="text-base font-bold text-gray-900 leading-snug">Título do artigo aparecerá aqui...</h4>
-              <div class="bg-brand-soft/70 border border-brand-subtle rounded-xl p-3">
-                <span class="text-[10px] font-bold uppercase text-brand block mb-0.5">Sintoma</span>
-                <p id="previewSymptom" class="text-xs text-gray-600">O cenário relatado será exibido neste destaque.</p>
-              </div>
-              <div>
-                <span class="text-[10px] font-bold uppercase text-gray-400 block mb-1.5">Procedimento</span>
-                <div id="previewSolution" class="text-xs text-gray-700 leading-relaxed space-y-2">Os passos da solução aparecerão aqui...</div>
-              </div>
-              <div id="previewAttachments" class="hidden pt-3 border-t border-gray-100 space-y-2">
-                <span class="text-[10px] font-bold uppercase text-gray-400 block">Anexos</span>
-                <div id="previewAttachmentsGrid" class="grid grid-cols-2 gap-2"></div>
-              </div>
-              <div id="previewTags" class="flex flex-wrap gap-1 pt-2 border-t border-gray-100"></div>
-            </div>
-
-            <!-- Prévia do Artigo Oficial da Base de Conhecimento -->
-            <div id="previewKbRefCard" class="hidden bg-white rounded-2xl border border-brand-subtle p-4 shadow-2xs space-y-1.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand block">📚 Artigo da Base de Conhecimento</span>
-              <p id="previewKbRefTitle" class="text-xs font-bold text-gray-800"></p>
-              <p id="previewKbRefLink" class="text-[11px] text-gray-500 truncate"></p>
-            </div>
+        <!-- Classificações em caixinhas uniformes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Categoria *</label>
+            <select id="artCategory" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
           </div>
 
-          <p class="text-[11px] text-gray-400 mt-4 leading-relaxed">
-            Dica: você pode colar prints direto da área de transferência (<strong>Ctrl + V</strong>) dentro da solução para inserir no meio do texto.
-          </p>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Escopo *</label>
+            <select id="artScope" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Analista Responsável *</label>
+            <select id="artAuthor" required class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
+          </div>
+
+          <!-- Caixinha suspensa de Tags -->
+          <div class="relative" id="tagsDropdownContainer">
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Tags</label>
+            <button type="button" onclick="toggleTagsDropdown()" id="tagsDropdownBtn" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 flex items-center justify-between outline-none focus:border-brand cursor-pointer">
+              <span id="tagsDropdownLabel" class="truncate text-gray-400">Selecionar tags...</span>
+              <svg class="w-4 h-4 text-gray-400 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="tagsDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-xl p-2.5 z-30 max-h-48 overflow-y-auto custom-scroll space-y-1"></div>
+          </div>
+
+          <div id="artModalityWrapper" class="hidden sm:col-span-2">
+            <label class="block text-xs font-bold text-gray-600 mb-1.5">Modalidade</label>
+            <select id="artModality" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 text-sm font-medium bg-white text-gray-800 outline-none focus:border-brand"></select>
+          </div>
+        </div>
+
+        <!-- Sintoma -->
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1.5">Sintoma / Contexto *</label>
+          <textarea id="artSymptom" rows="2" required placeholder="Descreva o cenário ou problema..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm leading-relaxed outline-none focus:border-brand"></textarea>
+        </div>
+
+        <!-- Solução + Imagens Inline -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label class="text-xs font-bold text-gray-600">Solução / Passo a Passo *</label>
+            <button type="button" onclick="triggerInlineImageUpload()" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Inserir imagem no texto
+            </button>
+          </div>
+          <textarea id="artSolution" onpaste="handleSolutionPaste(event)" rows="5" required placeholder="Escreva os passos (cole prints com Ctrl+V ou use o botão acima para inserir abaixo do texto)..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm leading-relaxed outline-none focus:border-brand"></textarea>
+          <div id="inlineImagesManager" class="hidden mt-2.5 space-y-2"></div>
+        </div>
+
+        <!-- Resposta Oficial ao Cliente (Jeito Espresso) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label class="text-xs font-bold text-gray-600">Resposta ao Cliente (Jeito Espresso)</label>
+            <button type="button" onclick="fillCustomerReplyFromSolution()" class="text-xs font-bold text-brand hover:underline cursor-pointer">
+              Gerar a partir da solução
+            </button>
+          </div>
+          <textarea id="artCustomerReply" rows="4" placeholder="Opcional: personalize a resposta pronta (se vazio, será gerada automaticamente no Jeito Espresso)..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm leading-relaxed outline-none focus:border-brand"></textarea>
+        </div>
+
+        <!-- Anexos -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold text-gray-600">Imagens em Anexo</span>
+          <button type="button" onclick="document.getElementById('attachImgInput').click()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 hover:border-brand text-gray-700 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+            Anexar Imagem
+          </button>
+        </div>
+        <div id="attachmentsListEditor" class="hidden grid grid-cols-3 gap-3"></div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+          <button type="button" onclick="closeArticleModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition cursor-pointer">Cancelar</button>
+          <button type="submit" id="saveArticleBtn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent transition cursor-pointer">Salvar Artigo</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- =====================================================================
-       GAVETA IMERSIVA DE VISUALIZAÇÃO DO ARTIGO
+       MODAL CENTRALIZADO DE LEITURA (ESPAÇADO E CONFORTÁVEL)
        ===================================================================== -->
-  <div id="viewModal" class="fixed inset-0 bg-black/55 backdrop-blur-xs hidden justify-end z-50 animate-backdrop">
-    <div onclick="closeViewModal()" class="flex-1"></div>
+  <div id="viewModal" onclick="closeViewModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 sm:p-6 animate-backdrop">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <!-- Barra Superior -->
+      <div class="px-7 py-4 border-b border-gray-100 flex items-center justify-between gap-3 shrink-0 bg-white">
+        <div id="viewBadges" class="flex flex-wrap items-center gap-2"></div>
 
-    <div class="bg-white w-full max-w-2xl h-full flex flex-col shadow-2xl animate-drawer-in overflow-hidden">
-      <div class="bg-brand theme-transition text-white px-6 py-5 shrink-0">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div id="viewBadges" class="flex flex-wrap gap-1.5"></div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="navigateArticle(-1)" title="Artigo anterior" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <button type="button" onclick="navigateArticle(1)" title="Próximo artigo" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            </button>
-            <button type="button" id="viewFavBtn" onclick="toggleCurrentFavorite()" title="Favoritar artigo" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-            </button>
-            <button type="button" onclick="closeViewModal()" aria-label="Fechar" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <h3 id="viewTitle" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
-        <div id="viewMeta" class="text-xs text-white/75 mt-1.5 font-medium"></div>
-
-        <!-- Abas Interativas Internas -->
-        <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/15 text-xs">
-          <button type="button" data-view-tab="full" onclick="switchViewTab('full')" class="view-mode-tab px-3 py-1.5 rounded-lg font-bold bg-accent text-on-accent transition cursor-pointer">
-            Visão Completa
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="navigateArticle(-1)" title="Anterior" class="w-9 h-9 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-500 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <button type="button" data-view-tab="checklist" onclick="switchViewTab('checklist')" class="view-mode-tab px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">
+          <button type="button" onclick="navigateArticle(1)" title="Próximo" class="w-9 h-9 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-500 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="viewFavBtn" onclick="toggleCurrentFavorite()" title="Favoritar" class="w-9 h-9 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-500 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </button>
+          <button type="button" onclick="closeViewModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-500 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cabeçalho Editorial + Abas -->
+      <div class="px-7 sm:px-9 pt-6 pb-0 border-b border-gray-100 shrink-0">
+        <h2 id="viewTitle" class="text-xl sm:text-2xl font-extrabold text-gray-900 leading-snug"></h2>
+        <p id="viewMeta" class="text-xs text-gray-400 mt-2"></p>
+
+        <div class="flex gap-6 mt-6 text-xs sm:text-sm font-bold">
+          <button type="button" data-view-tab="full" onclick="switchViewTab('full')" class="view-mode-tab pb-3.5 border-b-2 border-brand text-brand transition cursor-pointer">
+            Artigo
+          </button>
+          <button type="button" data-view-tab="checklist" onclick="switchViewTab('checklist')" class="view-mode-tab pb-3.5 border-b-2 border-transparent text-gray-400 hover:text-gray-700 transition cursor-pointer">
             Checklist
           </button>
-          <button type="button" data-view-tab="reply" onclick="switchViewTab('reply')" class="view-mode-tab px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">
+          <button type="button" data-view-tab="reply" onclick="switchViewTab('reply')" class="view-mode-tab pb-3.5 border-b-2 border-transparent text-gray-400 hover:text-gray-700 transition cursor-pointer">
             Resposta ao Cliente
           </button>
-          <button type="button" data-view-tab="thread" onclick="switchViewTab('thread')" class="view-mode-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">
-            <span>Discussão Interna</span>
-            <span id="threadTabBadge" class="text-[10px] font-extrabold px-1.5 py-0.2 rounded-full bg-white/20">0</span>
+          <button type="button" data-view-tab="thread" onclick="switchViewTab('thread')" class="view-mode-tab pb-3.5 border-b-2 border-transparent text-gray-400 hover:text-gray-700 inline-flex items-center gap-2 transition cursor-pointer">
+            <span>Discussão</span>
+            <span id="threadTabBadge" class="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Conteúdo Rolável da Gaveta -->
-      <div class="flex-1 p-6 space-y-5 overflow-y-auto custom-scroll bg-gray-50/40">
-        <!-- Modo 1: Visão Completa -->
-        <div id="viewPaneFull" class="space-y-5">
-          <!-- Bloco Destacado: Artigo da Base de Conhecimento Oficial + Link -->
-          <div id="viewKbSourceCard" class="hidden bg-white border-2 border-brand/25 rounded-2xl p-4 shadow-2xs space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                Artigo da Base de Conhecimento
-              </span>
-              <span id="viewKbSourceBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-soft text-brand">Referência Oficial</span>
-            </div>
-            <p id="viewKbSourceTitle" class="text-sm font-bold text-gray-900 leading-snug"></p>
-            <div id="viewKbSourceAction"></div>
+      <!-- Corpo Rolável -->
+      <div class="flex-1 px-7 sm:px-9 py-7 overflow-y-auto custom-scroll">
+        <!-- Aba 1: Artigo -->
+        <div id="viewPaneFull" class="space-y-7">
+          <div class="border-l-2 border-brand pl-4 py-1">
+            <span class="text-xs font-bold text-gray-400 block mb-1.5">Sintoma / Contexto</span>
+            <p id="viewSymptom" class="text-sm text-gray-700 whitespace-pre-line leading-relaxed"></p>
           </div>
 
-          <div class="bg-brand-soft/80 border border-brand-subtle rounded-2xl p-4">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand block mb-1.5">Sintoma / Contexto</span>
-            <p id="viewSymptom" class="text-sm text-gray-800 whitespace-pre-line leading-relaxed"></p>
-          </div>
-
-          <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs">
-            <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-gray-100">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Solução / Procedimento</span>
-              <button onclick="copySolution()" id="copyBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent/35 hover:bg-accent text-on-accent transition cursor-pointer">
-                Copiar Texto
-              </button>
-            </div>
-            <div id="viewSolution" class="text-sm text-gray-800 leading-relaxed space-y-3"></div>
-          </div>
-
-          <div id="viewAttachmentsBox" class="hidden bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs space-y-3">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Imagens em Anexo (clique para ampliar)</span>
-            </div>
-            <div id="viewAttachmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
-
-          <div id="viewTags" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- Modo 2: Checklist Interativo -->
-        <div id="viewPaneChecklist" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs">
+          <div>
             <div class="flex items-center justify-between mb-3">
-              <div>
-                <h4 class="text-sm font-bold text-gray-900">Acompanhamento de Execução</h4>
-                <p class="text-xs text-gray-500">Marque cada etapa conforme executa no atendimento</p>
-              </div>
-              <span id="checklistProgressText" class="text-xs font-extrabold text-brand bg-brand-soft px-2.5 py-1 rounded-full">0%</span>
-            </div>
-            <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-4">
-              <div id="checklistProgressBar" class="h-full bg-brand transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <div id="checklistItemsContainer" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <!-- Modo 3: Resposta ao Cliente (SOMENTE JEITO ESPRESSO DE ATENDER — BLOQUEADA PARA EDIÇÃO AQUI) -->
-        <div id="viewPaneReply" class="hidden space-y-3">
-          <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h4 class="text-sm font-bold text-gray-900">Jeito Espresso de Atender</h4>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-soft text-brand">Um dedo de prosa e um cafezinho</span>
-                </div>
-                <p class="text-[11px] text-gray-500 mt-0.5">Campo somente leitura — para personalizar o texto, clique em "Editar Artigo"</p>
-              </div>
-              <button type="button" onclick="copyCustomerReply()" id="copyReplyBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-2xs transition cursor-pointer">
-                Copiar Resposta
+              <span class="text-xs font-bold text-gray-400">Procedimento</span>
+              <button onclick="copySolution()" id="copyBtn" class="text-xs font-bold text-brand hover:underline cursor-pointer">
+                Copiar texto
               </button>
             </div>
-
-            <textarea id="customerReplyBox" rows="11" readonly class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50/90 text-sm text-gray-800 leading-relaxed outline-none cursor-default select-all"></textarea>
+            <div id="viewSolution" class="text-sm text-gray-800 leading-relaxed space-y-4"></div>
           </div>
+
+          <div id="viewAttachmentsBox" class="hidden pt-5 border-t border-gray-100 space-y-3">
+            <span class="text-xs font-bold text-gray-400 block">Anexos</span>
+            <div id="viewAttachmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div id="viewTags" class="flex flex-wrap gap-2 pt-2"></div>
         </div>
 
-        <!-- Modo 4: Thread Interna de Discussão -->
-        <div id="viewPaneThread" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs space-y-4">
-            <div>
-              <h4 class="text-sm font-bold text-gray-900">Thread Interna do Time</h4>
-              <p class="text-xs text-gray-500">Adicione dúvidas, complementos, casos relacionados ou atualizações de contorno</p>
-            </div>
-
-            <div id="threadMessagesList" class="space-y-3 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
-
-            <form onsubmit="postThreadComment(event)" class="pt-3 border-t border-gray-100 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">Colaborador</label>
-                  <select id="threadAuthorSelect" required class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand"></select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">Tipo de Interação</label>
-                  <select id="threadTypeSelect" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-800 outline-none focus:border-brand">
-                    <option value="Complemento">💡 Complemento / Dica</option>
-                    <option value="Dúvida">❓ Dúvida sobre o cenário</option>
-                    <option value="Atualização">🔄 Atualização / Status</option>
-                  </select>
-                </div>
-              </div>
-
-              <textarea id="threadCommentInput" rows="2" required placeholder="Escreva sua pergunta ou complemento interno para a equipe..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
-
-              <div class="flex justify-end">
-                <button type="submit" id="postThreadBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white transition cursor-pointer">
-                  Publicar na Thread
-                </button>
-              </div>
-            </form>
+        <!-- Aba 2: Checklist -->
+        <div id="viewPaneChecklist" class="hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-500">Marque os passos concluídos</span>
+            <span id="checklistProgressText" class="text-sm font-bold text-brand">0%</span>
           </div>
+          <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-brand transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="checklistItemsContainer" class="space-y-2.5 pt-1"></div>
+        </div>
+
+        <!-- Aba 3: Resposta ao Cliente (Jeito Espresso — Somente Leitura) -->
+        <div id="viewPaneReply" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-gray-900">Jeito Espresso de Atender</h4>
+              <p class="text-xs text-gray-400 mt-0.5">Somente leitura — para editar o texto, abra a edição do artigo</p>
+            </div>
+            <button type="button" onclick="copyCustomerReply()" id="copyReplyBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent transition cursor-pointer">
+              Copiar Resposta
+            </button>
+          </div>
+          <textarea id="customerReplyBox" rows="10" readonly class="w-full p-4 rounded-2xl border border-gray-200 bg-gray-50 text-sm text-gray-800 leading-relaxed outline-none cursor-default select-all"></textarea>
+        </div>
+
+        <!-- Aba 4: Discussão Interna -->
+        <div id="viewPaneThread" class="hidden space-y-5">
+          <div id="threadMessagesList" class="space-y-3 max-h-64 overflow-y-auto custom-scroll"></div>
+
+          <form onsubmit="postThreadComment(event)" class="pt-4 border-t border-gray-100 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="threadAuthorSelect" required class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-700 outline-none focus:border-brand"></select>
+              <select id="threadTypeSelect" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white text-gray-700 outline-none focus:border-brand">
+                <option value="Complemento">Complemento</option>
+                <option value="Dúvida">Dúvida</option>
+                <option value="Atualização">Atualização</option>
+              </select>
+            </div>
+            <div class="flex gap-2.5">
+              <input type="text" id="threadCommentInput" required placeholder="Adicionar comentário ou dúvida..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
+              <button type="submit" id="postThreadBtn" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white transition cursor-pointer">
+                Enviar
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
-      <!-- Rodapé Fixo com Feedback Reversível -->
-      <div class="px-6 py-4 bg-white border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <button type="button" id="helpfulBtn" onclick="toggleArticleHelpful()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
-          <span id="helpfulBtnText">Resolvido / Útil (<span id="helpfulCount">0</span>)</span>
+      <!-- Rodapé -->
+      <div class="px-7 py-4 bg-gray-50/70 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" id="helpfulBtn" onclick="toggleArticleHelpful()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">
+          <span id="helpfulBtnText">Útil (0)</span>
         </button>
 
-        <div class="flex gap-2">
-          <button id="viewEditBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-soft text-brand hover:opacity-85 transition cursor-pointer">Editar Artigo</button>
-          <button id="viewDeleteBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-600 hover:bg-red-100 transition cursor-pointer">Excluir</button>
+        <div class="flex gap-2.5">
+          <button id="viewEditBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-brand hover:bg-brand-soft transition cursor-pointer">Editar</button>
+          <button id="viewDeleteBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition cursor-pointer">Excluir</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX PARA AMPLIAR IMAGENS -->
-  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4 cursor-zoom-out animate-backdrop">
+  <!-- LIGHTBOX -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 p-4 cursor-zoom-out animate-backdrop">
     <div onclick="event.stopPropagation()" class="max-w-5xl max-h-[92vh] flex flex-col items-center gap-3 cursor-default animate-modal-in">
-      <img id="lightboxImg" src="" alt="Imagem ampliada" class="max-h-[82vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain bg-white" />
+      <img id="lightboxImg" src="" alt="Imagem ampliada" class="max-h-[82vh] w-auto rounded-2xl object-contain bg-white" />
       <div class="flex items-center gap-4">
-        <span id="lightboxCaption" class="text-xs text-white/90 font-medium"></span>
-        <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">Fechar (Esc)</button>
+        <span id="lightboxCaption" class="text-xs text-white/90"></span>
+        <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">Fechar</button>
       </div>
     </div>
   </div>
@@ -768,204 +612,101 @@
   <!-- =====================================================================
        MODAL: PARAMETRIZAÇÕES POR PRODUTO
        ===================================================================== -->
-  <div id="paramsModal" class="fixed inset-0 bg-black/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4 animate-backdrop">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
-      <div class="bg-brand theme-transition text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+  <div id="paramsModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4 animate-backdrop">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand theme-transition text-white px-7 py-5 flex items-center justify-between shrink-0">
         <div>
-          <span id="paramsHeaderProduct" class="text-[10px] font-bold uppercase tracking-widest text-accent block">Administração • Espresso</span>
-          <h3 class="text-lg font-bold">Parametrizações da Base</h3>
+          <span id="paramsHeaderProduct" class="text-xs font-bold uppercase tracking-wider text-accent block mb-0.5">Espresso</span>
+          <h3 class="text-lg font-bold">Parametrizações</h3>
         </div>
-        <button onclick="closeParamsModal()" aria-label="Fechar" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
+        <button onclick="closeParamsModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl hover:bg-white/15 flex items-center justify-center text-white transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="px-6 py-3 bg-gray-100/80 border-b border-gray-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <span class="text-xs font-bold text-gray-600">Configurando parâmetros de:</span>
-        <div class="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-2xs">
-          <button type="button" data-param-prod="espresso" onclick="switchParamsProduct('espresso')" class="param-prod-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+      <div class="px-7 py-3 bg-gray-50 border-b border-gray-100 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs font-semibold text-gray-500">Produto:</span>
+        <div class="inline-flex bg-white p-1 rounded-xl border border-gray-200">
+          <button type="button" data-param-prod="espresso" onclick="switchParamsProduct('espresso')" class="param-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
             Espresso
           </button>
-          <button type="button" data-param-prod="sankhya_despesas" onclick="switchParamsProduct('sankhya_despesas')" class="param-prod-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          <button type="button" data-param-prod="sankhya_despesas" onclick="switchParamsProduct('sankhya_despesas')" class="param-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
             Sankhya Despesas
           </button>
-          <button type="button" data-param-prod="sankhya_beneficios" onclick="switchParamsProduct('sankhya_beneficios')" class="param-prod-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          <button type="button" data-param-prod="sankhya_beneficios" onclick="switchParamsProduct('sankhya_beneficios')" class="param-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
             Sankhya Benefícios
           </button>
         </div>
       </div>
 
-      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5 overflow-y-auto custom-scroll">
-        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Categorias</h4>
+      <div class="p-7 grid grid-cols-1 md:grid-cols-2 gap-5 overflow-y-auto custom-scroll">
+        <div class="p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-xs font-bold text-gray-600 mb-2.5">Categorias</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
-            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
+            <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-brand" />
+            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-categories" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Escopos</h4>
+        <div class="p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-xs font-bold text-gray-600 mb-2.5">Escopos</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
-            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
+            <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-brand" />
+            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-scopes" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Analistas Responsáveis</h4>
+        <div class="p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-xs font-bold text-gray-600 mb-2.5">Analistas</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
-            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
+            <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-brand" />
+            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-analysts" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Tags Padronizadas</h4>
+        <div class="p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-xs font-bold text-gray-600 mb-2.5">Tags</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newTagInput" placeholder="Ex: reembolso" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
-            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
+            <input type="text" id="newTagInput" placeholder="Nova tag..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-brand" />
+            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-tags" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="md:col-span-2 bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-1">Modalidades / Módulos Específicos (Opcional)</h4>
-          <p class="text-[11px] text-gray-500 mb-2.5">Ex: Alimentação, Mobilidade, Integração ERP, App Mobile</p>
+        <div class="md:col-span-2 p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-xs font-bold text-gray-600 mb-2.5">Modalidades (Opcional)</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newModalityInput" placeholder="Nova modalidade ou módulo..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
-            <button onclick="addParamItem('modalities', 'newModalityInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
+            <input type="text" id="newModalityInput" placeholder="Nova modalidade..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs outline-none focus:border-brand" />
+            <button onclick="addParamItem('modalities', 'newModalityInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-modalities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></ul>
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-gray-50 border-t border-gray-200/70 flex justify-end gap-2.5 shrink-0">
+      <div class="px-7 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-2.5 shrink-0">
         <button onclick="closeParamsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200/60 transition cursor-pointer">Fechar</button>
-        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm transition cursor-pointer">
-          Salvar Todas as Parametrizações
+        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent transition cursor-pointer">
+          Salvar Alterações
         </button>
       </div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-brand theme-transition text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-white/20">
-    <span class="w-2 h-2 rounded-full bg-accent"></span>
+  <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold translate-y-20 opacity-0 transition-all duration-300 z-50">
     <span id="toastMsg"></span>
   </div>
 
   <script>
-    // ================= BASE DE CONHECIMENTO OFICIAL INDEXADA (78 ARTIGOS) =================
-    const OFFICIAL_KB_ARTICLES = [
-      // ESPRESSO (38 artigos)
-      { id: "esp_1", product: "espresso", title: "Como consultar a quais times estou vinculado? (App)", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607884-como-consultar-a-quais-times-estou-vinculado-", keywords: "times vinculado aplicativo menu foto perfil" },
-      { id: "esp_2", product: "espresso", title: "Como configurar o fluxo de aprovação padrão?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587372-como-configurar-o-fluxo-de-aprovac%C3%A3o-padr%C3%A3o-", keywords: "fluxo aprovacao padrao aprovadores configurar times" },
-      { id: "esp_3", product: "espresso", title: "O que é e qual a finalidade do Espresso?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607834-o-que-%C3%A9-e-qual-a-finalidade-do-espresso-", keywords: "finalidade objetivo espresso gestao despesas" },
-      { id: "esp_4", product: "espresso", title: "Como consultar a quais times estou vinculado (Acesso Web)", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607984-como-consultar-a-quais-times-estou-vinculado", keywords: "times vinculado web minha conta" },
-      { id: "esp_5", product: "espresso", title: "Como editar ou alterar um fluxo de aprovação?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000645884-como-editar-ou-alterar-um-fluxo-de-aprovac%C3%A3o-", keywords: "editar alterar fluxo aprovacao personalizado padrao aprovador" },
-      { id: "esp_6", product: "espresso", title: "O que são as aprovações e quais os tipos que o Espresso possui?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000608026-o-que-s%C3%A3o-as-aprovac%C3%B5es-e-quais-os-tipos-que-o-espresso-possui-", keywords: "tipos aprovacoes fluxo padrao personalizado automatica" },
-      { id: "esp_7", product: "espresso", title: "Como sei que a minha conta está corretamente vinculada à minha empresa?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587391-como-sei-que-a-minha-conta-est%C3%A1-corretamente-vinculada-%C3%A0-minha-empresa-", keywords: "sem empresa conta vinculada convite versao free" },
-      { id: "esp_8", product: "espresso", title: "Fluxo de aprovação para adiantamentos", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587355-fluxo-de-aprovac%C3%A3o-para-adiantamentos", keywords: "fluxo aprovacao adiantamentos multiniveis niveis" },
-      { id: "esp_9", product: "espresso", title: "Como consultar as políticas de despesas as quais estou vinculado?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607982-como-consultar-as-pol%C3%ADticas-de-despesas-as-quais-estou-vinculado-", keywords: "politicas despesas limites gastos minha conta" },
-      { id: "esp_10", product: "espresso", title: "Como adicionar membros aos times?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000672967-como-adicionar-membros-aos-times-", keywords: "adicionar remover membros associar usuarios times historico" },
-      { id: "esp_11", product: "espresso", title: "Como registrar despesas em outras moedas?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000608037-como-registrar-despesas-em-outras-moedas-", keywords: "outras moedas estrangeira cotacao cambio" },
-      { id: "esp_12", product: "espresso", title: "Quais são os tipos de registros de despesas disponíveis no Espresso?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607933-quais-s%C3%A3o-os-tipos-de-registros-de-despesas-dispon%C3%ADveis-no-espresso-", keywords: "tipos registros despesas lancamentos" },
-      { id: "esp_13", product: "espresso", title: "Funcionalidade - Fechamento de Relatórios em Múltiplas Moedas", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587354-funcionalidade-fechamento-de-relat%C3%B3rios-em-m%C3%BAltiplas-moedas", keywords: "fechamento relatorios multiplas moedas" },
-      { id: "esp_14", product: "espresso", title: "Possibilidades de reajuste no contrato de licenciamento do Espresso", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587363-possibilidades-de-reajuste-no-contrato-de-licenciamento-do-espresso", keywords: "reajuste contrato licenciamento licencas ativas igpm" },
-      { id: "esp_15", product: "espresso", title: "Quais despesas posso gerenciar dentro do Espresso?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000601744-quais-despesas-posso-gerenciar-dentro-do-espresso-", keywords: "categorias naturezas despesas gerenciar" },
-      { id: "esp_16", product: "espresso", title: "Como editar uma recorrência de fundo fixo já configurada?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000673513-como-editar-uma-recorr%C3%AAncia-de-fundo-fixo-j%C3%A1-configurada-", keywords: "editar recorrencia fundo fixo" },
-      { id: "esp_17", product: "espresso", title: "Como funciona a conclusão automática de relatório?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587452-como-funciona-a-conclus%C3%A3o-autom%C3%A1tica-de-relat%C3%B3rio-", keywords: "conclusao automatica relatorio zerado adiantamento abatido" },
-      { id: "esp_18", product: "espresso", title: "Barista IA: a nova inteligência artificial do Espresso", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000623404-barista-ia-a-nova-intelig%C3%AAncia-artificial-do-espresso", keywords: "barista ia inteligencia artificial uber 99 comprovantes" },
-      { id: "esp_19", product: "espresso", title: "Como solicitar um adiantamento pelo acesso Web?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607971-como-solicitar-um-adiantamento-pelo-acesso-web-", keywords: "solicitar adiantamento web" },
-      { id: "esp_20", product: "espresso", title: "Mudança no sistema de faturamento a partir de 01/09", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000659268-mudanca-no-sistema-de-faturamento-a-partir-de-01-09", keywords: "faturamento boleto nota fiscal mudanca" },
-      { id: "esp_21", product: "espresso", title: "Entenda o que são despesas faturadas pela empresa e como cadastrá-las", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587441-entenda-o-que-s%C3%A3o-despesas-faturadas-pela-empresa-e-como-cadastr%C3%A1-las", keywords: "despesas faturadas empresa nao reembolsaveis" },
-      { id: "esp_22", product: "espresso", title: "Atualização de dados cadastrais e societários: mantenha sua Conta Digital regularizada", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000655432-atualizac%C3%A3o-de-dados-cadastrais-e-societ%C3%A1rios-mantenha-sua-conta-digital-regularizada-no-espresso", keywords: "dados cadastrais societarios conta digital regularizada" },
-      { id: "esp_23", product: "espresso", title: "Classificação de despesas e adiantamentos com TAGS", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587464-classificac%C3%A3o-de-despesas-e-adiantamentos-com-tags", keywords: "classificacao despesas adiantamentos tags" },
-      { id: "esp_24", product: "espresso", title: "Qual o valor do Espresso?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587425-qual-o-valor-do-espresso-", keywords: "valor preco planos espresso" },
-      { id: "esp_25", product: "espresso", title: "Como utilizar a barra de buscas da plataforma web?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587381-como-utilizar-a-barra-de-buscas-da-plataforma-web-", keywords: "barra buscas pesquisar plataforma web" },
-      { id: "esp_26", product: "espresso", title: "Como funciona o Antifraude?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587466-como-funciona-o-antifraude-", keywords: "antifraude duplicidade comprovantes auditoria" },
-      { id: "esp_27", product: "espresso", title: "Importação de Classificações e Associação de membros", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587415-importac%C3%A3o-de-classificac%C3%B5es-e-associac%C3%A3o-de-membros", keywords: "importacao classificacoes planilha exportar id 500 itens tags" },
-      { id: "esp_28", product: "espresso", title: "Quero conhecer melhor o Espresso. Como faço para ter mais informações?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587426-quero-conhecer-melhor-o-espresso-como-faco-para-ter-mais-informac%C3%B5es-", keywords: "demonstracao comercial conhecer espresso" },
-      { id: "esp_29", product: "espresso", title: "Como exportar um relatório em Excel", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000606114-como-exportar-um-relat%C3%B3rio-em-excel", keywords: "exportar relatorio excel planilha" },
-      { id: "esp_30", product: "espresso", title: "Quais são os planos disponíveis no Espresso?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587344-quais-s%C3%A3o-os-planos-dispon%C3%ADveis-no-espresso-", keywords: "planos disponiveis licenciamento" },
-      { id: "esp_31", product: "espresso", title: "Como configurar o fundo fixo para registrar adiantamentos recorrentes?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000673512-como-configurar-o-fundo-fixo-para-registrar-adiantamentos-recorrentes-", keywords: "fundo fixo adiantamentos recorrentes especie aguardando pagamento" },
-      { id: "esp_32", product: "espresso", title: "Como utilizar a opção voltar etapa", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587447-como-utilizar-a-opc%C3%A3o-voltar-etapa", keywords: "voltar etapa confirmo concluido aprovado reclassificar" },
-      { id: "esp_33", product: "espresso", title: "Qual a diferença entre aprovação e conclusão de relatórios?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000605593-qual-a-diferenca-entre-aprovac%C3%A3o-e-conclus%C3%A3o-de-relat%C3%B3rios-", keywords: "diferenca aprovacao conclusao relatorios financeiro pago devolver" },
-      { id: "esp_34", product: "espresso", title: "Gerador de Arquivos: Adiantamentos pendentes", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000645215-gerador-de-arquivos-adiantamentos-pendentes", keywords: "gerador arquivos adiantamentos pendentes csv aguardando transferencia" },
-      { id: "esp_35", product: "espresso", title: "Como configurar o fluxo de aprovação por times?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587417-como-configurar-o-fluxo-de-aprovac%C3%A3o-por-times-", keywords: "fluxo aprovacao times multiniveis 4 niveis" },
-      { id: "esp_36", product: "espresso", title: "Como alterar o fluxo de aprovação de um relatório?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587461-como-alterar-o-fluxo-de-aprovac%C3%A3o-de-um-relat%C3%B3rio-", keywords: "alterar fluxo aprovacao relatorio trocar time" },
-      { id: "esp_37", product: "espresso", title: "Como acompanhar as etapas de aprovação do relatório (Web e App)", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000607970-como-acompanhar-as-etapas-de-aprovac%C3%A3o-do-relat%C3%B3rio", keywords: "acompanhar etapas aprovacao relatorio cores status" },
-      { id: "esp_38", product: "espresso", title: "Retornar relatório - funcionalidade que permite a revisão/edição de despesas", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587451-retornar-relat%C3%B3rio-funcionalidade-que-permite-a-revis%C3%A3o-edic%C3%A3o-de-despesas-", keywords: "retornar relatorio revisao edicao despesas confirmo erp" },
-      { id: "esp_39", product: "espresso", title: "Seleção de adiantamento ao submeter relatório", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000604545-selec%C3%A3o-de-adiantamento-ao-submeter-relat%C3%B3rio", keywords: "selecao adiantamento submeter relatorio abatimento" },
-      { id: "esp_40", product: "espresso", title: "Lista de adiantamentos (Exportação de adiantamentos)", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000608161-lista-de-adiantamentos", keywords: "lista adiantamentos exportar saldo aberto" },
-      { id: "esp_41", product: "espresso", title: "O que fazer quando preciso editar um adiantamento que já foi aprovado?", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587385-o-que-fazer-quando-preciso-editar-um-adiantamento-que-j%C3%A1-foi-aprovado-", keywords: "editar adiantamento aprovado comprovar devolucao" },
-      { id: "esp_42", product: "espresso", title: "Fluxo de Alçada de aprovação", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000587431-fluxo-de-alcada-de-aprovac%C3%A3o", keywords: "fluxo alcada aprovacao valores" },
-      { id: "esp_43", product: "espresso", title: "Atualização de saldo de subcontas via planilha (.xlsx)", url: "https://suporte.espressoapp.com.br/support/solutions", keywords: "atualizacao saldo subcontas planilha xlsx importar" },
-      { id: "esp_44", product: "espresso", title: "Omie: Integração de Usuários", url: "https://suporte.espressoapp.com.br/support/solutions/articles/73000645120-omie-integrac%C3%A3o-de-usu%C3%A1rios", keywords: "omie integracao usuarios erp" },
-      { id: "esp_45", product: "espresso", title: "Reprovação de despesas com opção de devolução e Menu Financeiro", url: "https://suporte.espressoapp.com.br/support/solutions", keywords: "reprovacao despesas devolucao menu financeiro confirmar a pagar" },
-
-      // SANKHYA DESPESAS (23 artigos)
-      { id: "sd_1", product: "sankhya_despesas", title: "Como configurar as funcionalidades do Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671245-como-configurar-as-funcionalidades-do-sankhya-despesas", keywords: "configurar funcionalidades administrador barista ia quilometragem adiantamentos" },
-      { id: "sd_2", product: "sankhya_despesas", title: "Como visualizar e gerenciar adiantamentos no Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000658091-como-visualizar-e-gerenciar-adiantamentos-no-sankhya-despesas", keywords: "visualizar gerenciar adiantamentos status exportar" },
-      { id: "sd_3", product: "sankhya_despesas", title: "Como visualizar e acompanhar relatórios de despesas no Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000658092-como-visualizar-e-acompanhar-relat%C3%B3rios-de-despesas-no-sankhya-despesas", keywords: "visualizar acompanhar relatorios filtros status" },
-      { id: "sd_4", product: "sankhya_despesas", title: "Como exportar despesas para o ERP", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000658094-como-exportar-despesas-para-o-erp", keywords: "exportar despesas erp csv integracao" },
-      { id: "sd_5", product: "sankhya_despesas", title: "Como importar classificações e associar membros no Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000658095-como-importar-classificac%C3%B5es-e-associar-membros-no-sankhya-despesas", keywords: "importar classificacoes associar membros planilha 500" },
-      { id: "sd_6", product: "sankhya_despesas", title: "Novo Menu Lateral do Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000661981-novo-menu-lateral-do-sankhya-despesas", keywords: "novo menu lateral navegacao camadas usuarios" },
-      { id: "sd_7", product: "sankhya_despesas", title: "Como garantir a segurança das suas transações no aplicativo?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000666808-como-garantir-a-seguranca-das-suas-transac%C3%B5es-no-aplicativo-", keywords: "seguranca transacoes aplicativo biometria bloqueio tela pin" },
-      { id: "sd_8", product: "sankhya_despesas", title: "Boas práticas para uso do GPS no Sankhya Despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000667243-boas-pr%C3%A1ticas-para-uso-do-gps-no-sankhya-despesas", keywords: "gps quilometragem rota economia energia segundo plano" },
-      { id: "sd_9", product: "sankhya_despesas", title: "Pix: quais são os limites de transferência e como funcionam?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000667266-pix-quais-s%C3%A3o-os-limites-de-transfer%C3%AAncia-e-como-funcionam-", keywords: "pix limites transferencia diurno noturno 5000 1000" },
-      { id: "sd_10", product: "sankhya_despesas", title: "Como abrir um arquivo CSV do Espresso no Excel", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671778-como-abrir-um-arquivo-csv-do-espresso-no-excel", keywords: "abrir arquivo csv excel utf-8 acentos delimitador virgula" },
-      { id: "sd_11", product: "sankhya_despesas", title: "Pix Sankhya Despesas: como contestar uma transação e solicitar devolução (MED)", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000669302-pix-sankhya-despesas-como-contestar-uma-transac%C3%A3o-e-solicitar-devoluc%C3%A3o-med-", keywords: "pix contestar transacao devolucao med fraude golpe" },
-      { id: "sd_12", product: "sankhya_despesas", title: "Como realizar um pagamento via Pix?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670649-como-realizar-um-pagamento-via-pix-", keywords: "realizar pagamento pix subconta recibo" },
-      { id: "sd_13", product: "sankhya_despesas", title: "Baixe o Sankhya Despesas!", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670717-baixe-o-sankhya-despesas-", keywords: "baixar aplicativo sankhya despesas migracao app store google play" },
-      { id: "sd_14", product: "sankhya_despesas", title: "Pagamentos via Pix: entenda as taxas aplicadas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670991-pagamentos-via-pix-entenda-as-taxas-aplicadas", keywords: "taxas pix 1,5% tarifa extrato" },
-      { id: "sd_15", product: "sankhya_despesas", title: "Como classificar uma despesa realizada com pagamento via Pix?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670995-como-classificar-uma-despesa-realizada-com-pagamento-via-pix-", keywords: "classificar despesa pix tag comprovar" },
-      { id: "sd_16", product: "sankhya_despesas", title: "Como ativar a função Pix para as subcontas?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670996-como-ativar-a-func%C3%A3o-pix-para-as-subcontas-", keywords: "ativar funcao pix subcontas permissao" },
-      { id: "sd_17", product: "sankhya_despesas", title: "Reprovação de despesas: como reprovar despesas e solicitar devolução", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000670998-reprovac%C3%A3o-de-despesas-como-reprovar-despesas-e-solicitar-devoluc%C3%A3o", keywords: "reprovar despesas solicitar devolucao inconformidade" },
-      { id: "sd_18", product: "sankhya_despesas", title: "Como realizar a devolução de uma reprovação de despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671000-como-realizar-a-devoluc%C3%A3o-de-uma-reprovac%C3%A3o-de-despesas", keywords: "realizar devolucao reprovacao para devolver comprovar" },
-      { id: "sd_19", product: "sankhya_despesas", title: "Barista IA: Como funcionam as configurações do Barista IA?", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671248-barista-ia-como-funcionam-as-configurac%C3%B5es-do-barista-ia-", keywords: "barista ia antifraude palavras proibitivas uber 99" },
-      { id: "sd_20", product: "sankhya_despesas", title: "Como ativar e configurar a funcionalidade de Quilometragem", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671252-como-ativar-e-configurar-a-funcionalidade-de-quilometragem", keywords: "ativar configurar quilometragem km rodado google maps gps" },
-      { id: "sd_21", product: "sankhya_despesas", title: "Como ativar e configurar a funcionalidade de adiantamentos", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671262-como-ativar-e-configurar-a-funcionalidade-de-adiantamentos", keywords: "ativar configurar adiantamentos especie limite devolucao automatica" },
-      { id: "sd_22", product: "sankhya_despesas", title: "Como configurar pagamento por aproximação e saque na Conta Digital", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671264-como-configurar-pagamento-por-aproximac%C3%A3o-e-saque-na-conta-digital", keywords: "pagamento aproximacao contactless saque conta digital" },
-      { id: "sd_23", product: "sankhya_despesas", title: "Como configurar a classificação de despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671287-como-configurar-a-classificac%C3%A3o-de-despesas", keywords: "subcategoria obrigatoria despesas faturadas projetos" },
-      { id: "sd_24", product: "sankhya_despesas", title: "Como configurar permissões e compartilhamento", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671288-como-configurar-permiss%C3%B5es-e-compartilhamento", keywords: "permissoes compartilhamento saldo relatorios publicos copiloto" },
-      { id: "sd_25", product: "sankhya_despesas", title: "Como criar e configurar políticas de despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671290-como-criar-e-configurar-pol%C3%ADticas-de-despesas", keywords: "criar configurar politicas despesas valor maximo diaria km" },
-      { id: "sd_26", product: "sankhya_despesas", title: "Como criar times e configurar o fluxo padrão de aprovação", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671389-como-criar-times-e-configurar-o-fluxo-padr%C3%A3o-de-aprovac%C3%A3o", keywords: "criar times fluxo padrao aprovacao" },
-      { id: "sd_27", product: "sankhya_despesas", title: "Como desativar e reativar uma subcategoria de despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671394-como-desativar-e-reativar-uma-subcategoria-de-despesas", keywords: "desativar reativar subcategoria despesas" },
-      { id: "sd_28", product: "sankhya_despesas", title: "Como restringir categorias e subcategorias de despesas", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671396-como-restringir-categorias-e-subcategorias-de-despesas", keywords: "restringir categorias subcategorias usuarios especificos" },
-      { id: "sd_29", product: "sankhya_despesas", title: "Como adicionar saldo na Conta Digital principal", url: "https://suporte.sankhyadespesas.com.br/support/solutions/articles/73000671457-como-adicionar-saldo-na-conta-digital-principal", keywords: "adicionar saldo conta digital principal pix boleto" },
-
-      // SANKHYA BENEFÍCIOS (17 artigos)
-      { id: "sb_1", product: "sankhya_beneficios", title: "Como acessar a plataforma web do Sankhya Benefícios 2.0", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674524-como-acessar-a-plataforma-web-do-sankhya-benef%C3%ADcios-2-0", keywords: "acessar plataforma web token verificacao login" },
-      { id: "sb_2", product: "sankhya_beneficios", title: "Como realizar o primeiro acesso ao Sankhya Benefícios 2.0", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674491-como-realizar-o-primeiro-acesso-ao-sankhya-benef%C3%ADcios-2-0", keywords: "primeiro acesso app colaborador cpf codigo email" },
-      { id: "sb_3", product: "sankhya_beneficios", title: "Como cadastrar colaboradores no Sankhya Benefícios 2.0", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000673781-como-cadastrar-colaboradores-no-sankhya-benef%C3%ADcios-2-0", keywords: "cadastrar colaboradores individual planilha xlsx onboarding" },
-      { id: "sb_4", product: "sankhya_beneficios", title: "Como ativar o cartão físico?", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674126-como-ativar-o-cart%C3%A3o-f%C3%ADsico-", keywords: "ativar cartao fisico qr code senha 4 digitos" },
-      { id: "sb_5", product: "sankhya_beneficios", title: "Consulta de benefícios e saldos + Regras de utilização", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000673925-consulta-de-benef%C3%ADcios-e-saldos-regras-de-utilizac%C3%A3o", keywords: "consulta beneficios saldos extrato regras utilizacao carteira" },
-      { id: "sb_6", product: "sankhya_beneficios", title: "O que é a Swap e qual é a relação dela com a sua conta Sankhya Benefícios?", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674336-o-que-%C3%A9-a-swap-e-qual-%C3%A9-a-relac%C3%A3o-dela-com-a-sua-conta-sankhya-benef%C3%ADcios-", keywords: "swap instituicao pagamento registrato banco central med" },
-      { id: "sb_7", product: "sankhya_beneficios", title: "Primeiros passos: do zero ao primeiro benefício liberado", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674582-primeiros-passos-do-zero-ao-primeiro-benef%C3%ADcio-liberado", keywords: "primeiros passos implantacao beneficio liberado token times recarga" },
-      { id: "sb_8", product: "sankhya_beneficios", title: "Como criar um pedido de recarga (Validação de planilha e Pendência de Onboarding)", url: "", keywords: "pedido recarga planilha aguardando acionar colaborador biometria facial" },
-      { id: "sb_9", product: "sankhya_beneficios", title: "FAQ VOUCHER: Entenda as mudanças no formato de pagamento", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000673895-faq-voucher-entenda-as-mudancas-no-formato-de-pagamento", keywords: "faq voucher mudancas formato pagamento" },
-      { id: "sb_10", product: "sankhya_beneficios", title: "Boas-vindas: visão geral da plataforma Sankhya Benefícios", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674480-boas-vindas-vis%C3%A3o-geral-da-plataforma-sankhya-benef%C3%ADcios", keywords: "boas vindas visao geral plataforma rh" },
-      { id: "sb_11", product: "sankhya_beneficios", title: "Como criar cartões virtuais de Crédito e Voucher?", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000674490-como-criar-cart%C3%B5es-virtuais-de-cr%C3%A9dito-e-voucher-", keywords: "criar cartoes virtuais credito voucher" },
-      { id: "sb_12", product: "sankhya_beneficios", title: "Como bloquear, desbloquear ou cancelar o cartão físico?", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000673929-como-bloquear-desbloquear-ou-cancelar-o-cart%C3%A3o-f%C3%ADsico-", keywords: "bloquear desbloquear cancelar cartao fisico perda roubo" },
-      { id: "sb_13", product: "sankhya_beneficios", title: "Tratamento de Erros, Logs e Arquivamento (Integração Sankhya Pessoas+)", url: "", keywords: "erros logs integracao sankhya pessoas om sincronizar" },
-      { id: "sb_14", product: "sankhya_beneficios", title: "Como desativar um colaborador no Sankhya Benefícios", url: "https://suporte.sankhyabeneficios.com.br/support/solutions/articles/73000673782-como-desativar-um-colaborador-no-sankhya-benef%C3%ADcios", keywords: "desativar colaborador desligado inativar" },
-      { id: "sb_15", product: "sankhya_beneficios", title: "Configuração de Carteiras - Bistrô (Documento Interno)", url: "", keywords: "configuracao carteiras bistro pat alimentacao refeicao home office mobilidade" },
-      { id: "sb_16", product: "sankhya_beneficios", title: "Saldo da Conta (Conta Carteira)", url: "", keywords: "saldo conta carteira pre carregamento pagamento pedidos" }
-    ];
-
-    // ================= IDENTIDADE VISUAL DOS 3 PRODUTOS =================
+    // ================= IDENTIDADE DOS 3 PRODUTOS =================
     const PRODUCTS = {
       espresso: {
         id: 'espresso',
         name: 'Espresso',
         subSignature: 'by Sankhya',
-        badge: 'Suporte',
-        subtitle: 'Base de Conhecimento • Gestão de Despesas Corporativas',
         logoSrc: './logo-espresso.png?v=3',
         logoBoxBg: 'bg-white/15',
         theme: {
@@ -977,15 +718,13 @@
           bg: '#F6F5FA',
           soft: '#F3E8FF',
           border: '#E5D4FA',
-          glow: 'rgba(54, 0, 114, 0.18)'
+          glow: 'rgba(54, 0, 114, 0.16)'
         }
       },
       sankhya_despesas: {
         id: 'sankhya_despesas',
         name: 'Sankhya Despesas',
         subSignature: 'by Espresso',
-        badge: 'Suporte',
-        subtitle: 'Base de Conhecimento • Prestação de Contas & Reembolsos no ERP',
         logoSrc: './logo-sankhya-despesas.png?v=3',
         logoBoxBg: 'bg-white',
         theme: {
@@ -997,15 +736,13 @@
           bg: '#F2F9F6',
           soft: '#E1F4EC',
           border: '#BCE4D4',
-          glow: 'rgba(3, 115, 82, 0.18)'
+          glow: 'rgba(3, 115, 82, 0.16)'
         }
       },
       sankhya_beneficios: {
         id: 'sankhya_beneficios',
         name: 'Sankhya Benefícios',
         subSignature: 'by Espresso',
-        badge: 'Suporte',
-        subtitle: 'Base de Conhecimento • Cartão Multibenefícios & Gestão de Vales',
         logoSrc: './logo-sankhya-beneficios.png?v=3',
         logoBoxBg: 'bg-white',
         theme: {
@@ -1017,7 +754,7 @@
           bg: '#F3FAF4',
           soft: '#E3F7E6',
           border: '#BDE8C3',
-          glow: 'rgba(102, 201, 110, 0.26)'
+          glow: 'rgba(102, 201, 110, 0.24)'
         }
       }
     };
@@ -1025,19 +762,19 @@
     function createDefaultProductConfig(prodId) {
       if (prodId === 'sankhya_despesas') {
         return {
-          scopes: ['Pontual', 'Abrangente', 'Integração ERP'],
+          scopes: ['Pontual', 'Abrangente'],
           categories: ['Integração Sankhya', 'Prestação de Contas', 'Política & Alçadas', 'Bug / Troubleshooting', 'Dúvida Frequente'],
           analysts: ['Equipe Suporte'],
-          tags: ['erp', 'integracao', 'adiantamento', 'reembolso', 'centro-custo'],
-          modalities: ['Adiantamento', 'Reembolso', 'Cartão Corporativo']
+          tags: ['erp', 'integracao', 'adiantamento', 'reembolso'],
+          modalities: []
         };
       }
       if (prodId === 'sankhya_beneficios') {
         return {
-          scopes: ['Pontual', 'Abrangente', 'Emissor / Cartão'],
+          scopes: ['Pontual', 'Abrangente'],
           categories: ['Saldo & Recarga', 'Cartão Físico / Virtual', 'App Colaborador', 'Portal RH', 'Bug / Troubleshooting'],
           analysts: ['Equipe Suporte'],
-          tags: ['cartao', 'saldo', 'recarga', 'bloqueio', 'app'],
+          tags: ['cartao', 'saldo', 'recarga', 'app'],
           modalities: ['Alimentação & Refeição', 'Mobilidade & Combustível', 'Saúde & Bem-Estar', 'Home Office & Auxílios', 'Saldo Livre']
         };
       }
@@ -1062,102 +799,16 @@
     let articles = [];
     let articlesSha = null;
     let configSha = null;
-    let activeTag = null;
     let onlyFavorites = false;
     let selectedFormTags = [];
     let currentViewingArticle = null;
     let currentFilteredList = [];
-    let manualKbRefOverridden = false;
 
     let favorites = JSON.parse(localStorage.getItem('espresso_kb_favs') || '[]');
     let myHelpfulVotes = JSON.parse(localStorage.getItem('espresso_kb_helpful_votes') || '[]');
 
     let formInlineImages = [];
     let formAttachments = [];
-
-    // ================= MOTOR INTELIGENTE DE CORRESPONDÊNCIA COM A BASE OFICIAL =================
-    function normalizeText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s]/g, ' ');
-    }
-
-    function findBestOfficialKbArticle(prodId, title, symptom, solution) {
-      const candidates = OFFICIAL_KB_ARTICLES.filter(a => a.product === prodId);
-      if (!candidates.length) return null;
-
-      const queryTokens = normalizeText(`${title} ${symptom} ${solution}`)
-        .split(/\s+/)
-        .filter(w => w.length > 3 && !['como', 'para', 'pelo', 'pela', 'quais', 'sobre', 'esta', 'esse', 'essa', 'dentro'].includes(w));
-
-      if (!queryTokens.length) return null;
-
-      let bestMatch = null;
-      let bestScore = 0;
-
-      candidates.forEach(item => {
-        const titleNorm = normalizeText(item.title);
-        const keyNorm = normalizeText(item.keywords);
-        let score = 0;
-
-        queryTokens.forEach(tok => {
-          if (titleNorm.includes(tok)) score += 3;
-          else if (keyNorm.includes(tok)) score += 1.5;
-        });
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestMatch = item;
-        }
-      });
-
-      return bestScore >= 3 ? bestMatch : null;
-    }
-
-    function populateKbRefDropdown(prodId, selectedId = 'auto') {
-      const select = document.getElementById('artKbRefSelect');
-      const items = OFFICIAL_KB_ARTICLES.filter(a => a.product === prodId);
-      select.innerHTML =
-        `<option value="auto">🤖 Automático (detectar pelo título/sintoma)</option>` +
-        `<option value="none">Nenhum artigo externo vinculado</option>` +
-        items.map(item => `<option value="${item.id}">${escapeHtml(item.title)}</option>`).join('');
-      select.value = selectedId || 'auto';
-    }
-
-    function autoDetectKbRef(forceToast = false) {
-      const prodId = document.getElementById('artProduct').value;
-      const title = document.getElementById('artTitle').value;
-      const symptom = document.getElementById('artSymptom').value;
-      const solution = document.getElementById('artSolution').value;
-      const match = findBestOfficialKbArticle(prodId, title, symptom, solution);
-
-      const select = document.getElementById('artKbRefSelect');
-      if (match) {
-        select.value = match.id;
-        if (forceToast) showToast(`Vinculado a: ${match.title}`);
-      } else if (forceToast) {
-        showToast('Nenhum artigo oficial correspondente encontrado ainda.');
-      }
-      updateEditorPreview();
-    }
-
-    function handleEditorTextChange() {
-      if (!manualKbRefOverridden) {
-        const prodId = document.getElementById('artProduct').value;
-        const match = findBestOfficialKbArticle(
-          prodId,
-          document.getElementById('artTitle').value,
-          document.getElementById('artSymptom').value,
-          document.getElementById('artSolution').value
-        );
-        if (match) {
-          document.getElementById('artKbRefSelect').value = match.id;
-        }
-      }
-      updateEditorPreview();
-    }
 
     function getActiveConfig(prodId = currentProduct) {
       if (!kbConfigsByProduct[prodId]) {
@@ -1171,6 +822,14 @@
       cfg.modalities = cfg.modalities || [];
       return cfg;
     }
+
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('tagsDropdownContainer');
+      const menu = document.getElementById('tagsDropdownMenu');
+      if (container && menu && !container.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -1210,7 +869,6 @@
     function switchProduct(productId, animateCards = true) {
       if (!PRODUCTS[productId]) return;
       currentProduct = productId;
-      activeTag = null;
 
       const prod = PRODUCTS[productId];
       applyBrandPalette(productId);
@@ -1221,20 +879,14 @@
       identityBox.classList.add('animate-brand-in');
 
       const logoSlot = document.getElementById('brandLogoSlot');
-      logoSlot.className = `h-12 px-3 rounded-2xl ${prod.logoBoxBg} border border-white/25 flex items-center justify-center shrink-0 shadow-sm theme-transition`;
+      logoSlot.className = `h-11 px-3 rounded-2xl ${prod.logoBoxBg} flex items-center justify-center shrink-0 theme-transition`;
 
       const logoImg = document.getElementById('brandLogoImg');
       logoImg.src = prod.logoSrc;
       logoImg.alt = prod.name;
 
       document.getElementById('brandTitle').textContent = prod.name;
-      const subSig = document.getElementById('brandSubSignature');
-      subSig.textContent = prod.subSignature;
-      subSig.classList.remove('hidden');
-
-      document.getElementById('brandBadge').textContent = prod.badge;
-      document.getElementById('brandSubtitle').textContent = prod.subtitle;
-      document.getElementById('productScopeHint').textContent = `Base exclusiva • ${prod.name} ${prod.subSignature}`;
+      document.getElementById('brandSubSignature').textContent = prod.subSignature;
 
       populateFilterSelectsForProduct(productId);
       updateTabSlider();
@@ -1259,6 +911,12 @@
     }
 
     window.addEventListener('resize', updateTabSlider);
+
+    function handleCardSpotlight(e, el) {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }
 
     // ================= IMAGENS INLINE + ANEXOS =================
     function compressImageFile(file, maxWidth = 1280, quality = 0.84) {
@@ -1294,6 +952,17 @@
       document.getElementById('inlineImgInput').click();
     }
 
+    function insertSnippet(prefix) {
+      const ta = document.getElementById('artSolution');
+      const start = ta.selectionStart;
+      const val = ta.value;
+      const needsNewline = start > 0 && val[start - 1] !== '\n';
+      const insertion = (needsNewline ? '\n' : '') + prefix;
+      ta.value = val.slice(0, start) + insertion + val.slice(ta.selectionEnd);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + insertion.length;
+    }
+
     async function handleInlineImgFile(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1304,10 +973,9 @@
         formInlineImages.push({ id: imgId, name: label, dataUrl });
         insertSnippet(`[[img:${imgId}|${label}]]\n`);
         renderInlineImagesManager();
-        updateEditorPreview();
-        showToast('Imagem inserida abaixo do texto!');
+        showToast('Imagem inserida abaixo do texto');
       } catch {
-        showToast('Não foi possível processar esta imagem.');
+        showToast('Erro ao processar imagem.');
       }
     }
 
@@ -1321,12 +989,11 @@
           if (!file) return;
           const dataUrl = await compressImageFile(file);
           const imgId = 'img_' + Date.now();
-          const label = `Captura de tela ${formInlineImages.length + 1}`;
+          const label = `Imagem ${formInlineImages.length + 1}`;
           formInlineImages.push({ id: imgId, name: label, dataUrl });
           insertSnippet(`[[img:${imgId}|${label}]]\n`);
           renderInlineImagesManager();
-          updateEditorPreview();
-          showToast('Print colado abaixo do texto!');
+          showToast('Print colado abaixo do texto');
           break;
         }
       }
@@ -1340,18 +1007,17 @@
         return;
       }
       box.classList.remove('hidden');
-      box.innerHTML = `<span class="text-[10px] font-bold uppercase text-gray-400 block">Imagens embutidas no texto (${formInlineImages.length}):</span>` +
-        formInlineImages.map(img => `
-          <div class="flex items-center justify-between gap-2 bg-gray-50 px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <img src="${img.dataUrl}" class="w-8 h-8 rounded object-cover border border-gray-200 shrink-0" />
-              <span class="truncate font-medium text-gray-700">${escapeHtml(img.name)}</span>
-            </div>
-            <button type="button" onclick="removeInlineImage('${img.id}')" class="w-6 h-6 rounded-lg text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer" title="Remover imagem">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+      box.innerHTML = formInlineImages.map(img => `
+        <div class="flex items-center justify-between gap-3 bg-gray-50 px-3 py-2 rounded-xl border border-gray-200 text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${img.dataUrl}" class="w-8 h-8 rounded-lg object-cover shrink-0" />
+            <span class="truncate font-medium text-gray-700">${escapeHtml(img.name)}</span>
           </div>
-        `).join('');
+          <button type="button" onclick="removeInlineImage('${img.id}')" class="w-7 h-7 rounded-lg text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `).join('');
     }
 
     function removeInlineImage(imgId) {
@@ -1359,7 +1025,6 @@
       const ta = document.getElementById('artSolution');
       ta.value = ta.value.replace(new RegExp(`\\[\\[img:${imgId}(\\|[^\\]]*)?\\]\\]\\n?`, 'g'), '');
       renderInlineImagesManager();
-      updateEditorPreview();
     }
 
     async function handleAttachImgFiles(e) {
@@ -1377,22 +1042,22 @@
       }
       document.getElementById('attachImgInput').value = '';
       renderAttachmentsEditor();
-      updateEditorPreview();
-      showToast(`${files.length} anexo(s) adicionado(s)!`);
+      showToast('Anexo adicionado');
     }
 
     function renderAttachmentsEditor() {
       const grid = document.getElementById('attachmentsListEditor');
       if (!formAttachments.length) {
+        grid.classList.add('hidden');
         grid.innerHTML = '';
         return;
       }
+      grid.classList.remove('hidden');
       grid.innerHTML = formAttachments.map(att => `
-        <div class="relative group bg-white rounded-xl border border-gray-200 p-1.5 shadow-2xs">
+        <div class="relative bg-white rounded-xl border border-gray-200 p-1.5">
           <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-20 object-cover rounded-lg" />
-          <p class="text-[10px] text-gray-600 truncate mt-1 px-1">${escapeHtml(att.name)}</p>
-          <button type="button" onclick="removeAttachment('${att.id}')" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white shadow flex items-center justify-center cursor-pointer">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <button type="button" onclick="removeAttachment('${att.id}')" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
       `).join('');
@@ -1401,10 +1066,9 @@
     function removeAttachment(attId) {
       formAttachments = formAttachments.filter(a => a.id !== attId);
       renderAttachmentsEditor();
-      updateEditorPreview();
     }
 
-    function renderRichSolutionHtml(text, inlineImagesList = [], clickable = true) {
+    function renderRichSolutionHtml(text, inlineImagesList = []) {
       if (!text) return '';
       const imgMap = {};
       (inlineImagesList || []).forEach(img => { imgMap[img.id] = img; });
@@ -1414,12 +1078,12 @@
         const match = part.match(/^\[\[img:([^|\]]+)(?:\|([^\]]*))?\]\]$/);
         if (match) {
           const imgObj = imgMap[match[1]];
-          const caption = match[2] || (imgObj ? imgObj.name : 'Imagem');
+          const caption = match[2] || (imgObj ? imgObj.name : '');
           if (!imgObj) return '';
           return `
-            <figure class="my-3 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50/70 shadow-2xs">
-              <img src="${imgObj.dataUrl}" alt="${escapeHtml(caption)}" ${clickable ? `onclick="openLightbox('${imgObj.dataUrl}', '${escapeHtml(caption)}')"` : ''} class="w-full max-h-80 object-contain bg-white ${clickable ? 'cursor-zoom-in hover:opacity-95 transition' : ''}" />
-              ${caption ? `<figcaption class="px-3.5 py-2 text-[11px] text-gray-500 border-t border-gray-100 flex items-center justify-between"><span>${escapeHtml(caption)}</span>${clickable ? '<span class="text-brand font-semibold">Clique para ampliar</span>' : ''}</figcaption>` : ''}
+            <figure class="my-4 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+              <img src="${imgObj.dataUrl}" alt="${escapeHtml(caption)}" onclick="openLightbox('${imgObj.dataUrl}', '${escapeHtml(caption)}')" class="w-full max-h-80 object-contain bg-white cursor-zoom-in" />
+              ${caption ? `<figcaption class="px-4 py-2 text-xs text-gray-500 border-t border-gray-100">${escapeHtml(caption)}</figcaption>` : ''}
             </figure>
           `;
         }
@@ -1505,7 +1169,7 @@
 
     function copyVaultCode() {
       navigator.clipboard.writeText(document.getElementById('wizOutputCode').value);
-      showToast('Bloco VAULT_CONFIG copiado!');
+      showToast('Bloco copiado!');
     }
 
     // ================= LOGIN =================
@@ -1514,12 +1178,6 @@
       const pass = document.getElementById('loginPassword').value;
       const errBox = document.getElementById('loginError');
       errBox.classList.add('hidden');
-
-      if (!VAULT_CONFIG.owner || !VAULT_CONFIG.repo || (!VAULT_CONFIG.analystBlob && !VAULT_CONFIG.adminBlob)) {
-        errBox.textContent = 'Cofre ainda não configurado. Clique em "Gerar Chaves do Cofre" abaixo para configurar.';
-        errBox.classList.remove('hidden');
-        return;
-      }
 
       let unlocked = null;
       if (VAULT_CONFIG.adminBlob) {
@@ -1530,7 +1188,7 @@
       }
 
       if (!unlocked || !unlocked.token) {
-        errBox.textContent = 'Senha incorreta. Acesso negado.';
+        errBox.textContent = 'Senha incorreta.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -1542,10 +1200,10 @@
 
       const roleBadge = document.getElementById('roleBadge');
       if (session.role === 'admin') {
-        roleBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-accent"></span> Admin`;
+        roleBadge.textContent = 'Admin';
         document.getElementById('adminParamsBtn').classList.remove('hidden');
       } else {
-        roleBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-accent"></span> Analista`;
+        roleBadge.textContent = 'Analista';
         document.getElementById('adminParamsBtn').classList.add('hidden');
       }
 
@@ -1624,24 +1282,28 @@
         populateFilterSelectsForProduct(currentProduct);
         renderArticles(true);
       } catch (err) {
-        showToast('Erro ao acessar repositório privado: verifique o Token.');
+        showToast('Erro ao acessar repositório privado.');
       }
     }
 
     function populateFilterSelectsForProduct(prodId) {
       const cfg = getActiveConfig(prodId);
 
-      const catFilter = document.getElementById('categoryFilter');
-      catFilter.innerHTML = `<option value="all">Todas as Categorias</option>` +
+      document.getElementById('categoryFilter').innerHTML =
+        `<option value="all">Categoria: Todas</option>` +
         cfg.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
-      const scopeFilter = document.getElementById('scopeFilter');
-      scopeFilter.innerHTML = `<option value="all">Todos os Escopos</option>` +
+      document.getElementById('scopeFilter').innerHTML =
+        `<option value="all">Escopo: Todos</option>` +
         cfg.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+      document.getElementById('tagFilter').innerHTML =
+        `<option value="all">Tag: Todas</option>` +
+        cfg.tags.map(t => `<option value="${escapeHtml(t)}">#${escapeHtml(t)}</option>`).join('');
 
       const modFilter = document.getElementById('modalityFilter');
       if (cfg.modalities && cfg.modalities.length > 0) {
-        modFilter.innerHTML = `<option value="all">Todas as Modalidades</option>` +
+        modFilter.innerHTML = `<option value="all">Modalidade: Todas</option>` +
           cfg.modalities.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
         modFilter.classList.remove('hidden');
       } else {
@@ -1655,94 +1317,61 @@
       const btn = document.getElementById('favFilterBtn');
       if (onlyFavorites) {
         btn.classList.add('bg-brand', 'text-white', 'border-brand');
-        btn.classList.remove('text-gray-600');
+        btn.classList.remove('bg-white', 'text-gray-600');
       } else {
         btn.classList.remove('bg-brand', 'text-white', 'border-brand');
-        btn.classList.add('text-gray-600');
+        btn.classList.add('bg-white', 'text-gray-600');
       }
       renderArticles(false);
     }
 
-    function getInitials(name) {
-      return String(name || 'ES').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+    function clearAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'all';
+      document.getElementById('scopeFilter').value = 'all';
+      document.getElementById('tagFilter').value = 'all';
+      document.getElementById('modalityFilter').value = 'all';
+      if (onlyFavorites) toggleFavFilter();
+      else renderArticles(false);
     }
 
-    function getCleanSolutionPreview(text) {
-      return String(text || '').replace(/\[\[img:[^\]]+\]\]/g, '').replace(/\s+/g, ' ').trim();
-    }
-
-    function getFirstCardThumbnail(art) {
-      if (art.inlineImages && art.inlineImages.length > 0) return art.inlineImages[0].dataUrl;
-      if (art.attachments && art.attachments.length > 0) return art.attachments[0].dataUrl;
-      return null;
-    }
-
-    function handleCardSpotlight(e, el) {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-    }
-
-    function quickCopyCard(e, id) {
-      e.stopPropagation();
-      const art = articles.find(a => a.id === id);
-      if (!art) return;
-      const cleanText = art.solution.replace(/\[\[img:[^\]]+\]\]\n?/g, '').trim();
-      navigator.clipboard.writeText(cleanText);
-      showToast('Solução copiada para a área de transferência!');
-    }
-
-    function toggleCardFavorite(e, id) {
-      e.stopPropagation();
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-        showToast('Removido dos favoritos');
-      } else {
-        favorites.push(id);
-        showToast('Fixado nos favoritos!');
-      }
-      localStorage.setItem('espresso_kb_favs', JSON.stringify(favorites));
-      renderArticles(false);
-    }
-
-    // ================= RENDERIZAÇÃO DOS CARDS IMERSIVOS =================
+    // ================= RENDERIZAÇÃO DOS CARDS (AREJADOS + ANIMADOS) =================
     function renderArticles(animate = true) {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cat = document.getElementById('categoryFilter').value;
       const scope = document.getElementById('scopeFilter').value;
+      const tag = document.getElementById('tagFilter').value;
       const modality = document.getElementById('modalityFilter').value;
+
+      const hasActiveFilters = query || cat !== 'all' || scope !== 'all' || tag !== 'all' || (modality && modality !== 'all') || onlyFavorites;
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasActiveFilters);
 
       const productArticles = articles.filter(art => (art.product || 'espresso') === currentProduct);
 
       const filtered = productArticles.filter(art => {
         const matchesCat = cat === 'all' || art.category === cat;
         const matchesScope = scope === 'all' || art.scope === scope;
+        const matchesTag = tag === 'all' || (art.tags && art.tags.includes(tag));
         const matchesMod = modality === 'all' || !modality || art.modality === modality;
         const matchesFav = !onlyFavorites || favorites.includes(art.id);
-        const matchesTag = !activeTag || (art.tags && art.tags.includes(activeTag));
         const matchesQuery = !query ||
           art.title.toLowerCase().includes(query) ||
           art.symptom.toLowerCase().includes(query) ||
           art.solution.toLowerCase().includes(query) ||
           art.author.toLowerCase().includes(query) ||
-          (art.modality && art.modality.toLowerCase().includes(query)) ||
           (art.tags && art.tags.some(t => t.includes(query)));
-        return matchesCat && matchesScope && matchesMod && matchesFav && matchesTag && matchesQuery;
+        return matchesCat && matchesScope && matchesTag && matchesMod && matchesFav && matchesQuery;
       });
 
       filtered.sort((a, b) => (favorites.includes(b.id) ? 1 : 0) - (favorites.includes(a.id) ? 1 : 0));
       currentFilteredList = filtered;
 
-      document.getElementById('articleCount').textContent = filtered.length;
-      document.getElementById('activeTagContainer').innerHTML = activeTag
-        ? `Filtrando tag: <button onclick="activeTag=null;renderArticles(false)" class="px-2 py-0.5 rounded-full bg-brand text-white font-bold cursor-pointer">#${activeTag} &times;</button>`
-        : `Clique em uma #tag nos cards para filtrar.`;
+      document.getElementById('productCountLabel').textContent = `${filtered.length} artigo(s)`;
 
       const emptyState = document.getElementById('emptyState');
       const grid = document.getElementById('articlesGrid');
 
-      if (productArticles.length === 0) {
-        document.getElementById('emptyStateTitle').textContent = `Nenhum artigo registrado em ${PRODUCTS[currentProduct].name}`;
+      if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
         grid.innerHTML = '';
         return;
@@ -1751,99 +1380,43 @@
 
       grid.innerHTML = filtered.map((art, idx) => {
         const isFav = favorites.includes(art.id);
-        const commentsCount = (art.comments || []).length;
-        const thumbSrc = getFirstCardThumbnail(art);
-        const solutionSnippet = getCleanSolutionPreview(art.solution);
-        const delayStyle = animate ? `style="animation-delay: ${Math.min(idx * 45, 360)}ms"` : '';
-
+        const delayStyle = animate ? `style="animation-delay: ${Math.min(idx * 50, 400)}ms"` : '';
         return `
-        <div onclick="openViewModal('${art.id}')" onmousemove="handleCardSpotlight(event, this)" ${delayStyle} class="kb-card ${animate ? 'animate-card-cascade' : ''} group rounded-2xl border border-brand-subtle p-5 pt-6 flex flex-col justify-between cursor-pointer">
+        <div onclick="openViewModal('${art.id}')" onmousemove="handleCardSpotlight(event, this)" ${delayStyle} class="kb-card ${animate ? 'animate-card-cascade' : ''} group rounded-2xl border border-gray-200/90 p-6 pt-7 flex flex-col justify-between cursor-pointer">
           <div class="relative z-10">
-            <div class="flex items-start justify-between gap-2 mb-3.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
-                <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600">${escapeHtml(art.scope)}</span>
-              </div>
-
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="quickCopyCard(event, '${art.id}')" title="Copiar solução rápida" class="w-7 h-7 rounded-lg bg-gray-50 hover:bg-brand-soft text-gray-400 hover:text-brand flex items-center justify-center transition cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                </button>
-                <button type="button" onclick="toggleCardFavorite(event, '${art.id}')" title="${isFav ? 'Remover favorito' : 'Favoritar'}" class="w-7 h-7 rounded-lg ${isFav ? 'bg-amber-50 text-amber-500' : 'bg-gray-50 text-gray-400 hover:text-amber-500'} flex items-center justify-center transition cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-                </button>
-              </div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="text-xs font-bold text-brand">${escapeHtml(art.category)}</span>
+              ${isFav ? `<span class="text-amber-500 text-sm">★</span>` : ''}
             </div>
 
-            ${art.modality && art.modality !== 'Geral'
-              ? `<div class="mb-2"><span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-soft/60 text-brand">${escapeHtml(art.modality)}</span></div>`
-              : ''}
-
-            <h3 class="text-base font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5 leading-snug">${escapeHtml(art.title)}</h3>
-            <p class="text-xs text-gray-600 line-clamp-2 mb-3 leading-relaxed">${escapeHtml(art.symptom)}</p>
-
-            ${thumbSrc ? `
-              <div class="mb-3 rounded-xl overflow-hidden border border-gray-100 bg-gray-50 h-28">
-                <img src="${thumbSrc}" alt="Prévia visual" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>` : `
-              <div class="bg-gray-50/90 border border-gray-100 rounded-xl p-2.5 mb-3">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">Resumo da resolução</span>
-                <p class="text-[11px] text-gray-700 line-clamp-2 leading-relaxed">${escapeHtml(solutionSnippet)}</p>
-              </div>`}
+            <h3 class="text-base sm:text-lg font-bold text-gray-900 group-hover:text-brand transition-colors mb-2 leading-snug">${escapeHtml(art.title)}</h3>
+            <p class="text-sm text-gray-500 line-clamp-2 leading-relaxed">${escapeHtml(art.symptom)}</p>
           </div>
 
-          <div class="relative z-10">
-            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
-              <div class="flex flex-wrap gap-1">
-                ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles(false)" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-brand-soft text-brand hover:opacity-80 cursor-pointer">#${t}</button>`).join('')}
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-[11px]">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-full bg-brand text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">${getInitials(art.author)}</span>
-                <div class="truncate">
-                  <span class="font-bold text-gray-700 block truncate">${escapeHtml(art.author)}</span>
-                  <span class="text-[10px] text-gray-400">${art.updatedAt}</span>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0">
-                ${commentsCount > 0 ? `
-                  <span class="inline-flex items-center gap-1 text-[10px] font-bold text-brand bg-brand-soft px-2 py-0.5 rounded-full" title="Comentários na thread interna">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-                    ${commentsCount}
-                  </span>` : ''}
-                ${art.helpful ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">👍 ${art.helpful}</span>` : ''}
-                <span class="card-arrow inline-flex items-center gap-1 text-xs font-bold text-brand opacity-80 transition-all">
-                  Abrir
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </span>
-              </div>
-            </div>
+          <div class="relative z-10 pt-5 mt-5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+            <span class="font-medium text-gray-600">${escapeHtml(art.author)} • ${art.updatedAt}</span>
+            <span class="card-arrow inline-flex items-center gap-1 font-bold text-brand opacity-75 transition-all">
+              Abrir
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
           </div>
         </div>
       `;}).join('');
     }
 
-    // ================= EDITOR INTERATIVO DE ARTIGOS =================
+    // ================= EDITOR DE ARTIGOS =================
     function selectFormProduct(prodId, preserveValues = false) {
       document.getElementById('artProduct').value = prodId;
       document.getElementById('modalProductLabel').textContent = PRODUCTS[prodId].name;
       applyBrandPalette(prodId);
 
-      document.querySelectorAll('.form-prod-btn').forEach(btn => {
-        if (btn.dataset.formProd === prodId) {
-          btn.className = 'form-prod-btn px-3 py-2.5 rounded-xl border border-brand bg-brand text-white text-xs font-bold text-center shadow-xs transition cursor-pointer';
-        } else {
-          btn.className = 'form-prod-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-600 hover:border-gray-300 text-xs font-bold text-center transition cursor-pointer';
-        }
-      });
-
       const cfg = getActiveConfig(prodId);
 
       document.getElementById('artCategory').innerHTML =
         cfg.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+      document.getElementById('artScope').innerHTML =
+        cfg.scopes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
 
       document.getElementById('artAuthor').innerHTML =
         cfg.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
@@ -1859,64 +1432,55 @@
         modSelect.innerHTML = `<option value="Geral">Geral</option>`;
       }
 
-      const currentScope = preserveValues ? document.getElementById('artScope').value : (cfg.scopes[0] || '');
-      renderFormScopePills(cfg.scopes, currentScope);
-
       if (!preserveValues) {
         selectedFormTags = selectedFormTags.filter(t => cfg.tags.includes(t));
-        populateKbRefDropdown(prodId, 'auto');
       }
-      renderFormTagSelector(cfg.tags);
-      updateEditorPreview();
+      renderTagsDropdownMenu(cfg.tags);
+      updateTagsDropdownLabel();
     }
 
-    function renderFormScopePills(scopesList, selectedVal) {
-      const targetVal = scopesList.includes(selectedVal) ? selectedVal : (scopesList[0] || '');
-      document.getElementById('artScope').value = targetVal;
-      const box = document.getElementById('artScopePills');
-      box.innerHTML = scopesList.map(s => {
-        const active = s === targetVal;
-        return `<button type="button" onclick="setFormScope('${escapeHtml(s)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${active ? 'bg-brand text-white border-brand shadow-2xs' : 'bg-white text-gray-600 border-gray-200 hover:border-brand'}">${escapeHtml(s)}</button>`;
-      }).join('');
+    function toggleTagsDropdown() {
+      document.getElementById('tagsDropdownMenu').classList.toggle('hidden');
     }
 
-    function setFormScope(val) {
-      const prodId = document.getElementById('artProduct').value;
-      renderFormScopePills(getActiveConfig(prodId).scopes, val);
-      updateEditorPreview();
-    }
-
-    function renderFormTagSelector(tagsList = null) {
+    function renderTagsDropdownMenu(tagsList = null) {
       const prodId = document.getElementById('artProduct').value;
       const list = tagsList || getActiveConfig(prodId).tags;
-      const box = document.getElementById('artTagsSelector');
+      const menu = document.getElementById('tagsDropdownMenu');
+
       if (!list.length) {
-        box.innerHTML = `<span class="text-xs text-gray-400">Nenhuma tag parametrizada para este produto.</span>`;
+        menu.innerHTML = `<div class="px-3 py-2 text-xs text-gray-400">Nenhuma tag cadastrada</div>`;
         return;
       }
-      box.innerHTML = list.map(tag => {
-        const active = selectedFormTags.includes(tag);
-        return `<button type="button" onclick="toggleFormTag('${tag}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer ${active ? 'bg-brand text-white border-brand' : 'bg-white text-gray-600 border-gray-200 hover:border-brand'}">#${tag}</button>`;
+
+      menu.innerHTML = list.map(tag => {
+        const checked = selectedFormTags.includes(tag);
+        return `
+          <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-gray-50 text-xs font-medium text-gray-700 cursor-pointer select-none">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFormTag('${tag}')" class="rounded text-brand cursor-pointer" />
+            <span>#${escapeHtml(tag)}</span>
+          </label>
+        `;
       }).join('');
     }
 
     function toggleFormTag(tag) {
       if (selectedFormTags.includes(tag)) selectedFormTags = selectedFormTags.filter(t => t !== tag);
       else selectedFormTags.push(tag);
-      renderFormTagSelector();
-      updateEditorPreview();
+      updateTagsDropdownLabel();
     }
 
-    function insertSnippet(prefix) {
-      const ta = document.getElementById('artSolution');
-      const start = ta.selectionStart;
-      const val = ta.value;
-      const needsNewline = start > 0 && val[start - 1] !== '\n';
-      const insertion = (needsNewline ? '\n' : '') + prefix;
-      ta.value = val.slice(0, start) + insertion + val.slice(ta.selectionEnd);
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = start + insertion.length;
-      updateEditorPreview();
+    function updateTagsDropdownLabel() {
+      const label = document.getElementById('tagsDropdownLabel');
+      if (!selectedFormTags.length) {
+        label.textContent = 'Selecionar tags...';
+        label.classList.add('text-gray-400');
+        label.classList.remove('text-gray-800');
+      } else {
+        label.textContent = selectedFormTags.map(t => `#${t}`).join(', ');
+        label.classList.remove('text-gray-400');
+        label.classList.add('text-gray-800');
+      }
     }
 
     function buildJeitoEspressoReply(prodId, title, rawSolution) {
@@ -1939,76 +1503,14 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       const title = document.getElementById('artTitle').value.trim() || 'sua solicitação';
       const rawSol = document.getElementById('artSolution').value.trim();
       if (!rawSol) {
-        showToast('Preencha primeiro o campo de Solução acima.');
+        showToast('Preencha primeiro a solução.');
         return;
       }
       document.getElementById('artCustomerReply').value = buildJeitoEspressoReply(prodId, title, rawSol);
     }
 
-    function resolveKbRefForArticle(prodId, kbRefId, title, symptom, solution) {
-      if (kbRefId === 'none') return null;
-      if (kbRefId && kbRefId !== 'auto') {
-        return OFFICIAL_KB_ARTICLES.find(a => a.id === kbRefId) || null;
-      }
-      return findBestOfficialKbArticle(prodId, title, symptom, solution);
-    }
-
-    function updateEditorPreview() {
-      const prodId = document.getElementById('artProduct').value;
-      const title = document.getElementById('artTitle').value.trim() || 'Título do artigo aparecerá aqui...';
-      const cat = document.getElementById('artCategory').value || 'Categoria';
-      const scope = document.getElementById('artScope').value || 'Escopo';
-      const mod = document.getElementById('artModality').value;
-      const symptom = document.getElementById('artSymptom').value.trim() || 'O cenário relatado será exibido neste destaque.';
-      const solutionRaw = document.getElementById('artSolution').value.trim();
-
-      document.getElementById('previewProdPill').textContent = PRODUCTS[prodId].name;
-      let badges = `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-brand-soft text-brand">${escapeHtml(cat)}</span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">${escapeHtml(scope)}</span>`;
-      if (mod && mod !== 'Geral') {
-        badges += `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-soft text-brand">${escapeHtml(mod)}</span>`;
-      }
-      document.getElementById('previewBadges').innerHTML = badges;
-      document.getElementById('previewTitle').textContent = title;
-      document.getElementById('previewSymptom').textContent = symptom;
-
-      document.getElementById('previewSolution').innerHTML = solutionRaw
-        ? renderRichSolutionHtml(solutionRaw, formInlineImages, false)
-        : `<span class="text-gray-400">Os passos da solução aparecerão aqui...</span>`;
-
-      const prevAttBox = document.getElementById('previewAttachments');
-      const prevAttGrid = document.getElementById('previewAttachmentsGrid');
-      if (formAttachments.length > 0) {
-        prevAttBox.classList.remove('hidden');
-        prevAttGrid.innerHTML = formAttachments.map(att => `
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="${att.dataUrl}" class="w-full h-20 object-cover bg-white" />
-            <p class="text-[10px] text-gray-600 truncate px-2 py-1">${escapeHtml(att.name)}</p>
-          </div>
-        `).join('');
-      } else {
-        prevAttBox.classList.add('hidden');
-      }
-
-      document.getElementById('previewTags').innerHTML = selectedFormTags.length
-        ? selectedFormTags.map(t => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-brand-soft text-brand">#${t}</span>`).join('')
-        : `<span class="text-[10px] text-gray-400">Nenhuma tag selecionada</span>`;
-
-      // Prévia do Artigo da Base de Conhecimento vinculado
-      const kbRefId = document.getElementById('artKbRefSelect').value;
-      const kbMatch = resolveKbRefForArticle(prodId, kbRefId, title, symptom, solutionRaw);
-      const kbCard = document.getElementById('previewKbRefCard');
-      if (kbMatch) {
-        kbCard.classList.remove('hidden');
-        document.getElementById('previewKbRefTitle').textContent = kbMatch.title;
-        document.getElementById('previewKbRefLink').textContent = kbMatch.url || 'Documentação interna oficial';
-      } else {
-        kbCard.classList.add('hidden');
-      }
-    }
-
     function openArticleModal(id = null) {
-      manualKbRefOverridden = false;
+      document.getElementById('tagsDropdownMenu').classList.add('hidden');
       if (id) {
         const art = articles.find(a => a.id === id);
         if (!art) return;
@@ -2020,22 +1522,18 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         formAttachments = JSON.parse(JSON.stringify(art.attachments || []));
         selectFormProduct(targetProduct, true);
 
-        populateKbRefDropdown(targetProduct, art.kbRefId || 'auto');
-        if (art.kbRefId && art.kbRefId !== 'auto') manualKbRefOverridden = true;
-
         document.getElementById('artTitle').value = art.title;
         document.getElementById('artCategory').value = art.category;
+        document.getElementById('artScope').value = art.scope;
         document.getElementById('artAuthor').value = art.author;
         document.getElementById('artModality').value = art.modality || 'Geral';
-        renderFormScopePills(getActiveConfig(targetProduct).scopes, art.scope);
         document.getElementById('artSymptom').value = art.symptom;
         document.getElementById('artSolution').value = art.solution;
         document.getElementById('artCustomerReply').value = art.customerReply || '';
         renderInlineImagesManager();
         renderAttachmentsEditor();
-        updateEditorPreview();
       } else {
-        document.getElementById('modalTitle').textContent = 'Novo Artigo na Base';
+        document.getElementById('modalTitle').textContent = 'Novo Artigo';
         document.getElementById('editArticleId').value = '';
         selectedFormTags = [];
         formInlineImages = [];
@@ -2048,10 +1546,6 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         renderAttachmentsEditor();
         selectFormProduct(currentProduct, false);
       }
-      document.getElementById('artKbRefSelect').onchange = () => {
-        manualKbRefOverridden = true;
-        updateEditorPreview();
-      };
       document.getElementById('articleModal').classList.remove('hidden');
       document.getElementById('articleModal').classList.add('flex');
     }
@@ -2066,7 +1560,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       e.preventDefault();
       const btn = document.getElementById('saveArticleBtn');
       btn.disabled = true;
-      btn.textContent = 'Publicando...';
+      btn.textContent = 'Salvando...';
 
       const id = document.getElementById('editArticleId').value;
       const existing = id ? articles.find(a => a.id === id) : null;
@@ -2086,7 +1580,6 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         tags: selectedFormTags,
         symptom: document.getElementById('artSymptom').value.trim(),
         solution: solutionText,
-        kbRefId: document.getElementById('artKbRefSelect').value || 'auto',
         customerReply: document.getElementById('artCustomerReply').value.trim(),
         inlineImages: usedInlineImages,
         attachments: formAttachments,
@@ -2108,15 +1601,15 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
           applyBrandPalette(currentProduct);
           renderArticles(false);
         }
-        showToast(`Artigo salvo em ${PRODUCTS[entry.product].name}!`);
+        showToast('Artigo salvo');
       } catch (err) {
         showToast(err.message);
       }
       btn.disabled = false;
-      btn.textContent = 'Publicar Artigo';
+      btn.textContent = 'Salvar Artigo';
     }
 
-    // ================= GAVETA DE VISUALIZAÇÃO + ARTIGO OFICIAL + JEITO ESPRESSO =================
+    // ================= MODAL CENTRALIZADO DE LEITURA =================
     function openViewModal(id) {
       const art = articles.find(a => a.id === id);
       if (!art) return;
@@ -2125,63 +1618,40 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       const prodName = PRODUCTS[prodId]?.name || 'Espresso';
 
       let badgesHtml = `
-        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-accent text-on-accent">${escapeHtml(prodName)}</span>
-        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">${escapeHtml(art.category)}</span>
-        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.scope)}</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-lg bg-brand text-white">${escapeHtml(prodName)}</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
+        <span class="text-xs font-medium px-3 py-1 rounded-lg bg-gray-100 text-gray-600">${escapeHtml(art.scope)}</span>
       `;
       if (art.modality && art.modality !== 'Geral') {
-        badgesHtml += `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.modality)}</span>`;
+        badgesHtml += `<span class="text-xs font-medium px-3 py-1 rounded-lg bg-gray-100 text-gray-600">${escapeHtml(art.modality)}</span>`;
       }
 
       document.getElementById('viewBadges').innerHTML = badgesHtml;
       document.getElementById('viewTitle').textContent = art.title;
-      document.getElementById('viewMeta').textContent = `Documentado por ${art.author} • Atualizado em ${art.updatedAt}`;
+      document.getElementById('viewMeta').textContent = `${art.author} • ${art.updatedAt}`;
       document.getElementById('viewSymptom').textContent = art.symptom;
-      document.getElementById('viewSolution').innerHTML = renderRichSolutionHtml(art.solution, art.inlineImages || [], true);
-
-      // Bloco "Artigo da Base de Conhecimento" puxado automaticamente ou vinculado
-      const kbMatch = resolveKbRefForArticle(prodId, art.kbRefId || 'auto', art.title, art.symptom, art.solution);
-      const kbSourceCard = document.getElementById('viewKbSourceCard');
-      if (kbMatch) {
-        kbSourceCard.classList.remove('hidden');
-        document.getElementById('viewKbSourceTitle').textContent = kbMatch.title;
-        if (kbMatch.url) {
-          document.getElementById('viewKbSourceAction').innerHTML = `
-            <a href="${escapeHtml(kbMatch.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline break-all">
-              <span>${escapeHtml(kbMatch.url)}</span>
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>`;
-        } else {
-          document.getElementById('viewKbSourceAction').innerHTML = `<span class="text-xs text-gray-500">Documentação interna oficial (sem URL pública externa)</span>`;
-        }
-      } else {
-        kbSourceCard.classList.add('hidden');
-      }
+      document.getElementById('viewSolution').innerHTML = renderRichSolutionHtml(art.solution, art.inlineImages || []);
 
       const attBox = document.getElementById('viewAttachmentsBox');
       const attGrid = document.getElementById('viewAttachmentsGrid');
       if (art.attachments && art.attachments.length > 0) {
         attBox.classList.remove('hidden');
         attGrid.innerHTML = art.attachments.map(att => `
-          <div onclick="openLightbox('${att.dataUrl}', '${escapeHtml(att.name)}')" class="group rounded-2xl overflow-hidden border border-gray-200 hover:border-brand bg-gray-50 cursor-zoom-in transition shadow-2xs">
-            <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-40 object-contain bg-white group-hover:opacity-95 transition" />
-            <div class="px-3 py-2 text-xs text-gray-600 border-t border-gray-100 flex items-center justify-between">
-              <span class="truncate font-medium">${escapeHtml(att.name)}</span>
-              <span class="text-[10px] font-bold text-brand shrink-0 ml-2">Ampliar</span>
-            </div>
+          <div onclick="openLightbox('${att.dataUrl}', '${escapeHtml(att.name)}')" class="rounded-2xl overflow-hidden border border-gray-200 hover:border-brand cursor-zoom-in transition">
+            <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-36 object-contain bg-gray-50" />
+            <p class="px-3.5 py-2 text-xs text-gray-500 truncate border-t border-gray-100">${escapeHtml(att.name)}</p>
           </div>
         `).join('');
       } else {
         attBox.classList.add('hidden');
       }
 
-      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">#${t}</span>`).join('');
+      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t => `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600">#${t}</span>`).join('');
 
       updateHelpfulButtonUI();
       updateViewFavButton();
       buildInteractiveChecklist(art.solution);
 
-      // Resposta ao cliente exclusivamente no Jeito Espresso de Atender (bloqueada para edição nesta tela)
       const finalReply = (art.customerReply && art.customerReply.trim())
         ? art.customerReply.trim()
         : buildJeitoEspressoReply(prodId, art.title, art.solution);
@@ -2208,9 +1678,9 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     function switchViewTab(tabName) {
       document.querySelectorAll('.view-mode-tab').forEach(btn => {
         if (btn.dataset.viewTab === tabName) {
-          btn.className = 'view-mode-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold bg-accent text-on-accent transition cursor-pointer';
+          btn.className = 'view-mode-tab pb-3.5 border-b-2 border-brand text-brand inline-flex items-center gap-2 transition cursor-pointer';
         } else {
-          btn.className = 'view-mode-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer';
+          btn.className = 'view-mode-tab pb-3.5 border-b-2 border-transparent text-gray-400 hover:text-gray-700 inline-flex items-center gap-2 transition cursor-pointer';
         }
       });
 
@@ -2221,14 +1691,13 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     }
 
     function copyCustomerReply() {
-      const text = document.getElementById('customerReplyBox').value;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(document.getElementById('customerReplyBox').value);
       const btn = document.getElementById('copyReplyBtn');
-      btn.textContent = 'Resposta Copiada!';
+      btn.textContent = 'Copiado!';
       setTimeout(() => { btn.textContent = 'Copiar Resposta'; }, 2000);
     }
 
-    // ================= THREAD INTERNA DE DISCUSSÃO =================
+    // ================= THREAD INTERNA =================
     function renderThreadMessages() {
       if (!currentViewingArticle) return;
       const list = currentViewingArticle.comments || [];
@@ -2236,40 +1705,26 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
 
       const box = document.getElementById('threadMessagesList');
       if (!list.length) {
-        box.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-2xl bg-gray-50 border border-dashed border-gray-200">
-            <p class="text-xs font-semibold text-gray-500">Nenhuma interação registrada ainda.</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Seja o primeiro a complementar ou tirar uma dúvida sobre este artigo.</p>
-          </div>`;
+        box.innerHTML = `<p class="text-sm text-gray-400 text-center py-8">Nenhum comentário registrado ainda.</p>`;
         return;
       }
 
-      box.innerHTML = list.map(c => {
-        const badgeStyle = c.type === 'Dúvida'
-          ? 'bg-amber-50 text-amber-800 border-amber-200'
-          : c.type === 'Atualização'
-            ? 'bg-sky-50 text-sky-800 border-sky-200'
-            : 'bg-emerald-50 text-emerald-800 border-emerald-200';
-
-        return `
-          <div class="p-3.5 rounded-2xl bg-gray-50/90 border border-gray-200/80 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-brand text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">${getInitials(c.author)}</span>
-                <span class="text-xs font-bold text-gray-800">${escapeHtml(c.author)}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle}">${escapeHtml(c.type || 'Complemento')}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] text-gray-400">${escapeHtml(c.createdAt)}</span>
-                <button type="button" onclick="deleteThreadComment('${c.id}')" title="Remover comentário" class="text-gray-400 hover:text-red-500 transition cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-              </div>
+      box.innerHTML = list.map(c => `
+        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <span class="font-bold text-gray-800">${escapeHtml(c.author)}</span>
+              <span class="text-gray-400 mx-1.5">•</span>
+              <span class="font-semibold text-brand">${escapeHtml(c.type || 'Complemento')}</span>
             </div>
-            <p class="text-xs text-gray-700 whitespace-pre-line leading-relaxed pl-8">${escapeHtml(c.text)}</p>
+            <div class="flex items-center gap-2 text-gray-400">
+              <span>${escapeHtml(c.createdAt)}</span>
+              <button type="button" onclick="deleteThreadComment('${c.id}')" class="hover:text-red-500 cursor-pointer">&times;</button>
+            </div>
           </div>
-        `;
-      }).join('');
+          <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
     }
 
     async function postThreadComment(e) {
@@ -2281,7 +1736,6 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       if (!text) return;
 
       btn.disabled = true;
-      btn.textContent = 'Publicando...';
 
       const newComment = {
         id: 'cmt_' + Date.now(),
@@ -2297,23 +1751,21 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       });
 
       try {
-        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `Thread em: ${currentViewingArticle.title}`);
+        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `Comentário em: ${currentViewingArticle.title}`);
         articles = updated;
         currentViewingArticle = articles.find(a => a.id === currentViewingArticle.id);
         textInput.value = '';
         renderThreadMessages();
-        renderArticles(false);
-        showToast('Mensagem publicada na thread interna!');
+        showToast('Comentário enviado');
       } catch (err) {
         showToast(err.message);
       }
 
       btn.disabled = false;
-      btn.textContent = 'Publicar na Thread';
     }
 
     async function deleteThreadComment(commentId) {
-      if (!currentViewingArticle || !confirm('Remover esta mensagem da thread interna?')) return;
+      if (!currentViewingArticle || !confirm('Remover comentário?')) return;
       const updated = articles.map(a => {
         if (a.id !== currentViewingArticle.id) return a;
         return { ...a, comments: (a.comments || []).filter(c => c.id !== commentId) };
@@ -2324,14 +1776,13 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         articles = updated;
         currentViewingArticle = articles.find(a => a.id === currentViewingArticle.id);
         renderThreadMessages();
-        renderArticles(false);
-        showToast('Comentário removido.');
+        showToast('Comentário removido');
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    // ================= FEEDBACK REVERSÍVEL (TOGGLE) =================
+    // ================= FEEDBACK REVERSÍVEL =================
     function updateHelpfulButtonUI() {
       if (!currentViewingArticle) return;
       const hasVoted = myHelpfulVotes.includes(currentViewingArticle.id);
@@ -2339,13 +1790,11 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       const btn = document.getElementById('helpfulBtn');
 
       if (hasVoted) {
-        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-brand bg-brand-soft text-brand transition cursor-pointer';
-        btn.title = 'Clique para retirar seu feedback';
-        document.getElementById('helpfulBtnText').innerHTML = `Marcado como Útil (${count}) • <span class="underline font-normal">Retirar</span>`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-brand bg-brand-soft text-brand transition cursor-pointer';
+        document.getElementById('helpfulBtnText').textContent = `Útil (${count}) • Retirar`;
       } else {
-        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 hover:border-brand text-gray-700 hover:text-brand transition cursor-pointer';
-        btn.title = 'Marcar artigo como útil';
-        document.getElementById('helpfulBtnText').innerHTML = `Resolvido / Útil (${count})`;
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 bg-white text-gray-600 hover:border-brand transition cursor-pointer';
+        document.getElementById('helpfulBtnText').textContent = `Útil (${count})`;
       }
     }
 
@@ -2360,33 +1809,31 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
 
       const updated = articles.map(a => {
         if (a.id !== id) return a;
-        const nextCount = Math.max(0, (a.helpful || 0) + delta);
-        return { ...a, helpful: nextCount };
+        return { ...a, helpful: Math.max(0, (a.helpful || 0) + delta) };
       });
 
       try {
-        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `${alreadyVoted ? 'Remove' : 'Adiciona'} voto útil: ${currentViewingArticle.title}`);
+        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `Feedback: ${currentViewingArticle.title}`);
         articles = updated;
         currentViewingArticle = articles.find(a => a.id === id);
 
         if (alreadyVoted) {
           myHelpfulVotes = myHelpfulVotes.filter(v => v !== id);
-          showToast('Feedback retirado.');
+          showToast('Feedback retirado');
         } else {
           myHelpfulVotes.push(id);
-          showToast('Feedback registrado na base!');
+          showToast('Feedback registrado');
         }
         localStorage.setItem('espresso_kb_helpful_votes', JSON.stringify(myHelpfulVotes));
 
         updateHelpfulButtonUI();
-        renderArticles(false);
       } catch (err) {
         showToast(err.message);
       }
       btn.disabled = false;
     }
 
-    // ================= CHECKLIST E DEMAIS FUNÇÕES =================
+    // ================= CHECKLIST E NAVEGAÇÃO =================
     function buildInteractiveChecklist(solutionText) {
       const lines = solutionText
         .replace(/\[\[img:[^\]]+\]\]/g, '')
@@ -2395,9 +1842,9 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         .filter(Boolean);
       const container = document.getElementById('checklistItemsContainer');
       container.innerHTML = lines.map(line => `
-        <label class="flex items-start gap-3 p-3 rounded-xl border border-gray-200/80 hover:border-brand bg-gray-50/50 cursor-pointer transition select-none">
-          <input type="checkbox" onchange="updateChecklistProgress()" class="chk-step mt-0.5 w-4 h-4 rounded accent-current text-brand cursor-pointer" />
-          <span class="text-sm text-gray-800 leading-snug">${escapeHtml(line)}</span>
+        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-gray-200/80 hover:border-brand cursor-pointer transition select-none">
+          <input type="checkbox" onchange="updateChecklistProgress()" class="chk-step mt-0.5 w-4 h-4 rounded text-brand cursor-pointer" />
+          <span class="text-sm text-gray-800 leading-relaxed">${escapeHtml(line)}</span>
         </label>
       `).join('');
       updateChecklistProgress();
@@ -2407,7 +1854,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       const boxes = document.querySelectorAll('.chk-step');
       const checked = Array.from(boxes).filter(b => b.checked).length;
       const pct = boxes.length ? Math.round((checked / boxes.length) * 100) : 0;
-      document.getElementById('checklistProgressText').textContent = `${pct}% (${checked}/${boxes.length})`;
+      document.getElementById('checklistProgressText').textContent = `${pct}%`;
       document.getElementById('checklistProgressBar').style.width = `${pct}%`;
 
       boxes.forEach(b => {
@@ -2433,7 +1880,7 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         showToast('Removido dos favoritos');
       } else {
         favorites.push(id);
-        showToast('Adicionado aos favoritos!');
+        showToast('Adicionado aos favoritos');
       }
       localStorage.setItem('espresso_kb_favs', JSON.stringify(favorites));
       updateViewFavButton();
@@ -2445,19 +1892,19 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       const isFav = favorites.includes(currentViewingArticle.id);
       const btn = document.getElementById('viewFavBtn');
       btn.innerHTML = isFav
-        ? `<svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`
+        ? `<svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`
         : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`;
     }
 
     async function deleteArticle(id) {
-      if (!confirm('Excluir este artigo permanentemente?')) return;
+      if (!confirm('Excluir este artigo?')) return;
       const updated = articles.filter(a => a.id !== id);
       try {
         articlesSha = await ghPutFile('artigos.json', updated, articlesSha, 'Remove artigo');
         articles = updated;
         renderArticles(false);
         closeViewModal();
-        showToast('Artigo excluído.');
+        showToast('Artigo excluído');
       } catch (err) {
         showToast(err.message);
       }
@@ -2469,10 +1916,10 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       navigator.clipboard.writeText(cleanText);
       const btn = document.getElementById('copyBtn');
       btn.textContent = 'Copiado!';
-      setTimeout(() => { btn.textContent = 'Copiar Texto'; }, 2000);
+      setTimeout(() => { btn.textContent = 'Copiar texto'; }, 2000);
     }
 
-    // ================= PARAMETRIZAÇÕES COM TEMA DINÂMICO =================
+    // ================= PARAMETRIZAÇÕES POR PRODUTO =================
     function openParamsModal() {
       if (session.role !== 'admin') return;
       switchParamsProduct(currentProduct);
@@ -2489,13 +1936,13 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
     function switchParamsProduct(prodId) {
       currentParamsProduct = prodId;
       applyBrandPalette(prodId);
-      document.getElementById('paramsHeaderProduct').textContent = `Administração • ${PRODUCTS[prodId].name}`;
+      document.getElementById('paramsHeaderProduct').textContent = PRODUCTS[prodId].name;
 
       document.querySelectorAll('.param-prod-tab').forEach(btn => {
         if (btn.dataset.paramProd === prodId) {
-          btn.className = 'param-prod-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand text-white shadow-2xs transition cursor-pointer';
+          btn.className = 'param-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-white transition cursor-pointer';
         } else {
-          btn.className = 'param-prod-tab px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition cursor-pointer';
+          btn.className = 'param-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition cursor-pointer';
         }
       });
       renderParamsLists();
@@ -2506,11 +1953,9 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
       ['scopes', 'categories', 'analysts', 'tags', 'modalities'].forEach(key => {
         const ul = document.getElementById(`list-${key}`);
         ul.innerHTML = cfg[key].map((item, idx) => `
-          <li class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-gray-200/80">
-            <span class="font-medium text-gray-700">${key === 'tags' ? '#' : ''}${escapeHtml(item)}</span>
-            <button type="button" onclick="removeParamItem('${key}', ${idx})" class="w-6 h-6 rounded-lg text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+          <li class="flex items-center justify-between bg-gray-50 px-3 py-2 rounded-xl">
+            <span class="text-gray-700">${key === 'tags' ? '#' : ''}${escapeHtml(item)}</span>
+            <button type="button" onclick="removeParamItem('${key}', ${idx})" class="text-red-500 hover:text-red-700 font-bold px-1 cursor-pointer">&times;</button>
           </li>
         `).join('');
       });
@@ -2545,19 +1990,19 @@ Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoi
         configSha = await ghPutFile('config.json', payload, configSha, 'Atualiza parametrizações por produto');
         populateFilterSelectsForProduct(currentProduct);
         closeParamsModal();
-        showToast('Parametrizações individuais salvas com sucesso!');
+        showToast('Parametrizações salvas');
       } catch (err) {
         showToast(err.message);
       }
       btn.disabled = false;
-      btn.textContent = 'Salvar Todas as Parametrizações';
+      btn.textContent = 'Salvar Alterações';
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       document.getElementById('toastMsg').textContent = msg;
       t.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
+      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
     }
 
     function escapeHtml(str) {
