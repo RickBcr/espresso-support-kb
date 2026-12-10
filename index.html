@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espresso • Suporte KB</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (tipografia geométrica moderna combinando com a marca Espresso) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        espresso: {
+                            purple: '#360072',
+                            purpleDark: '#280056',
+                            purpleLight: '#4B009E',
+                            purpleSoft: '#F3EBFF',
+                            mint: '#00F2A9',
+                            mintHover: '#00D695',
+                            mintSoft: '#E6FFF7',
+                            bg: '#F7F6FA',
+                            border: '#E6E1F0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-espresso-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER OFICIAL ESPRESSO (#360072 + DETALHES EM VERDE MENTA #00F2A9)   -->
+    <!-- ===================================================================== -->
+    <header class="relative bg-espresso-purple text-white overflow-hidden shadow-md sticky top-0 z-30 border-b border-espresso-purpleLight/40">
+        
+        <!-- Detalhe Gráfico Esquerdo (Linha ondulada do banner Espresso) -->
+        <svg class="hidden md:block absolute left-6 top-1/2 -translate-y-1/2 w-20 h-6 text-espresso-mint opacity-90 pointer-events-none" viewBox="0 0 88 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L16 18L28 6L40 18L52 6L64 18L76 6L84 14" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Detalhe Gráfico Direito (Estrela/Explosão geométrica do banner Espresso) -->
+        <svg class="hidden lg:block absolute -right-10 -top-6 w-44 h-44 text-espresso-mint opacity-95 pointer-events-none" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="95,5 110,52 155,32 128,74 160,96 122,110 144,152 100,128 82,160 72,116 26,136 56,96 12,84 58,64 36,24 80,50" fill="currentColor"/>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:pl-32 lg:pr-36 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                <!-- Logo Oficial Espresso + Identificação Suporte KB -->
+                <div class="flex items-center gap-3.5">
+                    <div class="flex items-center gap-2.5 select-none">
+                        <!-- SVG Fiel do Copo Espresso (Branco sobre Roxo com grão inclinado) -->
+                        <svg class="w-9 h-11 shrink-0" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Espresso">
+                            <!-- Tampa Superior -->
+                            <path d="M17 6C17 3.79086 18.7909 2 21 2H43C45.2091 2 47 3.79086 47 6V8.5C47 9.88071 45.8807 11 44.5 11H41C39.8954 11 39 11.8954 39 13C39 14.1046 39.8954 15 41 15H51.5C53.2 15 54.7 16.1 55.2 17.7L57.5 24.5C58 26 56.9 27.5 55.3 27.5H8.7C7.1 27.5 6 26 6.5 24.5L8.8 17.7C9.3 16.1 10.8 15 12.5 15H31C32.1046 15 33 14.1046 33 13C33 11.8954 32.1046 11 31 11H19.5C18.1193 11 17 9.88071 17 8.5V6Z" fill="#FFFFFF"/>
+                            <!-- Corpo Superior do Copo -->
+                            <path d="M12 31H52L50.5 42H13.5L12 31Z" fill="#FFFFFF"/>
+                            <!-- Manga Protetora (Roxa com borda branca fina) -->
+                            <path d="M10.5 43.5C10.3 42.1 11.4 41 12.8 41H51.2C52.6 41 53.7 42.1 53.5 43.5L50.8 63.5C50.6 64.7 49.6 65.5 48.4 65.5H15.6C14.4 65.5 13.4 64.7 13.2 63.5L10.5 43.5Z" fill="#360072" stroke="#FFFFFF" stroke-width="2.2"/>
+                            <!-- Grão de Café Branco Inclinado no Centro da Manga -->
+                            <g transform="translate(32, 53.2) rotate(32)">
+                                <!-- Metade Esquerda do Grão -->
+                                <path d="M-1.3 -8.2C-5.8 -7.6 -8.5 -4.1 -8.5 0C-8.5 4.1 -5.8 7.6 -1.3 8.2C-2.5 5.4 -2.5 2.7 -1.2 0C0.1 -2.7 0.1 -5.4 -1.3 -8.2Z" fill="#FFFFFF"/>
+                                <!-- Metade Direita do Grão -->
+                                <path d="M1.3 8.2C5.8 7.6 8.5 4.1 8.5 0C8.5 -4.1 5.8 -7.6 1.3 -8.2C2.5 -5.4 2.5 -2.7 1.2 0C-0.1 2.7 -0.1 5.4 1.3 8.2Z" fill="#FFFFFF"/>
+                            </g>
+                            <!-- Base Inferior do Copo -->
+                            <path d="M15.8 67.5H48.2L47 74.5C46.6 76.6 44.8 78 42.7 78H21.3C19.2 78 17.4 76.6 17 74.5L15.8 67.5Z" fill="#FFFFFF"/>
+                        </svg>
+
+                        <!-- Wordmark Espresso -->
+                        <span class="text-2xl sm:text-[28px] font-medium tracking-tight text-white leading-none">
+                            Espresso
+                        </span>
+                    </div>
+
+                    <span class="h-6 w-px bg-white/20 hidden sm:inline-block"></span>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-espresso-mint text-espresso-purple tracking-wide shadow-xs">
+                                Suporte KB
+                            </span>
+                            <span class="hidden xl:inline-flex items-center gap-1 text-[11px] font-medium text-purple-200 bg-white/10 px-2 py-0.5 rounded-full">
+                                Modo Local
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-purple-200 mt-0.5 hidden sm:block">
+                            Base de conhecimento técnico & operacional do time de Suporte
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ações do Cabeçalho -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 self-end md:self-auto">
+                    <!-- Exportar Backup JSON -->
+                    <button 
+                        onclick="exportArticlesJSON()" 
+                        title="Exportar artigos cadastrados em arquivo JSON"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-purple-100 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg transition-colors cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-espresso-mint"></i>
+                        <span class="hidden sm:inline">Exportar</span>
+                    </button>
+
+                    <!-- Importar Backup JSON -->
+                    <label 
+                        title="Importar artigos de um arquivo JSON"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-purple-100 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg transition-colors cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-espresso-mint"></i>
+                        <span class="hidden sm:inline">Importar</span>
+                        <input type="file" id="importJsonInput" accept=".json" onchange="importArticlesJSON(event)" class="hidden">
+                    </label>
+
+                    <!-- Botão Principal: + Novo Artigo (Verde Menta Espresso) -->
+                    <button 
+                        onclick="openEditorModal()" 
+                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-espresso-purple bg-espresso-mint hover:bg-espresso-mintHover rounded-lg shadow-sm transition-all cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                        <span>Novo Artigo</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT                                                          -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        
+        <!-- Painel de Busca e Filtros -->
+        <section class="bg-white p-4 sm:p-5 rounded-2xl border border-espresso-border shadow-xs space-y-4">
+            <div class="flex flex-col md:flex-row gap-3">
+                <!-- Barra de Busca em Tempo Real -->
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleFilterChange()"
+                        placeholder="Buscar por título, sintoma, solução, #tag ou analista..." 
+                        class="w-full pl-10 pr-10 py-2.5 text-sm bg-espresso-bg border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple focus:bg-white transition-all"
+                    >
+                    <button 
+                        id="clearSearchBtn" 
+                        onclick="clearSearch()" 
+                        class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-espresso-purple cursor-pointer">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Filtro Rápido por Escopo -->
+                <div class="sm:w-64 shrink-0">
+                    <div class="relative">
+                        <select 
+                            id="scopeFilter" 
+                            onchange="handleFilterChange()"
+                            class="w-full appearance-none pl-3.5 pr-9 py-2.5 text-sm font-semibold text-slate-700 bg-espresso-bg border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple focus:bg-white cursor-pointer">
+                            <option value="all">Escopo: Todos os tipos</option>
+                            <option value="Pontual">🎯 Pontual (Erro / Caso isolado)</option>
+                            <option value="Abrangente">📘 Abrangente (Regra / Guia)</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-500">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pills de Categorias de Suporte -->
+            <div class="flex flex-wrap items-center gap-2 pt-1" id="categoryPillsContainer">
+                <!-- Renderizado via JS -->
+            </div>
+        </section>
+
+        <!-- Barra de Status / Contador -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 px-1">
+            <p id="resultsCounter" class="font-medium text-slate-600">0 artigos cadastrados</p>
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-espresso-purple"></span> <strong>Pontual:</strong> problema ou erro específico
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-espresso-mintHover"></span> <strong>Abrangente:</strong> regra de negócio ou fluxo geral
+                </span>
+            </div>
+        </div>
+
+        <!-- Grid de Cards de Conhecimento -->
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards injetados via JS -->
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- EMPTY STATE 1: BASE COMPLETAMENTE VAZIA (INICIAL)                 -->
+        <!-- ================================================================= -->
+        <section id="initialEmptyState" class="hidden bg-white rounded-2xl border border-espresso-border shadow-xs p-10 sm:p-14 text-center">
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-espresso-purple text-espresso-mint flex items-center justify-center mb-5 shadow-md">
+                <!-- Mini Copo Espresso Estilizado -->
+                <svg class="w-9 h-10" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 6C17 3.79086 18.7909 2 21 2H43C45.2091 2 47 3.79086 47 6V8.5C47 9.88071 45.8807 11 44.5 11H41C39.8954 11 39 11.8954 39 13C39 14.1046 39.8954 15 41 15H51.5C53.2 15 54.7 16.1 55.2 17.7L57.5 24.5C58 26 56.9 27.5 55.3 27.5H8.7C7.1 27.5 6 26 6.5 24.5L8.8 17.7C9.3 16.1 10.8 15 12.5 15H31C32.1046 15 33 14.1046 33 13C33 11.8954 32.1046 11 31 11H19.5C18.1193 11 17 9.88071 17 8.5V6Z" fill="#00F2A9"/>
+                    <path d="M12 31H52L50.5 42H13.5L12 31Z" fill="#00F2A9"/>
+                    <path d="M10.5 43.5C10.3 42.1 11.4 41 12.8 41H51.2C52.6 41 53.7 42.1 53.5 43.5L50.8 63.5C50.6 64.7 49.6 65.5 48.4 65.5H15.6C14.4 65.5 13.4 64.7 13.2 63.5L10.5 43.5Z" fill="#360072" stroke="#00F2A9" stroke-width="2.5"/>
+                    <g transform="translate(32, 53.2) rotate(32)">
+                        <path d="M-1.3 -8.2C-5.8 -7.6 -8.5 -4.1 -8.5 0C-8.5 4.1 -5.8 7.6 -1.3 8.2C-2.5 5.4 -2.5 2.7 -1.2 0C0.1 -2.7 0.1 -5.4 -1.3 -8.2Z" fill="#00F2A9"/>
+                        <path d="M1.3 8.2C5.8 7.6 8.5 4.1 8.5 0C8.5 -4.1 5.8 -7.6 1.3 -8.2C2.5 -5.4 2.5 -2.7 1.2 0C-0.1 2.7 -0.1 5.4 1.3 8.2Z" fill="#00F2A9"/>
+                    </g>
+                    <path d="M15.8 67.5H48.2L47 74.5C46.6 76.6 44.8 78 42.7 78H21.3C19.2 78 17.4 76.6 17 74.5L15.8 67.5Z" fill="#00F2A9"/>
+                </svg>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-espresso-mintSoft text-espresso-purple mb-3">
+                Sua base está pronta para começar
+            </span>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Nenhum artigo de suporte cadastrado ainda
+            </h2>
+            <p class="text-sm sm:text-base text-slate-500 max-w-lg mx-auto mt-2 leading-relaxed">
+                Registre aqui soluções de erros pontuais, contornos técnicos, regras de negócio e processos do time de Suporte para que o conhecimento fique acessível a todos.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button 
+                    onclick="openEditorModal()" 
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-espresso-purple bg-espresso-mint hover:bg-espresso-mintHover rounded-xl shadow-sm transition-all cursor-pointer">
+                    <i data-lucide="plus-circle" class="w-4 h-4 stroke-[2.5]"></i>
+                    <span>Criar Primeiro Artigo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- EMPTY STATE 2: NENHUM RESULTADO PARA O FILTRO / BUSCA ATUAL       -->
+        <!-- ================================================================= -->
+        <section id="filterEmptyState" class="hidden bg-white rounded-2xl border border-dashed border-espresso-border p-12 text-center">
+            <div class="mx-auto w-12 h-12 rounded-xl bg-espresso-purpleSoft text-espresso-purple flex items-center justify-center mb-3">
+                <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Nenhum artigo encontrado para essa busca</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">
+                Tente buscar por outras palavras-chave, limpe os filtros selecionados ou registre essa solução agora mesmo.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-3">
+                <button onclick="resetAllFilters()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    Limpar Filtros
+                </button>
+                <button onclick="openEditorModal()" class="px-4 py-2 text-sm font-bold text-white bg-espresso-purple hover:bg-espresso-purpleLight rounded-xl cursor-pointer">
+                    + Registrar Novo Caso
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white border-t border-espresso-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-espresso-purple"></span>
+                <span class="font-semibold text-slate-700">Espresso • Suporte KB</span>
+                <span>— Repositório interno de conhecimento</span>
+            </div>
+            <p>Salvo automaticamente no navegador (<code class="bg-espresso-bg px-1.5 py-0.5 rounded text-espresso-purple font-medium">localStorage</code>)</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: LEITURA DETALHADA DO ARTIGO                                  -->
+    <!-- ===================================================================== -->
+    <div id="readerModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-espresso-border max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Cabeçalho do Modal -->
+            <div class="px-6 py-4 border-b border-espresso-border flex items-start justify-between gap-4 bg-espresso-bg">
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-2" id="readerBadges">
+                        <!-- Badges injetados via JS -->
+                    </div>
+                    <h2 id="readerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"></h2>
+                </div>
+                <button onclick="closeReaderModal()" class="p-1.5 text-slate-400 hover:text-espresso-purple hover:bg-espresso-purpleSoft rounded-lg transition-colors cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Corpo do Modal -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm leading-relaxed">
+                <!-- Metadados -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-espresso-purple"></i>
+                            <span id="readerAuthor"></span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span id="readerDate"></span>
+                        </span>
+                    </div>
+                    <div id="readerTags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Seção 1: Sintoma / Contexto -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-espresso-purple"></i>
+                        Sintoma / Contexto
+                    </h3>
+                    <div id="readerSymptom" class="bg-espresso-bg border border-espresso-border rounded-xl p-4 text-slate-700 whitespace-pre-line"></div>
+                </div>
+
+                <!-- Seção 2: Solução / Passo a Passo -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                            Solução / Passo a Passo
+                        </h3>
+                        <button 
+                            id="copySolutionBtn"
+                            onclick="copySolutionToClipboard()" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-espresso-purple bg-espresso-mint hover:bg-espresso-mintHover rounded-lg shadow-2xs transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copySolutionBtnText">Copiar Solução</span>
+                        </button>
+                    </div>
+                    <div id="readerSolution" class="bg-espresso-mintSoft/55 border border-espresso-mint/60 rounded-xl p-4 text-slate-900 whitespace-pre-line font-medium"></div>
+                </div>
+
+                <!-- Seção 3: Observações / Escalonamento (Opcional) -->
+                <div id="readerNotesContainer" class="hidden">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-500"></i>
+                        Observações / Escalonamento
+                    </h3>
+                    <div id="readerNotes" class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-4 text-slate-700 whitespace-pre-line"></div>
+                </div>
+            </div>
+
+            <!-- Rodapé do Modal -->
+            <div class="px-6 py-3.5 bg-espresso-bg border-t border-espresso-border flex items-center justify-between gap-3">
+                <button 
+                    id="readerDeleteBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>Excluir</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button 
+                        id="readerEditBtn"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-espresso-purple bg-white border border-espresso-border rounded-xl hover:bg-espresso-purpleSoft transition-colors cursor-pointer">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                        <span>Editar</span>
+                    </button>
+                    <button 
+                        onclick="closeReaderModal()" 
+                        class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-espresso-purple hover:bg-espresso-purpleLight rounded-xl transition-colors cursor-pointer">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: CRIAR / EDITAR ARTIGO                                        -->
+    <!-- ===================================================================== -->
+    <div id="editorModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-espresso-border max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Cabeçalho -->
+            <div class="px-6 py-4 border-b border-espresso-border flex items-center justify-between bg-espresso-purple text-white">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-espresso-mint text-espresso-purple rounded-xl">
+                        <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="editorModalTitle" class="text-base sm:text-lg font-bold">Registrar Novo Artigo</h2>
+                        <p class="text-xs text-purple-200">Documente um problema pontual ou guia geral de suporte.</p>
+                    </div>
+                </div>
+                <button onclick="closeEditorModal()" class="p-1.5 text-purple-200 hover:text-white hover:bg-white/10 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Formulário -->
+            <form id="articleForm" onsubmit="saveArticle(event)" class="p-6 overflow-y-auto space-y-4 text-sm">
+                <input type="hidden" id="articleId">
+
+                <!-- Título -->
+                <div>
+                    <label for="formTitle" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Título do Problema / Artigo *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="formTitle" 
+                        required
+                        placeholder="Ex: Erro ao sincronizar lançamentos ou Regra de estorno"
+                        class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"
+                    >
+                </div>
+
+                <!-- Categoria e Escopo -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="formCategory" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Categoria de Suporte *
+                        </label>
+                        <select 
+                            id="formCategory" 
+                            required
+                            class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-espresso-purple">
+                            <option value="Bug / Troubleshooting">Bug / Troubleshooting</option>
+                            <option value="Workaround / Contorno">Workaround / Contorno</option>
+                            <option value="Regra de Negócio">Regra de Negócio</option>
+                            <option value="Processo Interno">Processo Interno</option>
+                            <option value="Dúvida Frequente">Dúvida Frequente</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="formScope" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Escopo *
+                        </label>
+                        <select 
+                            id="formScope" 
+                            required
+                            class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-espresso-purple">
+                            <option value="Pontual">🎯 Pontual (Problema/erro específico)</option>
+                            <option value="Abrangente">📘 Abrangente (Regra, fluxo ou guia geral)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Analista Autor e Tags -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="formAuthor" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Analista (Autor) *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="formAuthor" 
+                            required
+                            placeholder="Seu nome"
+                            class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="formTags" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Tags (separadas por vírgula)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="formTags" 
+                            placeholder="ex: api, reembolso, erro-500"
+                            class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"
+                        >
+                    </div>
+                </div>
+
+                <!-- Sintoma / Contexto -->
+                <div>
+                    <label for="formSymptom" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Sintoma / Contexto *
+                    </label>
+                    <textarea 
+                        id="formSymptom" 
+                        rows="3" 
+                        required
+                        placeholder="O que o cliente relata, mensagem de erro ou quando aplicar este guia..."
+                        class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"></textarea>
+                </div>
+
+                <!-- Solução / Passo a Passo -->
+                <div>
+                    <label for="formSolution" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Solução / Passo a Passo *
+                    </label>
+                    <textarea 
+                        id="formSolution" 
+                        rows="5" 
+                        required
+                        placeholder="Descreva as instruções práticas para o analista resolver o caso..."
+                        class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"></textarea>
+                </div>
+
+                <!-- Observações / Escalonamento (Opcional) -->
+                <div>
+                    <label for="formNotes" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Observações / Quando Escalonar (Opcional)
+                    </label>
+                    <textarea 
+                        id="formNotes" 
+                        rows="2" 
+                        placeholder="Informações adicionais, links internos ou critérios de escalonamento para N2/Engenharia..."
+                        class="w-full px-3.5 py-2.5 border border-espresso-border rounded-xl focus:outline-none focus:ring-2 focus:ring-espresso-purple"></textarea>
+                </div>
+
+                <!-- Botões do Formulário -->
+                <div class="pt-3 border-t border-espresso-border flex items-center justify-end gap-3">
+                    <button 
+                        type="button" 
+                        onclick="closeEditorModal()" 
+                        class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button 
+                        type="submit" 
+                        class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-espresso-purple bg-espresso-mint hover:bg-espresso-mintHover rounded-xl shadow-sm cursor-pointer">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Salvar Artigo</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: CONFIRMAÇÃO DE EXCLUSÃO (SEM ALERT/CONFIRM NATIVO)           -->
+    <!-- ===================================================================== -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-espresso-border max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-xl bg-rose-100 text-rose-600 shrink-0">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Excluir artigo?</h3>
+                    <p id="confirmMessage" class="text-sm text-slate-600 mt-1"></p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button 
+                    onclick="closeConfirmModal()" 
+                    class="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    Cancelar
+                </button>
+                <button 
+                    id="confirmActionBtn" 
+                    class="px-4 py-2 text-sm font-bold text-white bg-rose-600 rounded-xl hover:bg-rose-700 cursor-pointer">
+                    Sim, Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER                                          -->
+    <!-- ===================================================================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DA APLICAÇÃO                                                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // Nova chave de armazenamento local para iniciar completamente limpa
+        const STORAGE_KEY = 'espresso_support_kb_v1';
+
+        // Categorias exclusivas de Suporte (sem Onboarding/Implantação)
+        const CATEGORIES = [
+            'Todos',
+            'Bug / Troubleshooting',
+            'Workaround / Contorno',
+            'Regra de Negócio',
+            'Processo Interno',
+            'Dúvida Frequente'
+        ];
+
+        // Estilos visuais por categoria
+        const CATEGORY_STYLES = {
+            'Bug / Troubleshooting': 'bg-rose-50 text-rose-700 border-rose-200',
+            'Workaround / Contorno': 'bg-amber-50 text-amber-800 border-amber-200',
+            'Regra de Negócio': 'bg-espresso-purpleSoft text-espresso-purple border-purple-200',
+            'Processo Interno': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            'Dúvida Frequente': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        };
+
+        // Estado inicial vazio (array sem artigos pré-cadastrados)
+        let articles = [];
+        let activeCategory = 'Todos';
+        let activeScope = 'all';
+        let searchQuery = '';
+        let currentViewingId = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadArticlesFromStorage();
+            renderCategoryPills();
+            renderArticles();
+            lucide.createIcons();
+        });
+
+        // Carregar dados do localStorage (inicia vazio se não houver dados salvos)
+        function loadArticlesFromStorage() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    articles = Array.isArray(parsed) ? parsed : [];
+                } else {
+                    articles = [];
+                }
+            } catch (error) {
+                console.error('Erro ao ler localStorage:', error);
+                articles = [];
+            }
+        }
+
+        // Salvar dados no localStorage
+        function saveArticlesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+            } catch (error) {
+                showToast('Erro ao salvar no navegador. Verifique o espaço disponível.', 'error');
+            }
+        }
+
+        // Renderizar filtros rápidos de categoria
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryPillsContainer');
+            container.innerHTML = CATEGORIES.map(category => {
+                const isActive = activeCategory === category;
+                const count = category === 'Todos' 
+                    ? articles.length 
+                    : articles.filter(a => a.category === category).length;
+
+                const activeClasses = isActive 
+                    ? 'bg-espresso-purple text-white border-espresso-purple shadow-2xs' 
+                    : 'bg-white text-slate-600 border-espresso-border hover:bg-espresso-purpleSoft/50 hover:text-espresso-purple';
+
+                return `
+                    <button 
+                        onclick="selectCategory('${category}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${activeClasses}">
+                        <span>${category}</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[11px] ${isActive ? 'bg-espresso-mint text-espresso-purple font-bold' : 'bg-espresso-bg text-slate-600'}">
+                            ${count}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Selecionar categoria
+        function selectCategory(category) {
+            activeCategory = category;
+            renderCategoryPills();
+            renderArticles();
+        }
+
+        // Atualizar filtros de busca e escopo
+        function handleFilterChange() {
+            const searchEl = document.getElementById('searchInput');
+            const scopeEl = document.getElementById('scopeFilter');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            searchQuery = searchEl.value.trim().toLowerCase();
+            activeScope = scopeEl.value;
+
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            renderArticles();
+        }
+
+        // Limpar campo de busca
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleFilterChange();
+        }
+
+        // Resetar todos os filtros
+        function resetAllFilters() {
+            activeCategory = 'Todos';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('scopeFilter').value = 'all';
+            handleFilterChange();
+            renderCategoryPills();
+        }
+
+        // Renderizar cards ou estados vazios
+        function renderArticles() {
+            const grid = document.getElementById('cardsGrid');
+            const initialEmptyState = document.getElementById('initialEmptyState');
+            const filterEmptyState = document.getElementById('filterEmptyState');
+            const counter = document.getElementById('resultsCounter');
+
+            // Caso 1: Base completamente vazia (0 artigos criados)
+            if (articles.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                filterEmptyState.classList.add('hidden');
+                initialEmptyState.classList.remove('hidden');
+                counter.textContent = '0 artigos cadastrados';
+                lucide.createIcons();
+                return;
+            }
+
+            initialEmptyState.classList.add('hidden');
+
+            // Filtragem em tempo real
+            const filtered = articles.filter(article => {
+                const matchesCategory = activeCategory === 'Todos' || article.category === activeCategory;
+                const matchesScope = activeScope === 'all' || article.scope === activeScope;
+
+                const cleanQuery = searchQuery.replace(/^#/, '');
+                const matchesSearch = !cleanQuery || 
+                    article.title.toLowerCase().includes(cleanQuery) ||
+                    article.symptom.toLowerCase().includes(cleanQuery) ||
+                    article.solution.toLowerCase().includes(cleanQuery) ||
+                    article.author.toLowerCase().includes(cleanQuery) ||
+                    article.tags.some(tag => tag.toLowerCase().includes(cleanQuery));
+
+                return matchesCategory && matchesScope && matchesSearch;
+            });
+
+            counter.textContent = `Exibindo ${filtered.length} de ${articles.length} artigo(s) cadastrado(s)`;
+
+            // Caso 2: Há artigos na base, mas nenhum corresponde ao filtro
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                filterEmptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            // Caso 3: Exibir cards encontrados
+            filterEmptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = filtered.map(article => {
+                const catStyle = CATEGORY_STYLES[article.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+                const scopeBadge = article.scope === 'Pontual'
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-espresso-purpleSoft text-espresso-purple">🎯 Pontual</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-espresso-mintSoft text-espresso-purple">📘 Abrangente</span>`;
+
+                const tagsHtml = article.tags.slice(0, 4).map(tag => 
+                    `<span onclick="event.stopPropagation(); filterByTag('${escapeHtml(tag)}')" class="text-[11px] font-semibold text-slate-600 bg-espresso-bg hover:bg-espresso-purple hover:text-white px-2 py-0.5 rounded-md transition-colors cursor-pointer">#${escapeHtml(tag)}</span>`
+                ).join('');
+
+                return `
+                    <article 
+                        onclick="openReaderModal('${article.id}')"
+                        class="group bg-white rounded-2xl border border-espresso-border hover:border-espresso-purple shadow-2xs hover:shadow-md transition-all flex flex-col justify-between p-5 cursor-pointer">
+                        
+                        <div>
+                            <!-- Badges de Categoria e Escopo -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${catStyle}">
+                                    ${escapeHtml(article.category)}
+                                </span>
+                                ${scopeBadge}
+                            </div>
+
+                            <!-- Título -->
+                            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-espresso-purple transition-colors line-clamp-2 mb-2">
+                                ${escapeHtml(article.title)}
+                            </h3>
+
+                            <!-- Prévia do Sintoma / Contexto -->
+                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
+                                ${escapeHtml(article.symptom)}
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-3 border-t border-slate-100">
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-1.5">
+                                ${tagsHtml || '<span class="text-[11px] text-slate-400 italic">Sem tags</span>'}
+                            </div>
+
+                            <!-- Rodapé do Card -->
+                            <div class="flex items-center justify-between text-xs text-slate-500">
+                                <div class="truncate pr-2">
+                                    <span class="font-semibold text-slate-700">${escapeHtml(article.author)}</span>
+                                    <span class="mx-1">•</span>
+                                    <span>${escapeHtml(article.updatedAt)}</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 font-bold text-espresso-purple group-hover:translate-x-0.5 transition-transform shrink-0">
+                                    Abrir <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filtrar ao clicar em uma tag
+        function filterByTag(tag) {
+            const searchEl = document.getElementById('searchInput');
+            searchEl.value = `#${tag}`;
+            handleFilterChange();
+            showToast(`Filtrando pela tag #${tag}`, 'info');
+        }
+
+        // =====================================================================
+        // MODAL DE LEITURA DETALHADA
+        // =====================================================================
+        function openReaderModal(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            currentViewingId = id;
+
+            // Resetar texto do botão Copiar Solução
+            const copyBtnText = document.getElementById('copySolutionBtnText');
+            if (copyBtnText) copyBtnText.textContent = 'Copiar Solução';
+
+            const catStyle = CATEGORY_STYLES[article.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+            const scopeLabel = article.scope === 'Pontual' ? '🎯 Pontual' : '📘 Abrangente';
+            
+            document.getElementById('readerBadges').innerHTML = `
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${catStyle}">${escapeHtml(article.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-espresso-purple text-white">${scopeLabel}</span>
+            `;
+
+            document.getElementById('readerTitle').textContent = article.title;
+            document.getElementById('readerAuthor').textContent = article.author;
+            document.getElementById('readerDate').textContent = article.updatedAt;
+            document.getElementById('readerSymptom').textContent = article.symptom;
+            document.getElementById('readerSolution').textContent = article.solution;
+
+            // Tags
+            document.getElementById('readerTags').innerHTML = article.tags.map(t => 
+                `<span class="text-xs font-semibold text-espresso-purple bg-espresso-purpleSoft px-2 py-0.5 rounded-md">#${escapeHtml(t)}</span>`
+            ).join('');
+
+            // Observações / Escalonamento
+            const notesContainer = document.getElementById('readerNotesContainer');
+            if (article.notes && article.notes.trim().length > 0) {
+                document.getElementById('readerNotes').textContent = article.notes;
+                notesContainer.classList.remove('hidden');
+            } else {
+                notesContainer.classList.add('hidden');
+            }
+
+            // Ações de Editar e Excluir
+            document.getElementById('readerEditBtn').onclick = () => {
+                closeReaderModal();
+                openEditorModal(id);
+            };
+            document.getElementById('readerDeleteBtn').onclick = () => {
+                confirmDeleteArticle(id);
+            };
+
+            document.getElementById('readerModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeReaderModal() {
+            document.getElementById('readerModal').classList.add('hidden');
+            currentViewingId = null;
+        }
+
+        // Copiar Solução com feedback visual "Copiado!"
+        function copySolutionToClipboard() {
+            const article = articles.find(a => a.id === currentViewingId);
+            if (!article) return;
+
+            const textToCopy = `${article.title}\n\nSolução:\n${article.solution}`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copySolutionBtnText');
+                if (btnText) {
+                    btnText.textContent = 'Copiado!';
+                    setTimeout(() => {
+                        btnText.textContent = 'Copiar Solução';
+                    }, 2200);
+                }
+                showToast('Solução copiada para a área de transferência!', 'success');
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.', 'error');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // =====================================================================
+        // MODAL DE CRIAÇÃO / EDIÇÃO DE ARTIGO
+        // =====================================================================
+        function openEditorModal(id = null) {
+            const form = document.getElementById('articleForm');
+            form.reset();
+
+            if (id) {
+                const article = articles.find(a => a.id === id);
+                if (!article) return;
+
+                document.getElementById('editorModalTitle').textContent = 'Editar Artigo';
+                document.getElementById('articleId').value = article.id;
+                document.getElementById('formTitle').value = article.title;
+                document.getElementById('formCategory').value = article.category;
+                document.getElementById('formScope').value = article.scope;
+                document.getElementById('formAuthor').value = article.author;
+                document.getElementById('formTags').value = article.tags.join(', ');
+                document.getElementById('formSymptom').value = article.symptom;
+                document.getElementById('formSolution').value = article.solution;
+                document.getElementById('formNotes').value = article.notes || '';
+            } else {
+                document.getElementById('editorModalTitle').textContent = 'Registrar Novo Artigo';
+                document.getElementById('articleId').value = '';
+            }
+
+            document.getElementById('editorModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeEditorModal() {
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        function saveArticle(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('articleId').value;
+            const title = document.getElementById('formTitle').value.trim();
+            const category = document.getElementById('formCategory').value;
+            const scope = document.getElementById('formScope').value;
+            const author = document.getElementById('formAuthor').value.trim();
+            const rawTags = document.getElementById('formTags').value;
+            const symptom = document.getElementById('formSymptom').value.trim();
+            const solution = document.getElementById('formSolution').value.trim();
+            const notes = document.getElementById('formNotes').value.trim();
+
+            const tags = rawTags
+                .split(',')
+                .map(t => t.trim().replace(/^#/, '').toLowerCase())
+                .filter(t => t.length > 0);
+
+            const today = new Date().toLocaleDateString('pt-BR');
+
+            if (id) {
+                const index = articles.findIndex(a => a.id === id);
+                if (index !== -1) {
+                    articles[index] = {
+                        ...articles[index],
+                        title,
+                        category,
+                        scope,
+                        author,
+                        tags,
+                        symptom,
+                        solution,
+                        notes,
+                        updatedAt: `Atualizado em ${today}`
+                    };
+                    showToast('Artigo atualizado com sucesso!', 'success');
+                }
+            } else {
+                const newArticle = {
+                    id: 'esp-' + Date.now(),
+                    title,
+                    category,
+                    scope,
+                    author,
+                    tags,
+                    symptom,
+                    solution,
+                    notes,
+                    updatedAt: `Criado em ${today}`
+                };
+                articles.unshift(newArticle);
+                showToast('Novo artigo salvo na base!', 'success');
+            }
+
+            saveArticlesToStorage();
+            renderCategoryPills();
+            renderArticles();
+            closeEditorModal();
+        }
+
+        // =====================================================================
+        // EXCLUSÃO COM CONFIRMAÇÃO CUSTOMIZADA
+        // =====================================================================
+        function confirmDeleteArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            document.getElementById('confirmTitle').textContent = 'Excluir artigo da base?';
+            document.getElementById('confirmMessage').textContent = `Tem certeza que deseja remover "${article.title}"? Essa ação não pode ser desfeita.`;
+            
+            const actionBtn = document.getElementById('confirmActionBtn');
+            actionBtn.onclick = () => {
+                articles = articles.filter(a => a.id !== id);
+                saveArticlesToStorage();
+                renderCategoryPills();
+                renderArticles();
+                closeConfirmModal();
+                closeReaderModal();
+                showToast('Artigo excluído.', 'info');
+            };
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // BACKUP: EXPORTAR E IMPORTAR JSON
+        // =====================================================================
+        function exportArticlesJSON() {
+            if (articles.length === 0) {
+                showToast('Não há artigos cadastrados para exportar ainda.', 'info');
+                return;
+            }
+
+            const dataStr = JSON.stringify(articles, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const dateSlug = new Date().toISOString().slice(0, 10);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `espresso-suporte-kb-${dateSlug}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Backup JSON exportado com sucesso!', 'success');
+        }
+
+        function importArticlesJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) {
+                        throw new Error('Formato inválido');
+                    }
+
+                    // Validação básica dos campos esperados
+                    const validItems = imported.filter(item => item && item.title && item.solution);
+                    if (validItems.length === 0) {
+                        showToast('O arquivo JSON não contém artigos válidos.', 'error');
+                        return;
+                    }
+
+                    // Mescla evitando duplicação de IDs
+                    const existingIds = new Set(articles.map(a => a.id));
+                    let addedCount = 0;
+
+                    validItems.forEach(item => {
+                        if (!existingIds.has(item.id)) {
+                            articles.unshift({
+                                id: item.id || ('esp-' + Date.now() + Math.random()),
+                                title: String(item.title),
+                                category: CATEGORIES.includes(item.category) ? item.category : 'Bug / Troubleshooting',
+                                scope: item.scope === 'Abrangente' ? 'Abrangente' : 'Pontual',
+                                author: String(item.author || 'Analista'),
+                                tags: Array.isArray(item.tags) ? item.tags : [],
+                                symptom: String(item.symptom || ''),
+                                solution: String(item.solution),
+                                notes: String(item.notes || ''),
+                                updatedAt: String(item.updatedAt || new Date().toLocaleDateString('pt-BR'))
+                            });
+                            addedCount++;
+                        }
+                    });
+
+                    saveArticlesToStorage();
+                    renderCategoryPills();
+                    renderArticles();
+                    showToast(`${addedCount} artigo(s) importado(s) com sucesso!`, 'success');
+                } catch (err) {
+                    showToast('Erro ao ler o arquivo JSON. Verifique o formato.', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATIONS & UTILITÁRIOS
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'bg-espresso-purple text-white border-espresso-mint/40',
+                info: 'bg-slate-900 text-white border-slate-700',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+
+            const icons = {
+                success: 'check-circle',
+                info: 'info',
+                error: 'alert-circle'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'check-circle'}" class="w-4 h-4 shrink-0 text-espresso-mint"></i>
+                <span>${escapeHtml(message)}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Fechar modais com tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeReaderModal();
+                closeEditorModal();
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+</html>
