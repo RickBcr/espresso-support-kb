@@ -3,31 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espresso | Base de Conhecimento — Suporte</title>
+  <title>Espresso & Sankhya | Base de Conhecimento — Suporte</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --espresso-purple: #360072;
-      --espresso-purple-dark: #25004F;
-      --espresso-mint: #00F2A9;
-      --espresso-mint-hover: #00D997;
-      --espresso-bg: #F7F6FA;
+      --brand-primary: #360072;
+      --brand-dark: #25004F;
+      --brand-accent: #00F2A9;
+      --brand-accent-hover: #00D997;
+      --brand-accent-text: #360072;
+      --brand-bg: #F7F6FA;
+      --brand-soft: #F3E8FF;
+      --brand-border: #E9D5FF;
     }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--espresso-bg);
+      background-color: var(--brand-bg);
       color: #1E1B2E;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bg-espresso { background-color: var(--espresso-purple); }
-    .bg-espresso-dark { background-color: var(--espresso-purple-dark); }
-    .text-espresso { color: var(--espresso-purple); }
-    .border-espresso { border-color: var(--espresso-purple); }
-    .bg-mint { background-color: var(--espresso-mint); }
-    .hover\:bg-mint-dark:hover { background-color: var(--espresso-mint-hover); }
-    .text-mint { color: var(--espresso-mint); }
+
+    /* Classes dinâmicas com transição suave de cor */
+    .theme-transition {
+      transition:
+        background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bg-brand { background-color: var(--brand-primary); }
+    .hover\:bg-brand-dark:hover { background-color: var(--brand-dark); }
+    .text-brand { color: var(--brand-primary); }
+    .border-brand { border-color: var(--brand-primary); }
+    .border-brand-subtle { border-color: var(--brand-border); }
+    .bg-brand-soft { background-color: var(--brand-soft); }
+
+    .bg-accent { background-color: var(--brand-accent); }
+    .hover\:bg-accent-dark:hover { background-color: var(--brand-accent-hover); }
+    .text-accent { color: var(--brand-accent); }
+    .text-on-accent { color: var(--brand-accent-text); }
+
+    /* Animação do logo e título na troca de produto */
+    @keyframes brandPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-brand-in {
+      animation: brandPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animação suave da grade de artigos */
+    @keyframes cardsSlideFade {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-cards-in {
+      animation: cardsSlideFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Indicador deslizante das abas */
+    .tab-pill-indicator {
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -43,7 +102,7 @@
   </script>
 
   <!-- TELA DE BLOQUEIO / LOGIN -->
-  <div id="loginScreen" class="fixed inset-0 bg-espresso z-50 flex items-center justify-center p-4 overflow-y-auto">
+  <div id="loginScreen" class="fixed inset-0 bg-brand theme-transition z-50 flex items-center justify-center p-4 overflow-y-auto">
     <svg class="hidden md:block absolute left-10 top-10 w-24 h-8 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
       <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
     </svg>
@@ -53,7 +112,7 @@
 
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative z-10">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-espresso flex items-center justify-center mb-3 shadow-md">
+        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md">
           <svg class="w-8 h-9" viewBox="0 0 64 76" fill="none">
             <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
             <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
@@ -64,26 +123,26 @@
             <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
           </svg>
         </div>
-        <h1 class="text-2xl font-extrabold text-espresso">Espresso Support KB</h1>
-        <p class="text-xs text-gray-500 mt-1">Acesso restrito ao time de Suporte</p>
+        <h1 class="text-2xl font-extrabold text-brand">Base de Conhecimento</h1>
+        <p class="text-xs text-gray-500 mt-1">Espresso • Sankhya Despesas • Sankhya Benefícios</p>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Senha de Acesso (Analista ou Admin)</label>
-          <input type="password" id="loginPassword" required placeholder="Digite sua senha de acesso..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-espresso focus:ring-2 focus:ring-purple-200 outline-none text-sm" />
+          <input type="password" id="loginPassword" required placeholder="Digite sua senha de acesso..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm" />
         </div>
 
         <p id="loginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl border border-red-100"></p>
 
-        <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
+        <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md transition cursor-pointer">
           Desbloquear Base de Conhecimento
         </button>
       </form>
 
       <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
         <span class="text-gray-400">Criptografia AES-256 local</span>
-        <button type="button" onclick="openVaultWizard()" class="font-bold text-espresso hover:underline cursor-pointer">
+        <button type="button" onclick="openVaultWizard()" class="font-bold text-brand hover:underline cursor-pointer">
           Gerar Chaves do Cofre
         </button>
       </div>
@@ -93,13 +152,13 @@
   <!-- MODAL: ASSISTENTE GERADOR DE COFRE -->
   <div id="vaultWizardModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+      <div class="bg-brand text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
         <h3 class="text-base font-bold">Gerador de Cofre Criptografado (GitHub Privado)</h3>
-        <button onclick="closeVaultWizard()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+        <button onclick="closeVaultWizard()" class="text-white/70 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
       <form onsubmit="generateVaultBlobs(event)" class="p-6 space-y-4">
-        <p class="text-xs text-gray-600 bg-purple-50 p-3 rounded-xl border border-purple-100 leading-relaxed">
+        <p class="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200 leading-relaxed">
           Preencha os dados do seu <strong>repositório privado</strong> e defina as duas senhas. O navegador vai cifrar o Token para que ele possa ficar salvo com segurança no código sem expor senhas.
         </p>
 
@@ -130,14 +189,14 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-bold bg-espresso text-white hover:bg-espresso-dark cursor-pointer">
+        <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-bold bg-brand text-white hover:bg-brand-dark cursor-pointer">
           Gerar Código Criptografado
         </button>
 
         <div id="wizOutputBox" class="hidden space-y-2 pt-2">
           <label class="block text-xs font-bold text-emerald-700">Copie este bloco e substitua o <code class="bg-gray-100 px-1">VAULT_CONFIG</code> no topo do seu <code class="bg-gray-100 px-1">index.html</code>:</label>
-          <textarea id="wizOutputCode" rows="6" readonly class="w-full p-3 rounded-xl bg-gray-900 text-mint font-mono text-[11px]"></textarea>
-          <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-mint text-espresso cursor-pointer">
+          <textarea id="wizOutputCode" rows="6" readonly class="w-full p-3 rounded-xl bg-gray-900 text-emerald-300 font-mono text-[11px]"></textarea>
+          <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent text-on-accent cursor-pointer">
             Copiar Bloco Gerado
           </button>
         </div>
@@ -147,43 +206,39 @@
 
   <!-- APLICAÇÃO PRINCIPAL -->
   <div id="appContainer" class="hidden flex-1 flex-col">
-    <header class="bg-espresso text-white relative overflow-hidden shadow-lg">
-      <svg class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
-        <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <svg class="hidden lg:block absolute -right-10 -top-6 w-48 h-48 opacity-95 pointer-events-none" viewBox="0 0 200 200" fill="none">
-        <polygon points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
+    <header class="bg-brand theme-transition text-white relative overflow-hidden shadow-lg">
+      <!-- Grafismo Esquerdo Dinâmico -->
+      <svg id="headerWaveGraphic" class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none theme-transition" viewBox="0 0 80 24" fill="none">
+        <path id="headerWavePath" d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
       </svg>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 relative z-10">
+      <!-- Grafismo Direito Dinâmico -->
+      <svg id="headerStarGraphic" class="hidden lg:block absolute -right-10 -top-6 w-48 h-48 opacity-90 pointer-events-none theme-transition" viewBox="0 0 200 200" fill="none">
+        <polygon id="headerStarPolygon" points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 relative z-10">
+        <!-- Linha Superior: Logo Dinâmico + Ações -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <svg class="w-9 h-10 shrink-0" viewBox="0 0 64 76" fill="none">
-              <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
-              <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
-              <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
-              <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
-              <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
-              <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
-              <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
-            </svg>
+          <div id="brandIdentityBox" class="flex items-center gap-3.5 animate-brand-in">
+            <div id="brandLogoSlot" class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 shadow-sm"></div>
             <div>
-              <div class="flex items-center gap-2">
-                <span class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-mint border border-mint/30">Support KB</span>
+              <div class="flex items-center gap-2.5">
+                <span id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
+                <span id="brandBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-accent border border-white/20 theme-transition">Suporte</span>
               </div>
-              <p class="text-xs text-purple-200 mt-0.5">Base de Conhecimento do Time de Suporte</p>
+              <p id="brandSubtitle" class="text-xs text-white/80 mt-0.5">Base de Conhecimento • Gestão de Despesas</p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-mint"></span>
+            <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-accent theme-transition"></span>
 
             <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
               ⚙️ Parametrizações
             </button>
 
-            <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
+            <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent theme-transition shadow-md cursor-pointer">
               + Novo Artigo
             </button>
 
@@ -192,27 +247,49 @@
             </button>
           </div>
         </div>
+
+        <!-- Barra de Abas de Produto com Indicador Deslizante -->
+        <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between flex-wrap gap-3">
+          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/25 p-1 rounded-2xl border border-white/10">
+            <!-- Pílula deslizante animada -->
+            <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent shadow-sm pointer-events-none"></div>
+
+            <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
+              ☕ Espresso
+            </button>
+            <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
+              🧾 Sankhya Despesas
+            </button>
+            <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
+              🎁 Sankhya Benefícios
+            </button>
+          </div>
+
+          <span id="productScopeHint" class="text-[11px] text-white/75 font-medium">
+            Exibindo base exclusiva de Espresso
+          </span>
+        </div>
       </div>
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-4 sm:p-5 mb-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-brand-subtle theme-transition p-4 sm:p-5 mb-6">
         <div class="flex flex-col lg:flex-row gap-3">
-          <input type="text" id="searchInput" oninput="renderArticles()" placeholder="Pesquisar por erro, sintoma, regra, tag ou analista..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
-          <select id="categoryFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
-          <select id="scopeFilter" onchange="renderArticles()" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
+          <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Pesquisar por erro, sintoma, regra, tag ou analista..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm theme-transition" />
+          <select id="categoryFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
+          <select id="scopeFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500">
           <div id="activeTagContainer">Clique em uma #tag nos cards para filtrar.</div>
-          <div class="font-semibold text-espresso"><span id="articleCount">0</span> artigo(s)</div>
+          <div class="font-semibold text-brand theme-transition"><span id="articleCount">0</span> artigo(s) neste produto</div>
         </div>
       </div>
 
-      <div id="emptyState" class="hidden bg-white rounded-3xl border-2 border-dashed border-purple-200 p-12 text-center max-w-2xl mx-auto my-8">
-        <h2 class="text-xl font-bold text-espresso mb-2">Nenhum artigo registrado ainda</h2>
-        <p class="text-sm text-gray-600 mb-6">Clique abaixo para criar o primeiro registro da base de conhecimento.</p>
-        <button onclick="openArticleModal()" class="px-5 py-3 rounded-xl text-sm font-bold bg-espresso text-white shadow-md cursor-pointer">+ Criar Primeiro Artigo</button>
+      <div id="emptyState" class="hidden bg-white rounded-3xl border-2 border-dashed border-brand-subtle theme-transition p-12 text-center max-w-2xl mx-auto my-8 animate-cards-in">
+        <h2 id="emptyStateTitle" class="text-xl font-bold text-brand theme-transition mb-2">Nenhum artigo registrado neste produto</h2>
+        <p class="text-sm text-gray-600 mb-6">Clique abaixo para criar o primeiro registro desta base de conhecimento.</p>
+        <button onclick="openArticleModal()" class="px-5 py-3 rounded-xl text-sm font-bold bg-brand hover:bg-brand-dark text-white theme-transition shadow-md cursor-pointer">+ Criar Primeiro Artigo</button>
       </div>
 
       <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -222,9 +299,12 @@
   <!-- MODAL: CRIAR / EDITAR ARTIGO -->
   <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
-        <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo</h3>
-        <button onclick="closeArticleModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+        <div>
+          <span id="modalProductLabel" class="text-[11px] font-bold uppercase tracking-wider text-accent block">Espresso</span>
+          <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo</h3>
+        </div>
+        <button onclick="closeArticleModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
       <form onsubmit="saveArticle(event)" class="p-6 space-y-4">
@@ -267,7 +347,7 @@
 
         <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
           <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancelar</button>
-          <button type="submit" id="saveArticleBtn" class="px-6 py-2 rounded-xl text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md cursor-pointer">Salvar Artigo</button>
+          <button type="submit" id="saveArticleBtn" class="px-6 py-2 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md cursor-pointer">Salvar Artigo</button>
         </div>
       </form>
     </div>
@@ -276,22 +356,22 @@
   <!-- MODAL: VISUALIZAR ARTIGO -->
   <div id="viewModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-espresso text-white px-6 py-5 rounded-t-3xl flex items-start justify-between gap-4">
+      <div class="bg-brand theme-transition text-white px-6 py-5 rounded-t-3xl flex items-start justify-between gap-4">
         <div>
           <div id="viewBadges" class="flex flex-wrap gap-2 mb-2"></div>
           <h3 id="viewTitle" class="text-xl font-bold"></h3>
         </div>
-        <button onclick="closeViewModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+        <button onclick="closeViewModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
       <div class="p-6 space-y-5">
-        <div class="bg-purple-50 border border-purple-100 rounded-2xl p-4">
-          <span class="text-xs font-bold uppercase text-espresso block mb-1">Sintoma / Contexto</span>
+        <div class="bg-brand-soft border border-brand-subtle rounded-2xl p-4">
+          <span class="text-xs font-bold uppercase text-brand block mb-1">Sintoma / Contexto</span>
           <p id="viewSymptom" class="text-sm text-gray-700 whitespace-pre-line"></p>
         </div>
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-espresso">Solução / Procedimento</span>
-            <button onclick="copySolution()" id="copyBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-mint/30 hover:bg-mint text-espresso cursor-pointer">📋 Copiar Solução</button>
+            <span class="text-xs font-bold uppercase text-brand">Solução / Procedimento</span>
+            <button onclick="copySolution()" id="copyBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-accent/30 hover:bg-accent text-on-accent cursor-pointer">📋 Copiar Solução</button>
           </div>
           <div id="viewSolution" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-sm text-gray-800 whitespace-pre-line"></div>
         </div>
@@ -299,7 +379,7 @@
         <div class="flex items-center justify-between pt-4 border-t border-gray-100 text-xs text-gray-500">
           <div id="viewMeta"></div>
           <div class="flex gap-2">
-            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-purple-100 text-espresso cursor-pointer">Editar</button>
+            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-brand-soft text-brand cursor-pointer">Editar</button>
             <button id="viewDeleteBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-red-50 text-red-600 cursor-pointer">Excluir</button>
           </div>
         </div>
@@ -310,44 +390,44 @@
   <!-- MODAL: PARAMETRIZAÇÕES (SOMENTE ADMIN) -->
   <div id="paramsModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
-        <h3 class="text-lg font-bold">⚙️ Parametrizações da Base (Admin)</h3>
-        <button onclick="closeParamsModal()" class="text-purple-200 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+        <h3 class="text-lg font-bold">⚙️ Parametrizações Globais da Base (Admin)</h3>
+        <button onclick="closeParamsModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
       <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Escopos</h4>
+          <h4 class="text-xs font-bold uppercase text-brand mb-2">Escopos</h4>
           <div class="flex gap-2 mb-3">
             <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-scopes" class="space-y-1.5 text-xs"></ul>
         </div>
 
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Categorias</h4>
+          <h4 class="text-xs font-bold uppercase text-brand mb-2">Categorias</h4>
           <div class="flex gap-2 mb-3">
             <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-categories" class="space-y-1.5 text-xs"></ul>
         </div>
 
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Analistas Responsáveis</h4>
+          <h4 class="text-xs font-bold uppercase text-brand mb-2">Analistas Responsáveis</h4>
           <div class="flex gap-2 mb-3">
             <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-analysts" class="space-y-1.5 text-xs"></ul>
         </div>
 
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-espresso mb-2">Tags Padronizadas</h4>
+          <h4 class="text-xs font-bold uppercase text-brand mb-2">Tags Padronizadas</h4>
           <div class="flex gap-2 mb-3">
             <input type="text" id="newTagInput" placeholder="Ex: reembolso" class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3 py-1.5 rounded-lg bg-espresso text-white text-xs font-bold cursor-pointer">+</button>
+            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
           </div>
           <ul id="list-tags" class="space-y-1.5 text-xs"></ul>
         </div>
@@ -355,7 +435,7 @@
 
       <div class="px-6 py-4 bg-gray-50 border-t flex justify-end gap-3 rounded-b-3xl">
         <button onclick="closeParamsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 cursor-pointer">Fechar</button>
-        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-mint hover:bg-mint-dark text-espresso shadow-sm cursor-pointer">
+        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm cursor-pointer">
           Salvar Parametrizações no GitHub
         </button>
       </div>
@@ -363,12 +443,88 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-espresso text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-mint/40">
-    <span class="w-2 h-2 rounded-full bg-mint"></span>
+  <div id="toast" class="fixed bottom-5 right-5 bg-brand theme-transition text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-white/25">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
     <span id="toastMsg"></span>
   </div>
 
   <script>
+    // ================= TEMAS E LOGOS DOS 3 PRODUTOS =================
+    const PRODUCTS = {
+      espresso: {
+        id: 'espresso',
+        name: 'Espresso',
+        badge: 'Suporte',
+        subtitle: 'Base de Conhecimento • Gestão de Despesas Corporativas',
+        theme: {
+          primary: '#360072',
+          dark: '#25004F',
+          accent: '#00F2A9',
+          accentHover: '#00D997',
+          accentText: '#360072',
+          bg: '#F7F6FA',
+          soft: '#F3E8FF',
+          border: '#E9D5FF'
+        },
+        logoSvg: `
+          <svg class="w-7 h-8" viewBox="0 0 64 76" fill="none">
+            <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
+            <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
+            <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
+            <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
+            <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
+            <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
+          </svg>`
+      },
+      sankhya_despesas: {
+        id: 'sankhya_despesas',
+        name: 'Sankhya Despesas',
+        badge: 'Suporte',
+        subtitle: 'Base de Conhecimento • Prestação de Contas & Reembolsos',
+        theme: {
+          primary: '#006B3F',
+          dark: '#004D2D',
+          accent: '#39E58C',
+          accentHover: '#24D178',
+          accentText: '#003D23',
+          bg: '#F4FBF7',
+          soft: '#E3F7EC',
+          border: '#BCEAD1'
+        },
+        logoSvg: `
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="4" width="40" height="40" rx="11" fill="white" fill-opacity="0.16"/>
+            <path d="M31.5 16.5C31.5 13.5 28.2 11.5 24 11.5C19.5 11.5 16.5 13.8 16.5 17C16.5 20.5 19.8 22 24.2 23.2C28.8 24.4 32 26 32 30.2C32 34.2 28.5 36.5 23.8 36.5C19 36.5 15.8 34.2 15.8 30.8" stroke="white" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="34" cy="14" r="3.5" fill="#39E58C"/>
+          </svg>`
+      },
+      sankhya_beneficios: {
+        id: 'sankhya_beneficios',
+        name: 'Sankhya Benefícios',
+        badge: 'Suporte',
+        subtitle: 'Base de Conhecimento • Cartão Multibenefícios & RH',
+        theme: {
+          primary: '#0B3B60',
+          dark: '#072740',
+          accent: '#00D4B6',
+          accentHover: '#00B89E',
+          accentText: '#06263D',
+          bg: '#F4F8FB',
+          soft: '#E1F2FA',
+          border: '#BCE0F2'
+        },
+        logoSvg: `
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="13" width="36" height="24" rx="5" stroke="white" stroke-width="3.2"/>
+            <path d="M6 20H42" stroke="#00D4B6" stroke-width="3.5"/>
+            <rect x="12" y="26" width="10" height="4" rx="2" fill="white"/>
+            <circle cx="34" cy="28" r="3" fill="#00D4B6"/>
+          </svg>`
+      }
+    };
+
+    let currentProduct = 'espresso';
     let session = { role: null, token: null };
     let articles = [];
     let articlesSha = null;
@@ -384,6 +540,68 @@
       tags: ['reembolso', 'integracao', 'app', 'cartao', 'faturamento']
     };
 
+    // ================= TROCA SUAVE DE PRODUTO E TEMA =================
+    function switchProduct(productId, animateCards = true) {
+      if (!PRODUCTS[productId]) return;
+      currentProduct = productId;
+      activeTag = null;
+
+      const prod = PRODUCTS[productId];
+      const root = document.documentElement;
+
+      // Atualiza variáveis CSS (todas as classes .theme-transition fazem transição suave)
+      root.style.setProperty('--brand-primary', prod.theme.primary);
+      root.style.setProperty('--brand-dark', prod.theme.dark);
+      root.style.setProperty('--brand-accent', prod.theme.accent);
+      root.style.setProperty('--brand-accent-hover', prod.theme.accentHover);
+      root.style.setProperty('--brand-accent-text', prod.theme.accentText);
+      root.style.setProperty('--brand-bg', prod.theme.bg);
+      root.style.setProperty('--brand-soft', prod.theme.soft);
+      root.style.setProperty('--brand-border', prod.theme.border);
+
+      // Atualiza grafismos SVG do cabeçalho
+      document.getElementById('headerWavePath').setAttribute('stroke', prod.theme.accent);
+      document.getElementById('headerStarPolygon').setAttribute('fill', prod.theme.accent);
+
+      // Reanima o logotipo e título suavemente
+      const identityBox = document.getElementById('brandIdentityBox');
+      identityBox.classList.remove('animate-brand-in');
+      void identityBox.offsetWidth; // força reflow para reiniciar animação
+      identityBox.classList.add('animate-brand-in');
+
+      document.getElementById('brandLogoSlot').innerHTML = prod.logoSvg;
+      document.getElementById('brandTitle').textContent = prod.name;
+      document.getElementById('brandBadge').textContent = prod.badge;
+      document.getElementById('brandSubtitle').textContent = prod.subtitle;
+      document.getElementById('productScopeHint').textContent = `Exibindo base exclusiva de ${prod.name}`;
+
+      // Move a pílula deslizante e ajusta a cor do texto das abas
+      updateTabSlider();
+
+      // Renderiza os artigos do produto selecionado com animação
+      renderArticles(animateCards);
+    }
+
+    function updateTabSlider() {
+      const slider = document.getElementById('tabSlider');
+      const tabs = document.querySelectorAll('.product-tab');
+      const activeTheme = PRODUCTS[currentProduct].theme;
+
+      tabs.forEach(tab => {
+        const isSelected = tab.dataset.product === currentProduct;
+        if (isSelected) {
+          tab.style.color = activeTheme.accentText;
+          slider.style.width = `${tab.offsetWidth}px`;
+          slider.style.transform = `translateX(${tab.offsetLeft - 4}px)`;
+        } else {
+          tab.style.color = 'rgba(255, 255, 255, 0.85)';
+        }
+      });
+    }
+
+    window.addEventListener('resize', updateTabSlider);
+
+    // ================= CRIPTOGRAFIA WEB CRYPTO =================
     async function deriveKey(password, salt) {
       const enc = new TextEncoder();
       const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -450,6 +668,7 @@
       showToast('Bloco VAULT_CONFIG copiado!');
     }
 
+    // ================= LOGIN =================
     async function handleLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('loginPassword').value;
@@ -490,6 +709,10 @@
         document.getElementById('adminParamsBtn').classList.add('hidden');
       }
 
+      // Inicializa na aba Espresso e posiciona o indicador deslizante
+      switchProduct('espresso', true);
+      requestAnimationFrame(updateTabSlider);
+
       await syncAllFromGithub();
     }
 
@@ -501,6 +724,7 @@
       document.getElementById('loginScreen').classList.remove('hidden');
     }
 
+    // ================= GITHUB PRIVADO =================
     async function ghGetFile(path) {
       const res = await fetch(`https://api.github.com/repos/${VAULT_CONFIG.owner}/${VAULT_CONFIG.repo}/contents/${path}?t=${Date.now()}`, {
         headers: {
@@ -544,12 +768,13 @@
         const artFile = await ghGetFile('artigos.json');
         if (artFile) {
           articlesSha = artFile.sha;
-          articles = artFile.content;
+          // Retrocompatibilidade: artigos antigos sem campo product assumem 'espresso'
+          articles = artFile.content.map(a => ({ ...a, product: a.product || 'espresso' }));
         } else {
           articles = [];
         }
         populateDynamicSelects();
-        renderArticles();
+        renderArticles(true);
       } catch (err) {
         showToast('Erro ao acessar repositório privado: verifique o Token.');
       }
@@ -574,12 +799,15 @@
         kbConfig.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     }
 
-    function renderArticles() {
+    // ================= RENDERIZAÇÃO DE ARTIGOS POR PRODUTO =================
+    function renderArticles(animate = true) {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cat = document.getElementById('categoryFilter').value;
       const scope = document.getElementById('scopeFilter').value;
 
-      const filtered = articles.filter(art => {
+      const productArticles = articles.filter(art => (art.product || 'espresso') === currentProduct);
+
+      const filtered = productArticles.filter(art => {
         const matchesCat = cat === 'all' || art.category === cat;
         const matchesScope = scope === 'all' || art.scope === scope;
         const matchesTag = !activeTag || (art.tags && art.tags.includes(activeTag));
@@ -594,32 +822,39 @@
 
       document.getElementById('articleCount').textContent = filtered.length;
       document.getElementById('activeTagContainer').innerHTML = activeTag
-        ? `Filtrando tag: <button onclick="activeTag=null;renderArticles()" class="px-2 py-0.5 rounded-full bg-espresso text-white font-bold cursor-pointer">#${activeTag} &times;</button>`
+        ? `Filtrando tag: <button onclick="activeTag=null;renderArticles(false)" class="px-2 py-0.5 rounded-full bg-brand text-white font-bold cursor-pointer">#${activeTag} &times;</button>`
         : `Clique em uma #tag nos cards para filtrar.`;
 
       const emptyState = document.getElementById('emptyState');
       const grid = document.getElementById('articlesGrid');
 
-      if (articles.length === 0) {
+      if (productArticles.length === 0) {
+        document.getElementById('emptyStateTitle').textContent = `Nenhum artigo registrado em ${PRODUCTS[currentProduct].name}`;
         emptyState.classList.remove('hidden');
         grid.innerHTML = '';
         return;
       }
       emptyState.classList.add('hidden');
 
+      if (animate) {
+        grid.classList.remove('animate-cards-in');
+        void grid.offsetWidth;
+        grid.classList.add('animate-cards-in');
+      }
+
       grid.innerHTML = filtered.map(art => `
-        <div onclick="openViewModal('${art.id}')" class="bg-white rounded-2xl border border-purple-100 hover:border-espresso/40 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between cursor-pointer">
+        <div onclick="openViewModal('${art.id}')" class="bg-white rounded-2xl border border-brand-subtle hover:border-brand shadow-xs hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between cursor-pointer">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-espresso">${escapeHtml(art.category)}</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(art.scope)}</span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200">${escapeHtml(art.scope)}</span>
             </div>
             <h3 class="text-base font-bold text-gray-900 mb-2">${escapeHtml(art.title)}</h3>
             <p class="text-xs text-gray-600 line-clamp-3 mb-4">${escapeHtml(art.symptom)}</p>
           </div>
           <div>
             <div class="flex flex-wrap gap-1.5 mb-3">
-              ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles()" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 text-espresso cursor-pointer">#${t}</button>`).join('')}
+              ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles(false)" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-soft text-brand cursor-pointer">#${t}</button>`).join('')}
             </div>
             <div class="pt-3 border-t border-gray-100 flex justify-between text-[11px] text-gray-400">
               <span class="font-semibold text-gray-600">✍️ ${escapeHtml(art.author)}</span>
@@ -638,7 +873,7 @@
       }
       box.innerHTML = kbConfig.tags.map(tag => {
         const active = selectedFormTags.includes(tag);
-        return `<button type="button" onclick="toggleFormTag('${tag}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer ${active ? 'bg-espresso text-white border-espresso' : 'bg-white text-gray-600 border-gray-200 hover:border-espresso'}">#${tag}</button>`;
+        return `<button type="button" onclick="toggleFormTag('${tag}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer ${active ? 'bg-brand text-white border-brand' : 'bg-white text-gray-600 border-gray-200 hover:border-brand'}">#${tag}</button>`;
       }).join('');
     }
 
@@ -650,6 +885,8 @@
 
     function openArticleModal(id = null) {
       populateDynamicSelects();
+      document.getElementById('modalProductLabel').textContent = PRODUCTS[currentProduct].name;
+
       if (id) {
         const art = articles.find(a => a.id === id);
         if (!art) return;
@@ -687,8 +924,11 @@
       btn.textContent = 'Salvando...';
 
       const id = document.getElementById('editArticleId').value;
+      const existing = id ? articles.find(a => a.id === id) : null;
+
       const entry = {
         id: id || 'art_' + Date.now(),
+        product: existing ? (existing.product || currentProduct) : currentProduct,
         title: document.getElementById('artTitle').value.trim(),
         category: document.getElementById('artCategory').value,
         scope: document.getElementById('artScope').value,
@@ -701,11 +941,11 @@
 
       const updated = id ? articles.map(a => a.id === id ? entry : a) : [entry, ...articles];
       try {
-        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `Atualiza artigo: ${entry.title}`);
+        articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `[${PRODUCTS[entry.product].name}] ${entry.title}`);
         articles = updated;
-        renderArticles();
+        renderArticles(false);
         closeArticleModal();
-        showToast('Artigo salvo no repositório privado!');
+        showToast(`Artigo salvo em ${PRODUCTS[entry.product].name}!`);
       } catch (err) {
         showToast(err.message);
       }
@@ -717,14 +957,17 @@
       const art = articles.find(a => a.id === id);
       if (!art) return;
       currentViewingArticle = art;
+      const prodName = PRODUCTS[art.product || 'espresso']?.name || 'Espresso';
+
       document.getElementById('viewBadges').innerHTML = `
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint text-espresso">${escapeHtml(art.category)}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent text-on-accent">${escapeHtml(prodName)}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">${escapeHtml(art.category)}</span>
         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.scope)}</span>
       `;
       document.getElementById('viewTitle').textContent = art.title;
       document.getElementById('viewSymptom').textContent = art.symptom;
       document.getElementById('viewSolution').textContent = art.solution;
-      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-50 text-espresso">#${t}</span>`).join('');
+      document.getElementById('viewTags').innerHTML = (art.tags || []).map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">#${t}</span>`).join('');
       document.getElementById('viewMeta').textContent = `Por ${art.author} • ${art.updatedAt}`;
       document.getElementById('viewEditBtn').onclick = () => { closeViewModal(); openArticleModal(art.id); };
       document.getElementById('viewDeleteBtn').onclick = () => deleteArticle(art.id);
@@ -743,7 +986,7 @@
       try {
         articlesSha = await ghPutFile('artigos.json', updated, articlesSha, 'Remove artigo');
         articles = updated;
-        renderArticles();
+        renderArticles(false);
         closeViewModal();
         showToast('Artigo excluído.');
       } catch (err) {
