@@ -15,16 +15,18 @@
       --brand-accent: #00F2A9;
       --brand-accent-hover: #00D997;
       --brand-accent-text: #360072;
-      --brand-bg: #F7F6FA;
+      --brand-bg: #F6F5FA;
       --brand-soft: #F3E8FF;
-      --brand-border: #E9D5FF;
+      --brand-border: #E5D4FA;
+      --brand-glow: rgba(54, 0, 114, 0.12);
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--brand-bg);
-      color: #1E1B2E;
-      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #18181B;
+      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-font-smoothing: antialiased;
     }
 
     .theme-transition {
@@ -47,45 +49,72 @@
     .text-accent { color: var(--brand-accent); }
     .text-on-accent { color: var(--brand-accent-text); }
 
-    @keyframes brandPopIn {
-      0% {
-        opacity: 0;
-        transform: translateY(6px) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    /* Scrollbar limpa e discreta para modais */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
     }
 
+    /* Animação do logo e título na troca de produto */
+    @keyframes brandPopIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .animate-brand-in {
       animation: brandPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Animação suave dos cards */
     @keyframes cardsSlideFade {
-      0% {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-
     .animate-cards-in {
-      animation: cardsSlideFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cardsSlideFade 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Animação de entrada dos modais */
+    @keyframes modalZoomIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-in {
+      animation: modalZoomIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Indicador deslizante das abas */
     .tab-pill-indicator {
       transition:
         transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
         width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Micro-interação elegante nos cards */
+    .kb-card {
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+    }
+    .kb-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -10px var(--brand-glow), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
+      border-color: var(--brand-primary);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-black/10">
 
   <!-- COFRE CRIPTOGRAFADO CONFIGURADO -->
   <script>
@@ -99,37 +128,43 @@
 
   <!-- TELA DE BLOQUEIO / LOGIN -->
   <div id="loginScreen" class="fixed inset-0 bg-brand theme-transition z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <svg class="hidden md:block absolute left-10 top-10 w-24 h-8 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
-      <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-    <svg class="hidden lg:block absolute -right-12 -bottom-12 w-64 h-64 opacity-90 pointer-events-none" viewBox="0 0 200 200" fill="none">
-      <polygon points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
-    </svg>
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/5 blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/15 blur-3xl"></div>
+    </div>
 
-    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative z-10">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md overflow-hidden p-2.5">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-8 sm:p-9 shadow-2xl relative z-10 border border-white/40 animate-modal-in">
+      <div class="flex flex-col items-center text-center mb-7">
+        <div class="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center mb-4 shadow-lg overflow-hidden p-3">
           <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
         </div>
-        <h1 class="text-2xl font-extrabold text-brand">Base de Conhecimento</h1>
-        <p class="text-xs text-gray-500 mt-1">Espresso • Sankhya Despesas • Sankhya Benefícios</p>
+        <div class="flex items-baseline gap-1.5">
+          <h1 class="text-2xl font-extrabold tracking-tight text-brand">Espresso</h1>
+          <span class="text-xs font-medium text-gray-400">by Sankhya</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1.5">Base de Conhecimento • Suporte Especializado</p>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Senha de Acesso (Analista ou Admin)</label>
-          <input type="password" id="loginPassword" required placeholder="Digite sua senha de acesso..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm" />
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Senha de Acesso</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" required placeholder="Digite sua senha de analista ou admin..." class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-brand focus:ring-4 focus:ring-black/5 outline-none text-sm transition" />
+          </div>
         </div>
 
         <p id="loginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl border border-red-100"></p>
 
-        <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md transition cursor-pointer">
-          Desbloquear Base de Conhecimento
+        <button type="submit" id="loginBtn" class="w-full py-3.5 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md hover:shadow-lg transition cursor-pointer">
+          Desbloquear Plataforma
         </button>
       </form>
 
-      <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-        <span class="text-gray-400">Criptografia AES-256 local</span>
+      <div class="mt-7 pt-4 border-t border-gray-100 flex items-center justify-between text-[11px]">
+        <span class="text-gray-400 inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          AES-256 Local
+        </span>
         <button type="button" onclick="openVaultWizard()" class="font-bold text-brand hover:underline cursor-pointer">
           Gerar Chaves do Cofre
         </button>
@@ -137,53 +172,53 @@
     </div>
   </div>
 
-  <!-- MODAL: ASSISTENTE GERADOR DE COFRE -->
-  <div id="vaultWizardModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-brand text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
-        <h3 class="text-base font-bold">Gerador de Cofre Criptografado (GitHub Privado)</h3>
-        <button onclick="closeVaultWizard()" class="text-white/70 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+  <!-- MODAL: ASSISTENTE GERADOR DE COFRE (ESTRUTURA SEM BARRA QUADRADA) -->
+  <div id="vaultWizardModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 class="text-base font-bold">Gerador de Cofre Criptografado</h3>
+        <button onclick="closeVaultWizard()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">&times;</button>
       </div>
 
-      <form onsubmit="generateVaultBlobs(event)" class="p-6 space-y-4">
-        <p class="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200 leading-relaxed">
-          Preencha os dados do seu <strong>repositório privado</strong> e defina as duas senhas. O navegador vai cifrar o Token para que ele possa ficar salvo com segurança no código sem expor senhas.
+      <form onsubmit="generateVaultBlobs(event)" class="p-6 space-y-4 overflow-y-auto custom-scroll">
+        <p class="text-xs text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200/80 leading-relaxed">
+          Preencha os dados do seu <strong>repositório privado</strong> e defina as duas senhas. O navegador cifra o Token localmente sem expor credenciais.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Usuário GitHub *</label>
-            <input type="text" id="wizOwner" required placeholder="seu-usuario" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Usuário GitHub *</label>
+            <input type="text" id="wizOwner" required placeholder="seu-usuario" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Repositório Privado *</label>
-            <input type="text" id="wizRepo" required placeholder="espresso-kb-dados" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Repositório Privado *</label>
+            <input type="text" id="wizRepo" required placeholder="espresso-kb-dados" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Personal Access Token (Read & Write no repo privado) *</label>
-          <input type="password" id="wizToken" required placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Personal Access Token (Read & Write) *</label>
+          <input type="password" id="wizToken" required placeholder="github_pat_..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Senha dos Analistas *</label>
-            <input type="text" id="wizAnalystPass" required placeholder="Ex: suporte2026" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Senha dos Analistas *</label>
+            <input type="text" id="wizAnalystPass" required placeholder="Ex: suporte2026" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Senha dos Admins *</label>
-            <input type="text" id="wizAdminPass" required placeholder="Ex: admin@espresso" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Senha dos Admins *</label>
+            <input type="text" id="wizAdminPass" required placeholder="Ex: admin@espresso" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-bold bg-brand text-white hover:bg-brand-dark cursor-pointer">
+        <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold bg-brand text-white hover:bg-brand-dark transition cursor-pointer">
           Gerar Código Criptografado
         </button>
 
         <div id="wizOutputBox" class="hidden space-y-2 pt-2">
-          <label class="block text-xs font-bold text-emerald-700">Copie este bloco e substitua o <code class="bg-gray-100 px-1">VAULT_CONFIG</code> no topo do seu <code class="bg-gray-100 px-1">index.html</code>:</label>
-          <textarea id="wizOutputCode" rows="6" readonly class="w-full p-3 rounded-xl bg-gray-900 text-emerald-300 font-mono text-[11px]"></textarea>
+          <label class="block text-xs font-bold text-emerald-700">Substitua o <code class="bg-gray-100 px-1 rounded">VAULT_CONFIG</code> no topo do <code class="bg-gray-100 px-1 rounded">index.html</code>:</label>
+          <textarea id="wizOutputCode" rows="5" readonly class="w-full p-3 rounded-xl bg-gray-900 text-emerald-300 font-mono text-[11px] custom-scroll"></textarea>
           <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent text-on-accent cursor-pointer">
             Copiar Bloco Gerado
           </button>
@@ -194,136 +229,153 @@
 
   <!-- APLICAÇÃO PRINCIPAL -->
   <div id="appContainer" class="hidden flex-1 flex-col">
-    <header class="bg-brand theme-transition text-white relative overflow-hidden shadow-lg">
-      <!-- Grafismo Esquerdo Dinâmico -->
-      <svg id="headerWaveGraphic" class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none theme-transition" viewBox="0 0 80 24" fill="none">
-        <path id="headerWavePath" d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
-      </svg>
+    <header class="bg-brand theme-transition text-white relative overflow-hidden shadow-md">
+      <!-- Brilho ambiente sutil no cabeçalho -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-24 w-72 h-72 rounded-full bg-black/15 blur-2xl"></div>
+      </div>
 
-      <!-- Grafismo Direito Dinâmico -->
-      <svg id="headerStarGraphic" class="hidden lg:block absolute -right-10 -top-6 w-48 h-48 opacity-85 pointer-events-none theme-transition" viewBox="0 0 200 200" fill="none">
-        <polygon id="headerStarPolygon" points="100,5 122,68 190,45 142,100 195,148 125,138 110,198 85,138 20,165 65,105 15,62 82,72" fill="#00F2A9"/>
-      </svg>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 relative z-10">
-        <!-- Linha Superior: Imagem Oficial do Produto + Ações -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 relative z-10">
+        <!-- Linha Superior: Marca + Assinatura + Ações -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div id="brandIdentityBox" class="flex items-center gap-3.5 animate-brand-in">
-            <!-- Container do Logo com contraste dinâmico por produto -->
+          <div id="brandIdentityBox" class="flex items-center gap-4 animate-brand-in">
             <div id="brandLogoSlot" class="h-12 px-3 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm theme-transition">
               <img id="brandLogoImg" src="./logo-espresso.png?v=3" alt="Logo do Produto" class="h-8 w-auto object-contain" />
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap items-baseline gap-2">
                 <span id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
-                <span id="brandSubSignature" class="hidden text-xs font-medium text-white/75 tracking-wide">by Espresso</span>
-                <span id="brandBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-accent border border-white/20 theme-transition">Suporte</span>
+                <span id="brandSubSignature" class="text-xs font-medium text-white/80 tracking-wide">by Sankhya</span>
+                <span id="brandBadge" class="ml-1 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/15 text-accent border border-white/20 theme-transition">Suporte</span>
               </div>
-              <p id="brandSubtitle" class="text-xs text-white/85 mt-0.5">Base de Conhecimento • Gestão de Despesas Corporativas</p>
+              <p id="brandSubtitle" class="text-xs text-white/80 mt-0.5">Base de Conhecimento • Gestão de Despesas Corporativas</p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-accent theme-transition"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="roleBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-black/20 border border-white/15 text-white/95"></span>
 
-            <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
-              ⚙️ Parametrizações
+            <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+              Parametrizações
             </button>
 
-            <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent theme-transition shadow-md cursor-pointer">
-              + Novo Artigo
+            <button onclick="openArticleModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent theme-transition shadow-sm hover:shadow cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Novo Artigo
             </button>
 
-            <button onclick="logout()" title="Bloquear tela" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-red-500/80 text-white transition cursor-pointer">
+            <button onclick="logout()" title="Bloquear tela" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-black/20 hover:bg-red-500/85 text-white/90 hover:text-white transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
               Sair
             </button>
           </div>
         </div>
 
-        <!-- Barra de Abas de Produto com Imagens Reais e Contraste Corrigido -->
+        <!-- Barra de Abas de Produto -->
         <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between flex-wrap gap-3">
-          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/25 p-1 rounded-2xl border border-white/15 overflow-x-auto max-w-full">
-            <!-- Pílula deslizante animada -->
+          <div id="productTabsContainer" class="relative inline-flex items-center bg-black/20 backdrop-blur-xs p-1 rounded-2xl border border-white/15 overflow-x-auto max-w-full">
             <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent shadow-sm pointer-events-none"></div>
 
-            <!-- Aba 1: Espresso (logo branco sobre caixinha roxa #360072 para visibilidade total) -->
+            <!-- Aba 1: Espresso -->
             <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <span class="w-5 h-5 rounded-md bg-[#360072] flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+              <span class="w-5 h-5 rounded-md bg-[#360072] flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
               </span>
               <span>Espresso</span>
             </button>
 
-            <!-- Aba 2: Sankhya Despesas (logo verde sobre caixinha branca) -->
+            <!-- Aba 2: Sankhya Despesas -->
             <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-sankhya-despesas.png?v=3" alt="Sankhya Despesas" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Despesas</span>
             </button>
 
-            <!-- Aba 3: Sankhya Benefícios (logo verde sobre caixinha branca) -->
+            <!-- Aba 3: Sankhya Benefícios -->
             <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0">
                 <img src="./logo-sankhya-beneficios.png?v=3" alt="Sankhya Benefícios" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Benefícios</span>
             </button>
           </div>
 
-          <span id="productScopeHint" class="text-[11px] text-white/80 font-medium">
-            Exibindo base exclusiva de Espresso
+          <span id="productScopeHint" class="text-[11px] text-white/85 font-medium">
+            Base exclusiva • Espresso by Sankhya
           </span>
         </div>
       </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="bg-white rounded-2xl shadow-sm border border-brand-subtle theme-transition p-4 sm:p-5 mb-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <!-- Barra de Busca e Filtros Limpa -->
+      <div class="bg-white rounded-2xl shadow-xs border border-brand-subtle theme-transition p-4 sm:p-5 mb-6">
         <div class="flex flex-col lg:flex-row gap-3">
-          <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Pesquisar por erro, sintoma, regra, tag ou analista..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm theme-transition" />
-          <select id="categoryFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
-          <select id="scopeFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white"></select>
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" oninput="renderArticles(false)" placeholder="Buscar por erro, sintoma, regra ou tag... (atalho: /)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand focus:ring-4 focus:ring-black/5 outline-none text-sm theme-transition" />
+          </div>
+
+          <select id="categoryFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white outline-none focus:border-brand"></select>
+          <select id="scopeFilter" onchange="renderArticles(false)" class="px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 bg-white outline-none focus:border-brand"></select>
+
+          <!-- Filtro exclusivo quando estiver na aba Sankhya Benefícios -->
+          <select id="benefitTypeFilter" onchange="renderArticles(false)" class="hidden px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm font-semibold text-emerald-900 bg-emerald-50/70 outline-none focus:border-brand">
+            <option value="all">Todos os Benefícios</option>
+            <option value="Alimentação & Refeição">Alimentação & Refeição</option>
+            <option value="Mobilidade & Combustível">Mobilidade & Combustível</option>
+            <option value="Saúde & Bem-Estar">Saúde & Bem-Estar</option>
+            <option value="Home Office & Auxílios">Home Office & Auxílios</option>
+            <option value="Cartão & Saldo Livre">Cartão & Saldo Livre</option>
+          </select>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-gray-100 text-xs text-gray-500">
           <div id="activeTagContainer">Clique em uma #tag nos cards para filtrar.</div>
-          <div class="font-semibold text-brand theme-transition"><span id="articleCount">0</span> artigo(s) neste produto</div>
+          <div class="font-semibold text-brand theme-transition"><span id="articleCount">0</span> artigo(s)</div>
         </div>
       </div>
 
-      <div id="emptyState" class="hidden bg-white rounded-3xl border-2 border-dashed border-brand-subtle theme-transition p-12 text-center max-w-2xl mx-auto my-8 animate-cards-in">
-        <h2 id="emptyStateTitle" class="text-xl font-bold text-brand theme-transition mb-2">Nenhum artigo registrado neste produto</h2>
-        <p class="text-sm text-gray-600 mb-6">Clique abaixo para criar o primeiro registro desta base de conhecimento.</p>
-        <button onclick="openArticleModal()" class="px-5 py-3 rounded-xl text-sm font-bold bg-brand hover:bg-brand-dark text-white theme-transition shadow-md cursor-pointer">+ Criar Primeiro Artigo</button>
+      <!-- Estado Vazio -->
+      <div id="emptyState" class="hidden bg-white rounded-3xl border border-brand-subtle theme-transition p-12 text-center max-w-xl mx-auto my-10 shadow-xs animate-cards-in">
+        <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h2 id="emptyStateTitle" class="text-lg font-bold text-gray-900 mb-1.5">Nenhum artigo registrado neste produto</h2>
+        <p class="text-xs text-gray-500 mb-6">Crie o primeiro registro para compartilhar soluções rápidas com o time.</p>
+        <button onclick="openArticleModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white theme-transition shadow-sm cursor-pointer">+ Criar Primeiro Artigo</button>
       </div>
 
+      <!-- Grade de Cards -->
       <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </main>
   </div>
 
-  <!-- MODAL: CRIAR / EDITAR ARTIGO (COM SELETOR DE PRODUTO) -->
-  <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+  <!-- MODAL: CRIAR / EDITAR ARTIGO (SEM BARRA DE ROLAGEM QUADRADA) -->
+  <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
-          <span id="modalProductLabel" class="text-[11px] font-bold uppercase tracking-wider text-accent block">Espresso</span>
+          <span id="modalProductLabel" class="text-[10px] font-bold uppercase tracking-widest text-accent block">Espresso</span>
           <h3 id="modalTitle" class="text-lg font-bold">Novo Artigo</h3>
         </div>
-        <button onclick="closeArticleModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">&times;</button>
       </div>
 
-      <form onsubmit="saveArticle(event)" class="p-6 space-y-4">
+      <form onsubmit="saveArticle(event)" class="p-6 space-y-4 overflow-y-auto custom-scroll">
         <input type="hidden" id="editArticleId" />
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Título *</label>
-            <input type="text" id="artTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm" />
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Título *</label>
+            <input type="text" id="artTitle" required placeholder="Resumo claro do problema ou procedimento..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Produto *</label>
-            <select id="artProduct" onchange="document.getElementById('modalProductLabel').textContent = PRODUCTS[this.value].name" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 bg-white">
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Produto *</label>
+            <select id="artProduct" onchange="handleFormProductChange(this.value)" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 bg-white outline-none focus:border-brand">
               <option value="espresso">Espresso</option>
               <option value="sankhya_despesas">Sankhya Despesas</option>
               <option value="sankhya_beneficios">Sankhya Benefícios</option>
@@ -331,159 +383,183 @@
           </div>
         </div>
 
+        <!-- Campo exclusivo de Modalidade de Benefício (aparece apenas quando Produto = Sankhya Benefícios) -->
+        <div id="artBenefitTypeWrapper" class="hidden bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80">
+          <label class="block text-[11px] font-bold uppercase text-emerald-900 mb-1">Modalidade de Benefício (Sankhya Benefícios)</label>
+          <select id="artBenefitType" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm bg-white text-gray-800 outline-none">
+            <option value="Geral / Plataforma">Geral / Plataforma</option>
+            <option value="Alimentação & Refeição">Alimentação & Refeição</option>
+            <option value="Mobilidade & Combustível">Mobilidade & Combustível</option>
+            <option value="Saúde & Bem-Estar">Saúde & Bem-Estar</option>
+            <option value="Home Office & Auxílios">Home Office & Auxílios</option>
+            <option value="Cartão & Saldo Livre">Cartão & Saldo Livre</option>
+          </select>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Categoria *</label>
-            <select id="artCategory" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Categoria *</label>
+            <select id="artCategory" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-brand"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Escopo *</label>
-            <select id="artScope" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Escopo *</label>
+            <select id="artScope" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-brand"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Analista Responsável *</label>
-            <select id="artAuthor" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white"></select>
+            <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Analista Responsável *</label>
+            <select id="artAuthor" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-brand"></select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Tags Oficiais (selecione uma ou mais)</label>
-          <div id="artTagsSelector" class="flex flex-wrap gap-2 p-3 rounded-xl border border-gray-200 bg-gray-50 min-h-[46px]"></div>
+          <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1.5">Tags Oficiais</label>
+          <div id="artTagsSelector" class="flex flex-wrap gap-2 p-3 rounded-xl border border-gray-200 bg-gray-50/70 min-h-[46px]"></div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Sintoma / Contexto *</label>
-          <textarea id="artSymptom" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm"></textarea>
+          <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Sintoma / Contexto *</label>
+          <textarea id="artSymptom" rows="2" required placeholder="O que o cliente relata ou qual cenário ocorre?" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Solução / Passo a Passo *</label>
-          <textarea id="artSolution" rows="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm"></textarea>
+          <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Solução / Passo a Passo *</label>
+          <textarea id="artSolution" rows="5" required placeholder="Descreva a resolução completa..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand"></textarea>
         </div>
 
-        <div class="flex justify-end gap-3 pt-3 border-t border-gray-100">
-          <button type="button" onclick="closeArticleModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancelar</button>
-          <button type="submit" id="saveArticleBtn" class="px-6 py-2 rounded-xl text-sm font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-md cursor-pointer">Salvar Artigo</button>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeArticleModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition cursor-pointer">Cancelar</button>
+          <button type="submit" id="saveArticleBtn" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm transition cursor-pointer">Salvar Artigo</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: VISUALIZAR ARTIGO -->
-  <div id="viewModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-brand theme-transition text-white px-6 py-5 rounded-t-3xl flex items-start justify-between gap-4">
+  <!-- MODAL: VISUALIZAR ARTIGO (SEM BARRA DE ROLAGEM QUADRADA) -->
+  <div id="viewModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand theme-transition text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
         <div>
           <div id="viewBadges" class="flex flex-wrap gap-2 mb-2"></div>
-          <h3 id="viewTitle" class="text-xl font-bold"></h3>
+          <h3 id="viewTitle" class="text-xl font-bold leading-snug"></h3>
         </div>
-        <button onclick="closeViewModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+        <button onclick="closeViewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0 transition cursor-pointer">&times;</button>
       </div>
-      <div class="p-6 space-y-5">
+
+      <div class="p-6 space-y-5 overflow-y-auto custom-scroll">
         <div class="bg-brand-soft border border-brand-subtle rounded-2xl p-4">
-          <span class="text-xs font-bold uppercase text-brand block mb-1">Sintoma / Contexto</span>
-          <p id="viewSymptom" class="text-sm text-gray-700 whitespace-pre-line"></p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand block mb-1">Sintoma / Contexto</span>
+          <p id="viewSymptom" class="text-sm text-gray-700 whitespace-pre-line leading-relaxed"></p>
         </div>
+
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-brand">Solução / Procedimento</span>
-            <button onclick="copySolution()" id="copyBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-accent/30 hover:bg-accent text-on-accent cursor-pointer">📋 Copiar Solução</button>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Solução / Procedimento</span>
+            <button onclick="copySolution()" id="copyBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent/35 hover:bg-accent text-on-accent transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar Solução
+            </button>
           </div>
-          <div id="viewSolution" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-sm text-gray-800 whitespace-pre-line"></div>
+          <div id="viewSolution" class="bg-gray-50 border border-gray-200/80 rounded-2xl p-4 text-sm text-gray-800 whitespace-pre-line leading-relaxed"></div>
         </div>
+
         <div id="viewTags" class="flex flex-wrap gap-1.5"></div>
+
         <div class="flex items-center justify-between pt-4 border-t border-gray-100 text-xs text-gray-500">
-          <div id="viewMeta"></div>
+          <div id="viewMeta" class="font-medium"></div>
           <div class="flex gap-2">
-            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-brand-soft text-brand cursor-pointer">Editar</button>
-            <button id="viewDeleteBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-red-50 text-red-600 cursor-pointer">Excluir</button>
+            <button id="viewEditBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-brand-soft text-brand hover:opacity-85 transition cursor-pointer">Editar</button>
+            <button id="viewDeleteBtn" class="px-3.5 py-2 rounded-xl font-semibold bg-red-50 text-red-600 hover:bg-red-100 transition cursor-pointer">Excluir</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: PARAMETRIZAÇÕES (SOMENTE ADMIN) -->
-  <div id="paramsModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
-        <h3 class="text-lg font-bold">⚙️ Parametrizações Globais da Base (Admin)</h3>
-        <button onclick="closeParamsModal()" class="text-white/75 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+  <!-- MODAL: PARAMETRIZAÇÕES (SOMENTE ADMIN — SEM BARRA DE ROLAGEM QUADRADA) -->
+  <div id="paramsModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
+      <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-accent block">Administração</span>
+          <h3 class="text-lg font-bold">Parametrizações Globais da Base</h3>
+        </div>
+        <button onclick="closeParamsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">&times;</button>
       </div>
 
-      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-brand mb-2">Escopos</h4>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5 overflow-y-auto custom-scroll">
+        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Escopos</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
+            <input type="text" id="newScopeInput" placeholder="Novo escopo..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
+            <button onclick="addParamItem('scopes', 'newScopeInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
           </div>
           <ul id="list-scopes" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-brand mb-2">Categorias</h4>
+        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Categorias</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
+            <input type="text" id="newCatInput" placeholder="Nova categoria..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
+            <button onclick="addParamItem('categories', 'newCatInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
           </div>
           <ul id="list-categories" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-brand mb-2">Analistas Responsáveis</h4>
+        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Analistas Responsáveis</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
+            <input type="text" id="newAnalystInput" placeholder="Nome do analista..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
+            <button onclick="addParamItem('analysts', 'newAnalystInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
           </div>
           <ul id="list-analysts" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-          <h4 class="text-xs font-bold uppercase text-brand mb-2">Tags Padronizadas</h4>
+        <div class="bg-gray-50/80 p-4 rounded-2xl border border-gray-200/80">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">Tags Padronizadas</h4>
           <div class="flex gap-2 mb-3">
-            <input type="text" id="newTagInput" placeholder="Ex: reembolso" class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white" />
-            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold cursor-pointer">+</button>
+            <input type="text" id="newTagInput" placeholder="Ex: reembolso" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white outline-none focus:border-brand" />
+            <button onclick="addParamItem('tags', 'newTagInput')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">+</button>
           </div>
           <ul id="list-tags" class="space-y-1.5 text-xs"></ul>
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-gray-50 border-t flex justify-end gap-3 rounded-b-3xl">
-        <button onclick="closeParamsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 cursor-pointer">Fechar</button>
-        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm cursor-pointer">
-          Salvar Parametrizações no GitHub
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-200/70 flex justify-end gap-2.5 shrink-0">
+        <button onclick="closeParamsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200/60 transition cursor-pointer">Fechar</button>
+        <button onclick="saveParamsToGithub()" id="saveParamsBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-sm transition cursor-pointer">
+          Salvar Parametrizações
         </button>
       </div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-brand theme-transition text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-white/25">
+  <div id="toast" class="fixed bottom-5 right-5 bg-brand theme-transition text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 translate-y-20 opacity-0 transition-all duration-300 z-50 border border-white/20">
     <span class="w-2 h-2 rounded-full bg-accent"></span>
     <span id="toastMsg"></span>
   </div>
 
   <script>
-    // ================= TEMAS E IMAGENS OFICIAIS DOS 3 PRODUTOS =================
+    // ================= TEMAS E IDENTIDADE DOS 3 PRODUTOS =================
     const PRODUCTS = {
       espresso: {
         id: 'espresso',
         name: 'Espresso',
-        subSignature: '',
+        subSignature: 'by Sankhya',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Gestão de Despesas Corporativas',
         logoSrc: './logo-espresso.png?v=3',
-        logoBoxBg: 'bg-white/15', // Fundo escuro translúcido para destacar o logo branco do Espresso
+        logoBoxBg: 'bg-white/15',
         theme: {
           primary: '#360072',
           dark: '#25004F',
           accent: '#00F2A9',
           accentHover: '#00D997',
           accentText: '#360072',
-          bg: '#F7F6FA',
+          bg: '#F6F5FA',
           soft: '#F3E8FF',
-          border: '#E9D5FF'
+          border: '#E5D4FA',
+          glow: 'rgba(54, 0, 114, 0.14)'
         }
       },
       sankhya_despesas: {
@@ -493,7 +569,7 @@
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Prestação de Contas & Reembolsos no ERP',
         logoSrc: './logo-sankhya-despesas.png?v=3',
-        logoBoxBg: 'bg-white', // Fundo branco para destacar o ícone verde da Sankhya
+        logoBoxBg: 'bg-white',
         theme: {
           primary: '#037352',
           dark: '#02543C',
@@ -502,7 +578,8 @@
           accentText: '#023B2A',
           bg: '#F2F9F6',
           soft: '#E1F4EC',
-          border: '#BCE4D4'
+          border: '#BCE4D4',
+          glow: 'rgba(3, 115, 82, 0.14)'
         }
       },
       sankhya_beneficios: {
@@ -512,16 +589,17 @@
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Cartão Multibenefícios & Gestão de Vales',
         logoSrc: './logo-sankhya-beneficios.png?v=3',
-        logoBoxBg: 'bg-white', // Fundo branco para destacar o ícone verde da Sankhya
+        logoBoxBg: 'bg-white',
         theme: {
-          primary: '#037352',
-          dark: '#02543C',
-          accent: '#74D67B',
-          accentHover: '#5EC465',
-          accentText: '#023B2A',
-          bg: '#F2F9F6',
-          soft: '#E1F4EC',
-          border: '#BCE4D4'
+          primary: '#237A36',     // Tom profundo harmonizado com o verde #66C96E enviado
+          dark: '#195C28',
+          accent: '#66C96E',      // Verde exato da amostra enviada (#66C96E)
+          accentHover: '#54B85C',
+          accentText: '#0F3D19',
+          bg: '#F3FAF4',
+          soft: '#E3F7E6',
+          border: '#BDE8C3',
+          glow: 'rgba(102, 201, 110, 0.22)'
         }
       }
     };
@@ -542,6 +620,23 @@
       tags: ['reembolso', 'integracao', 'app', 'cartao', 'faturamento']
     };
 
+    // Atalhos de teclado: '/' foca a busca e 'Esc' fecha modais abertos
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArticleModal();
+        closeViewModal();
+        closeParamsModal();
+        closeVaultWizard();
+      }
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        const search = document.getElementById('searchInput');
+        if (search && !document.getElementById('appContainer').classList.contains('hidden')) {
+          e.preventDefault();
+          search.focus();
+        }
+      }
+    });
+
     // ================= TROCA SUAVE DE PRODUTO E TEMA =================
     function switchProduct(productId, animateCards = true) {
       if (!PRODUCTS[productId]) return;
@@ -559,9 +654,7 @@
       root.style.setProperty('--brand-bg', prod.theme.bg);
       root.style.setProperty('--brand-soft', prod.theme.soft);
       root.style.setProperty('--brand-border', prod.theme.border);
-
-      document.getElementById('headerWavePath').setAttribute('stroke', prod.theme.accent);
-      document.getElementById('headerStarPolygon').setAttribute('fill', prod.theme.accent);
+      root.style.setProperty('--brand-glow', prod.theme.glow);
 
       const identityBox = document.getElementById('brandIdentityBox');
       identityBox.classList.remove('animate-brand-in');
@@ -587,7 +680,16 @@
 
       document.getElementById('brandBadge').textContent = prod.badge;
       document.getElementById('brandSubtitle').textContent = prod.subtitle;
-      document.getElementById('productScopeHint').textContent = `Exibindo base exclusiva de ${prod.name}`;
+      document.getElementById('productScopeHint').textContent = `Base exclusiva • ${prod.name} ${prod.subSignature}`;
+
+      // Exibe ou oculta o filtro específico de Modalidade de Benefício
+      const benefitFilter = document.getElementById('benefitTypeFilter');
+      if (productId === 'sankhya_beneficios') {
+        benefitFilter.classList.remove('hidden');
+      } else {
+        benefitFilter.classList.add('hidden');
+        benefitFilter.value = 'all';
+      }
 
       updateTabSlider();
       renderArticles(animateCards);
@@ -713,10 +815,10 @@
 
       const roleBadge = document.getElementById('roleBadge');
       if (session.role === 'admin') {
-        roleBadge.textContent = '🛡️ Perfil: Admin';
+        roleBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-accent"></span> Admin`;
         document.getElementById('adminParamsBtn').classList.remove('hidden');
       } else {
-        roleBadge.textContent = '👤 Perfil: Analista';
+        roleBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-accent"></span> Analista`;
         document.getElementById('adminParamsBtn').classList.add('hidden');
       }
 
@@ -813,20 +915,23 @@
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cat = document.getElementById('categoryFilter').value;
       const scope = document.getElementById('scopeFilter').value;
+      const benefitType = document.getElementById('benefitTypeFilter').value;
 
       const productArticles = articles.filter(art => (art.product || 'espresso') === currentProduct);
 
       const filtered = productArticles.filter(art => {
         const matchesCat = cat === 'all' || art.category === cat;
         const matchesScope = scope === 'all' || art.scope === scope;
+        const matchesBenefit = currentProduct !== 'sankhya_beneficios' || benefitType === 'all' || art.benefitType === benefitType;
         const matchesTag = !activeTag || (art.tags && art.tags.includes(activeTag));
         const matchesQuery = !query ||
           art.title.toLowerCase().includes(query) ||
           art.symptom.toLowerCase().includes(query) ||
           art.solution.toLowerCase().includes(query) ||
           art.author.toLowerCase().includes(query) ||
+          (art.benefitType && art.benefitType.toLowerCase().includes(query)) ||
           (art.tags && art.tags.some(t => t.includes(query)));
-        return matchesCat && matchesScope && matchesTag && matchesQuery;
+        return matchesCat && matchesScope && matchesBenefit && matchesTag && matchesQuery;
       });
 
       document.getElementById('articleCount').textContent = filtered.length;
@@ -852,21 +957,26 @@
       }
 
       grid.innerHTML = filtered.map(art => `
-        <div onclick="openViewModal('${art.id}')" class="bg-white rounded-2xl border border-brand-subtle hover:border-brand shadow-xs hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between cursor-pointer">
+        <div onclick="openViewModal('${art.id}')" class="kb-card bg-white rounded-2xl border border-brand-subtle p-5 flex flex-col justify-between cursor-pointer">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200">${escapeHtml(art.scope)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600">${escapeHtml(art.scope)}</span>
             </div>
-            <h3 class="text-base font-bold text-gray-900 mb-2">${escapeHtml(art.title)}</h3>
-            <p class="text-xs text-gray-600 line-clamp-3 mb-4">${escapeHtml(art.symptom)}</p>
+
+            ${art.product === 'sankhya_beneficios' && art.benefitType && art.benefitType !== 'Geral / Plataforma'
+              ? `<div class="mb-2"><span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100/80 text-emerald-900">${escapeHtml(art.benefitType)}</span></div>`
+              : ''}
+
+            <h3 class="text-base font-bold text-gray-900 mb-2 leading-snug">${escapeHtml(art.title)}</h3>
+            <p class="text-xs text-gray-600 line-clamp-3 mb-4 leading-relaxed">${escapeHtml(art.symptom)}</p>
           </div>
           <div>
             <div class="flex flex-wrap gap-1.5 mb-3">
-              ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles(false)" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-soft text-brand cursor-pointer">#${t}</button>`).join('')}
+              ${(art.tags || []).map(t => `<button onclick="event.stopPropagation();activeTag='${t}';renderArticles(false)" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-soft text-brand hover:opacity-80 cursor-pointer">#${t}</button>`).join('')}
             </div>
-            <div class="pt-3 border-t border-gray-100 flex justify-between text-[11px] text-gray-400">
-              <span class="font-semibold text-gray-600">✍️ ${escapeHtml(art.author)}</span>
+            <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-[11px] text-gray-400">
+              <span class="font-semibold text-gray-600">${escapeHtml(art.author)}</span>
               <span>${art.updatedAt}</span>
             </div>
           </div>
@@ -892,6 +1002,16 @@
       renderFormTagSelector();
     }
 
+    function handleFormProductChange(prodId) {
+      document.getElementById('modalProductLabel').textContent = PRODUCTS[prodId].name;
+      const wrapper = document.getElementById('artBenefitTypeWrapper');
+      if (prodId === 'sankhya_beneficios') {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
     function openArticleModal(id = null) {
       populateDynamicSelects();
 
@@ -902,7 +1022,8 @@
         document.getElementById('modalTitle').textContent = 'Editar Artigo';
         document.getElementById('editArticleId').value = art.id;
         document.getElementById('artProduct').value = targetProduct;
-        document.getElementById('modalProductLabel').textContent = PRODUCTS[targetProduct].name;
+        handleFormProductChange(targetProduct);
+        document.getElementById('artBenefitType').value = art.benefitType || 'Geral / Plataforma';
         document.getElementById('artTitle').value = art.title;
         document.getElementById('artCategory').value = art.category;
         document.getElementById('artScope').value = art.scope;
@@ -914,7 +1035,8 @@
         document.getElementById('modalTitle').textContent = 'Novo Artigo';
         document.getElementById('editArticleId').value = '';
         document.getElementById('artProduct').value = currentProduct;
-        document.getElementById('modalProductLabel').textContent = PRODUCTS[currentProduct].name;
+        handleFormProductChange(currentProduct);
+        document.getElementById('artBenefitType').value = 'Geral / Plataforma';
         document.getElementById('artTitle').value = '';
         document.getElementById('artSymptom').value = '';
         document.getElementById('artSolution').value = '';
@@ -942,6 +1064,7 @@
       const entry = {
         id: id || 'art_' + Date.now(),
         product: chosenProduct,
+        benefitType: chosenProduct === 'sankhya_beneficios' ? document.getElementById('artBenefitType').value : null,
         title: document.getElementById('artTitle').value.trim(),
         category: document.getElementById('artCategory').value,
         scope: document.getElementById('artScope').value,
@@ -958,7 +1081,6 @@
         articles = updated;
         closeArticleModal();
 
-        // Se o usuário escolheu outro produto no formulário, muda suavemente para a aba dele
         if (chosenProduct !== currentProduct) {
           switchProduct(chosenProduct, true);
         } else {
@@ -978,11 +1100,16 @@
       currentViewingArticle = art;
       const prodName = PRODUCTS[art.product || 'espresso']?.name || 'Espresso';
 
-      document.getElementById('viewBadges').innerHTML = `
+      let badgesHtml = `
         <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent text-on-accent">${escapeHtml(prodName)}</span>
         <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">${escapeHtml(art.category)}</span>
         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.scope)}</span>
       `;
+      if (art.product === 'sankhya_beneficios' && art.benefitType && art.benefitType !== 'Geral / Plataforma') {
+        badgesHtml += `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(art.benefitType)}</span>`;
+      }
+
+      document.getElementById('viewBadges').innerHTML = badgesHtml;
       document.getElementById('viewTitle').textContent = art.title;
       document.getElementById('viewSymptom').textContent = art.symptom;
       document.getElementById('viewSolution').textContent = art.solution;
@@ -1016,8 +1143,11 @@
     function copySolution() {
       if (!currentViewingArticle) return;
       navigator.clipboard.writeText(currentViewingArticle.solution);
-      document.getElementById('copyBtn').textContent = '✅ Copiado!';
-      setTimeout(() => { document.getElementById('copyBtn').textContent = '📋 Copiar Solução'; }, 2000);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => {
+        btn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar Solução`;
+      }, 2000);
     }
 
     function openParamsModal() {
@@ -1036,9 +1166,9 @@
       ['scopes', 'categories', 'analysts', 'tags'].forEach(key => {
         const ul = document.getElementById(`list-${key}`);
         ul.innerHTML = kbConfig[key].map((item, idx) => `
-          <li class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-gray-200">
-            <span>${key === 'tags' ? '#' : ''}${escapeHtml(item)}</span>
-            <button type="button" onclick="removeParamItem('${key}', ${idx})" class="text-red-500 font-bold hover:text-red-700 cursor-pointer">&times;</button>
+          <li class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-gray-200/80">
+            <span class="font-medium text-gray-700">${key === 'tags' ? '#' : ''}${escapeHtml(item)}</span>
+            <button type="button" onclick="removeParamItem('${key}', ${idx})" class="text-red-500 font-bold hover:text-red-700 px-1 cursor-pointer">&times;</button>
           </li>
         `).join('');
       });
@@ -1075,7 +1205,7 @@
         showToast(err.message);
       }
       btn.disabled = false;
-      btn.textContent = 'Salvar Parametrizações no GitHub';
+      btn.textContent = 'Salvar Parametrizações';
     }
 
     function showToast(msg) {
