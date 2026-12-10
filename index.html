@@ -54,7 +54,6 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
 
-    /* Animações destacadas e fluidas */
     @keyframes brandPopIn {
       0% { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(4px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -95,7 +94,6 @@
         background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Card imersivo com spotlight dinâmico e elevação */
     .kb-card {
       position: relative;
       overflow: hidden;
@@ -383,11 +381,10 @@
   </div>
 
   <!-- =====================================================================
-       MODAL EDITOR COM IMAGENS NO TEXTO + IMAGENS EM ANEXO + PREVIEW VIVO
+       MODAL EDITOR COM IMAGENS + RESPOSTA AO CLIENTE EDITÁVEL + PREVIEW VIVO
        ===================================================================== -->
   <div id="articleModal" class="fixed inset-0 bg-black/65 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-5 animate-backdrop">
     <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in">
-      <!-- Cabeçalho Fixo -->
       <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -403,7 +400,6 @@
         </button>
       </div>
 
-      <!-- Corpo em 2 Colunas -->
       <form onsubmit="saveArticle(event)" class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
         <!-- Coluna Esquerda: Formulário -->
         <div class="lg:col-span-7 p-6 space-y-5 overflow-y-auto custom-scroll border-b lg:border-b-0 lg:border-r border-gray-100">
@@ -461,7 +457,7 @@
             </div>
           </div>
 
-          <div class="space-y-3.5">
+          <div class="space-y-4">
             <div>
               <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">3. Sintoma / Cenário Relatado *</label>
               <textarea id="artSymptom" oninput="updateEditorPreview()" rows="2" required placeholder="Descreva o comportamento observado pelo cliente ou mensagem de erro..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
@@ -469,7 +465,7 @@
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <label class="text-[11px] font-bold uppercase text-gray-500">4. Solução / Passo a Passo *</label>
+                <label class="text-[11px] font-bold uppercase text-gray-500">4. Solução Interna / Passo a Passo *</label>
                 <div class="inline-flex flex-wrap items-center gap-1 bg-gray-100 p-1 rounded-xl text-[11px]">
                   <button type="button" onclick="insertSnippet('1. ')" class="px-2 py-0.5 rounded-lg hover:bg-white font-semibold text-gray-700 cursor-pointer">+ Passo</button>
                   <button type="button" onclick="insertSnippet('• ')" class="px-2 py-0.5 rounded-lg hover:bg-white font-semibold text-gray-700 cursor-pointer">• Lista</button>
@@ -480,15 +476,30 @@
                   </button>
                 </div>
               </div>
-              <textarea id="artSolution" oninput="updateEditorPreview()" onpaste="handleSolutionPaste(event)" rows="5" required placeholder="Escreva o passo a passo. Você também pode colar um print (Ctrl+V) direto aqui ou clicar em '+ Imagem no Texto' para inserir logo abaixo da linha..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
+              <textarea id="artSolution" oninput="updateEditorPreview()" onpaste="handleSolutionPaste(event)" rows="5" required placeholder="Escreva o passo a passo técnico. Você pode colar prints (Ctrl+V) aqui ou clicar em '+ Imagem no Texto' para inserir logo abaixo da linha..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
 
               <div id="inlineImagesManager" class="hidden mt-2 space-y-1.5"></div>
             </div>
 
+            <!-- Campo editável de Resposta Oficial ao Cliente -->
+            <div class="bg-brand-soft/55 p-4 rounded-2xl border border-brand-subtle space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="text-[11px] font-bold uppercase tracking-wider text-brand block">5. Resposta Oficial ao Cliente (Opcional)</label>
+                  <span class="text-[11px] text-gray-500">Se preenchido, substitui o modelo automático na aba "Resposta ao Cliente"</span>
+                </div>
+                <button type="button" onclick="fillCustomerReplyFromSolution()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-brand-subtle text-brand hover:bg-brand hover:text-white transition cursor-pointer">
+                  Gerar a partir da solução
+                </button>
+              </div>
+              <textarea id="artCustomerReply" rows="4" placeholder="Escreva aqui a resposta pronta no tom de voz oficial (deixe em branco para usar os cadernos automáticos)..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm outline-none focus:border-brand focus:ring-4 focus:ring-black/5 transition"></textarea>
+            </div>
+
+            <!-- Imagens em Anexo -->
             <div class="bg-gray-50/90 p-4 rounded-2xl border border-dashed border-gray-300 space-y-3">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-gray-700 block">5. Imagens em Anexo (Opcional)</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gray-700 block">6. Imagens em Anexo (Opcional)</span>
                   <span class="text-[11px] text-gray-500">Para referenciar como "Conforme imagem em anexo" no final do artigo</span>
                 </div>
                 <button type="button" onclick="document.getElementById('attachImgInput').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-gray-200 hover:border-brand text-brand shadow-2xs transition cursor-pointer">
@@ -542,7 +553,7 @@
   </div>
 
   <!-- =====================================================================
-       GAVETA IMERSIVA DE VISUALIZAÇÃO DO ARTIGO (COM THREAD INTERNA)
+       GAVETA IMERSIVA DE VISUALIZAÇÃO DO ARTIGO
        ===================================================================== -->
   <div id="viewModal" class="fixed inset-0 bg-black/55 backdrop-blur-xs hidden justify-end z-50 animate-backdrop">
     <div onclick="closeViewModal()" class="flex-1"></div>
@@ -552,7 +563,6 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <div id="viewBadges" class="flex flex-wrap gap-1.5"></div>
 
-          <!-- Botões perfeitamente alinhados e centralizados -->
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="navigateArticle(-1)" title="Artigo anterior" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -572,7 +582,7 @@
         <h3 id="viewTitle" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
         <div id="viewMeta" class="text-xs text-white/75 mt-1.5 font-medium"></div>
 
-        <!-- Abas Interativas Internas (incluindo Thread Interna) -->
+        <!-- Abas Interativas Internas -->
         <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/15 text-xs">
           <button type="button" data-view-tab="full" onclick="switchViewTab('full')" class="view-mode-tab px-3 py-1.5 rounded-lg font-bold bg-accent text-on-accent transition cursor-pointer">
             Visão Completa
@@ -637,23 +647,27 @@
           </div>
         </div>
 
-        <!-- Modo 3: Resposta ao Cliente (SOMENTE LEITURA + CADERNOS DE ESTILO) -->
+        <!-- Modo 3: Resposta ao Cliente (SOMENTE LEITURA NA VISUALIZAÇÃO) -->
         <div id="viewPaneReply" class="hidden space-y-3">
           <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 class="text-sm font-bold text-gray-900">Resposta Padronizada ao Cliente</h4>
-                <p class="text-[11px] text-gray-500">Bloqueado para edição direta — para alterar o conteúdo, edite o artigo</p>
+                <p id="replySourceHint" class="text-[11px] text-gray-500">Bloqueado nesta tela — para alterar o texto, clique em "Editar Artigo"</p>
               </div>
               <button type="button" onclick="copyCustomerReply()" id="copyReplyBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent-dark text-on-accent shadow-2xs transition cursor-pointer">
                 Copiar Resposta
               </button>
             </div>
 
-            <!-- Seletor dos Cadernos de Estilo de Atendimento -->
-            <div class="bg-gray-50 p-3 rounded-xl border border-gray-200/80 space-y-2">
+            <!-- Seletor de Cadernos de Tom de Voz (exibido quando não houver texto customizado fixo ou para alternar estilos) -->
+            <div id="replyNotebooksBar" class="bg-gray-50 p-3 rounded-xl border border-gray-200/80 space-y-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Caderno de Tom de Voz:</span>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-notebook="custom_article" onclick="selectReplyNotebook('custom_article')" id="customReplyTabBtn" class="hidden reply-nb-btn px-3 py-2 rounded-lg border text-xs font-bold text-left transition cursor-pointer">
+                  ✨ Oficial do Artigo
+                  <span class="block text-[10px] font-normal opacity-80">Texto personalizado</span>
+                </button>
                 <button type="button" data-notebook="espresso_prosa" onclick="selectReplyNotebook('espresso_prosa')" class="reply-nb-btn px-3 py-2 rounded-lg border text-xs font-bold text-left transition cursor-pointer">
                   ☕ Jeito Espresso
                   <span class="block text-[10px] font-normal opacity-80">Um dedo de prosa</span>
@@ -669,12 +683,11 @@
               </div>
             </div>
 
-            <!-- Caixa Somente Leitura (readonly) -->
             <textarea id="customerReplyBox" rows="10" readonly class="w-full p-4 rounded-xl border border-gray-200 bg-gray-50/90 text-sm text-gray-800 leading-relaxed outline-none cursor-default select-all"></textarea>
           </div>
         </div>
 
-        <!-- Modo 4: Thread Interna de Discussão e Complementos -->
+        <!-- Modo 4: Thread Interna de Discussão -->
         <div id="viewPaneThread" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs space-y-4">
             <div>
@@ -682,10 +695,8 @@
               <p class="text-xs text-gray-500">Adicione dúvidas, complementos, casos relacionados ou atualizações de contorno</p>
             </div>
 
-            <!-- Lista de mensagens da thread -->
             <div id="threadMessagesList" class="space-y-3 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
 
-            <!-- Formulário de nova resposta na thread -->
             <form onsubmit="postThreadComment(event)" class="pt-3 border-t border-gray-100 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
@@ -945,7 +956,6 @@
     let currentFilteredList = [];
     let currentReplyNotebook = 'espresso_prosa';
 
-    // Persistências locais do navegador (Favoritos e Votos de Útil deste usuário)
     let favorites = JSON.parse(localStorage.getItem('espresso_kb_favs') || '[]');
     let myHelpfulVotes = JSON.parse(localStorage.getItem('espresso_kb_helpful_votes') || '[]');
 
@@ -965,7 +975,6 @@
       return cfg;
     }
 
-    // Atalhos de teclado
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
@@ -1545,7 +1554,6 @@
 
       grid.innerHTML = filtered.map((art, idx) => {
         const isFav = favorites.includes(art.id);
-        const totalImages = (art.inlineImages?.length || 0) + (art.attachments?.length || 0);
         const commentsCount = (art.comments || []).length;
         const thumbSrc = getFirstCardThumbnail(art);
         const solutionSnippet = getCleanSolutionPreview(art.solution);
@@ -1554,7 +1562,6 @@
         return `
         <div onclick="openViewModal('${art.id}')" onmousemove="handleCardSpotlight(event, this)" ${delayStyle} class="kb-card ${animate ? 'animate-card-cascade' : ''} group rounded-2xl border border-brand-subtle p-5 pt-6 flex flex-col justify-between cursor-pointer">
           <div class="relative z-10">
-            <!-- Topo do Card -->
             <div class="flex items-start justify-between gap-2 mb-3.5">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-brand-soft text-brand">${escapeHtml(art.category)}</span>
@@ -1578,11 +1585,10 @@
             <h3 class="text-base font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5 leading-snug">${escapeHtml(art.title)}</h3>
             <p class="text-xs text-gray-600 line-clamp-2 mb-3 leading-relaxed">${escapeHtml(art.symptom)}</p>
 
-            <!-- Miniatura Visual quando houver print/anexo -->
+            <!-- Miniatura limpa sem etiqueta de contagem -->
             ${thumbSrc ? `
-              <div class="mb-3 rounded-xl overflow-hidden border border-gray-100 bg-gray-50 h-28 relative">
+              <div class="mb-3 rounded-xl overflow-hidden border border-gray-100 bg-gray-50 h-28">
                 <img src="${thumbSrc}" alt="Prévia visual" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                ${totalImages > 1 ? `<span class="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-xs">+${totalImages - 1} imagem(ns)</span>` : ''}
               </div>` : `
               <div class="bg-gray-50/90 border border-gray-100 rounded-xl p-2.5 mb-3">
                 <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">Resumo da resolução</span>
@@ -1590,7 +1596,6 @@
               </div>`}
           </div>
 
-          <!-- Rodapé do Card -->
           <div class="relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
               <div class="flex flex-wrap gap-1">
@@ -1717,6 +1722,26 @@
       updateEditorPreview();
     }
 
+    function fillCustomerReplyFromSolution() {
+      const prodId = document.getElementById('artProduct').value;
+      const prodName = PRODUCTS[prodId]?.name || 'Espresso';
+      const title = document.getElementById('artTitle').value.trim() || 'sua solicitação';
+      const cleanSteps = document.getElementById('artSolution').value.replace(/\[\[img:[^\]]+\]\]\n?/g, '').trim();
+      if (!cleanSteps) {
+        showToast('Preencha primeiro o campo de Solução acima.');
+        return;
+      }
+      document.getElementById('artCustomerReply').value =
+`Olá! Tudo bem por aí?
+
+Entendi perfeitamente o cenário sobre "${title}" no ${prodName} e já verifiquei o caminho para resolvermos isso juntos.
+
+Para normalizar o processo, basta seguir estas etapas:
+${cleanSteps}
+
+Fico por aqui acompanhando — se surgir qualquer dúvida ou se precisar de apoio em algum passo, é só me chamar!`;
+    }
+
     function updateEditorPreview() {
       const prodId = document.getElementById('artProduct').value;
       const title = document.getElementById('artTitle').value.trim() || 'Título do artigo aparecerá aqui...';
@@ -1778,6 +1803,7 @@
         renderFormScopePills(getActiveConfig(targetProduct).scopes, art.scope);
         document.getElementById('artSymptom').value = art.symptom;
         document.getElementById('artSolution').value = art.solution;
+        document.getElementById('artCustomerReply').value = art.customerReply || '';
         renderInlineImagesManager();
         renderAttachmentsEditor();
         updateEditorPreview();
@@ -1790,6 +1816,7 @@
         document.getElementById('artTitle').value = '';
         document.getElementById('artSymptom').value = '';
         document.getElementById('artSolution').value = '';
+        document.getElementById('artCustomerReply').value = '';
         renderInlineImagesManager();
         renderAttachmentsEditor();
         selectFormProduct(currentProduct, false);
@@ -1828,6 +1855,7 @@
         tags: selectedFormTags,
         symptom: document.getElementById('artSymptom').value.trim(),
         solution: solutionText,
+        customerReply: document.getElementById('artCustomerReply').value.trim(),
         inlineImages: usedInlineImages,
         attachments: formAttachments,
         helpful: existing ? (existing.helpful || 0) : 0,
@@ -1902,11 +1930,16 @@
       updateViewFavButton();
       buildInteractiveChecklist(art.solution);
 
-      // Seleciona o caderno padrão conforme o produto
-      const defaultNotebook = prodId === 'espresso' ? 'espresso_prosa' : 'espresso_prosa';
-      selectReplyNotebook(defaultNotebook);
+      // Se o artigo tiver resposta oficial personalizada, exibe a aba "Oficial do Artigo" e seleciona por padrão
+      const customBtn = document.getElementById('customReplyTabBtn');
+      if (art.customerReply && art.customerReply.trim()) {
+        customBtn.classList.remove('hidden');
+        selectReplyNotebook('custom_article');
+      } else {
+        customBtn.classList.add('hidden');
+        selectReplyNotebook('espresso_prosa');
+      }
 
-      // Preenche autores disponíveis para a thread interna
       const cfg = getActiveConfig(prodId);
       document.getElementById('threadAuthorSelect').innerHTML =
         cfg.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
@@ -1940,14 +1973,14 @@
       document.getElementById('viewPaneThread').classList.toggle('hidden', tabName !== 'thread');
     }
 
-    // ================= CADERNOS DE RESPOSTA AO CLIENTE (SOMENTE LEITURA) =================
+    // ================= CADERNOS DE RESPOSTA AO CLIENTE (SOMENTE LEITURA NA GAVETA) =================
     function selectReplyNotebook(nbId) {
       currentReplyNotebook = nbId;
       document.querySelectorAll('.reply-nb-btn').forEach(btn => {
         if (btn.dataset.notebook === nbId) {
-          btn.className = 'reply-nb-btn px-3 py-2 rounded-lg border border-brand bg-brand text-white text-xs font-bold text-left shadow-2xs transition cursor-pointer';
+          btn.className = `${btn.id === 'customReplyTabBtn' && (!currentViewingArticle || !currentViewingArticle.customerReply) ? 'hidden ' : ''}reply-nb-btn px-3 py-2 rounded-lg border border-brand bg-brand text-white text-xs font-bold text-left shadow-2xs transition cursor-pointer`;
         } else {
-          btn.className = 'reply-nb-btn px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 hover:border-brand text-xs font-bold text-left transition cursor-pointer';
+          btn.className = `${btn.id === 'customReplyTabBtn' && (!currentViewingArticle || !currentViewingArticle.customerReply) ? 'hidden ' : ''}reply-nb-btn px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 hover:border-brand text-xs font-bold text-left transition cursor-pointer`;
         }
       });
 
@@ -1957,8 +1990,9 @@
       const cleanSteps = art.solution.replace(/\[\[img:[^\]]+\]\]\n?/g, '').trim();
 
       let formattedText = '';
-      if (nbId === 'espresso_prosa') {
-        // Tom oficial: Um dedo de prosa e um cafezinho (Contextualização -> Problema + Solução -> Próximos passos abertos)
+      if (nbId === 'custom_article' && art.customerReply) {
+        formattedText = art.customerReply;
+      } else if (nbId === 'espresso_prosa') {
         formattedText =
 `Olá! Tudo bem por aí?
 
