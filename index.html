@@ -32,21 +32,18 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- =====================================================================
-       BLOCO DE COFRE CRIPTOGRAFADO (PREENCHA APÓS GERAR NO ASSISTENTE)
-       Nenhuma senha ou token fica legível aqui — apenas dados cifrados AES-GCM
-       ===================================================================== -->
+  <!-- COFRE CRIPTOGRAFADO CONFIGURADO -->
   <script>
-const VAULT_CONFIG = {
-  owner: "RickBcr",
-  repo: "espresso-kb-dados",
-  analystBlob: "CchArMHzj2Sh+T4IkBjFer6mrPcoa6nQ1Qtfk0BZsZUlQZKGIoSHJzKY51lvOiSqTd9aDBliGF06x4gfHHPAghEF5S2OxXozv3D8vYIyu7hWo5Z34nK3761/hmxTnRR3sJMpSiDolh1yYtRjuMkiFTTLEM6PYFmlP3RqMdfXwUbHTZ2sTvhgxlH2jAFSghvSKyYzrCSfIb0D87JidcWw6ytGjdTHEA==",
-  adminBlob: "xNZ8FXfvC0IDQ20CIQzS0VcDNiMgs8AXovEo/gJQ+p1gbX5dUzdd1zdf74FohxG/wbOe7Hf7pvZTOk6of8Li0PT9QUEvpy0O1/Gt59INs0lWX2yLyHrOsCWC/8AykFIpjkTLHfigUELNogdMmXsQSO+YMfuU6GOU7SV9SkzOuBfZDa+1WzlT4i+3OzhVQTzkqNHul1w+yysgtKgElFBVkUcTzTM="
-};
+    const VAULT_CONFIG = {
+      owner: "RickBcr",
+      repo: "espresso-kb-dados",
+      analystBlob: "CchArMHzj2Sh+T4IkBjFer6mrPcoa6nQ1Qtfk0BZsZUlQZKGIoSHJzKY51lvOiSqTd9aDBliGF06x4gfHHPAghEF5S2OxXozv3D8vYIyu7hWo5Z34nK3761/hmxTnRR3sJMpSiDolh1yYtRjuMkiFTTLEM6PYFmlP3RqMdfXwUbHTZ2sTvhgxlH2jAFSghvSKyYzrCSfIb0D87JidcWw6ytGjdTHEA==",
+      adminBlob: "xNZ8FXfvC0IDQ20CIQzS0VcDNiMgs8AXovEo/gJQ+p1gbX5dUzdd1zdf74FohxG/wbOe7Hf7pvZTOk6of8Li0PT9QUEvpy0O1/Gt59INs0lWX2yLyHrOsCWC/8AykFIpjkTLHfigUELNogdMmXsQSO+YMfuU6GOU7SV9SkzOuBfZDa+1WzlT4i+3OzhVQTzkqNHul1w+yysgtKgElFBVkUcTzTM="
+    };
+  </script>
 
   <!-- TELA DE BLOQUEIO / LOGIN -->
   <div id="loginScreen" class="fixed inset-0 bg-espresso z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <!-- Grafismos Espresso -->
     <svg class="hidden md:block absolute left-10 top-10 w-24 h-8 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
       <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
     </svg>
@@ -71,7 +68,6 @@ const VAULT_CONFIG = {
         <p class="text-xs text-gray-500 mt-1">Acesso restrito ao time de Suporte</p>
       </div>
 
-      <!-- Formulário de Login -->
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Senha de Acesso (Analista ou Admin)</label>
@@ -94,7 +90,7 @@ const VAULT_CONFIG = {
     </div>
   </div>
 
-  <!-- MODAL: ASSISTENTE GERADOR DE COFRE (PRIMEIRA CONFIGURAÇÃO) -->
+  <!-- MODAL: ASSISTENTE GERADOR DE COFRE -->
   <div id="vaultWizardModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
@@ -139,7 +135,7 @@ const VAULT_CONFIG = {
         </button>
 
         <div id="wizOutputBox" class="hidden space-y-2 pt-2">
-          <label class="block text-xs font-bold text-emerald-700">1. Copie este bloco e substitua o <code class="bg-gray-100 px-1">VAULT_CONFIG</code> no topo do seu <code class="bg-gray-100 px-1">index.html</code>:</label>
+          <label class="block text-xs font-bold text-emerald-700">Copie este bloco e substitua o <code class="bg-gray-100 px-1">VAULT_CONFIG</code> no topo do seu <code class="bg-gray-100 px-1">index.html</code>:</label>
           <textarea id="wizOutputCode" rows="6" readonly class="w-full p-3 rounded-xl bg-gray-900 text-mint font-mono text-[11px]"></textarea>
           <button type="button" onclick="copyVaultCode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-mint text-espresso cursor-pointer">
             Copiar Bloco Gerado
@@ -149,11 +145,8 @@ const VAULT_CONFIG = {
     </div>
   </div>
 
-  <!-- =====================================================================
-       APLICAÇÃO PRINCIPAL (EXIBIDA APÓS LOGIN)
-       ===================================================================== -->
+  <!-- APLICAÇÃO PRINCIPAL -->
   <div id="appContainer" class="hidden flex-1 flex-col">
-    <!-- HEADER ESPRESSO -->
     <header class="bg-espresso text-white relative overflow-hidden shadow-lg">
       <svg class="hidden md:block absolute left-6 top-5 w-16 h-6 opacity-90 pointer-events-none" viewBox="0 0 80 24" fill="none">
         <path d="M4 12C10 4 16 4 22 12C28 20 34 20 40 12C46 4 52 4 58 12C64 20 70 20 76 12" stroke="#00F2A9" stroke-width="5" stroke-linecap="round"/>
@@ -184,20 +177,16 @@ const VAULT_CONFIG = {
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <!-- Perfil Logado -->
             <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-mint"></span>
 
-            <!-- Botão Parametrizações (Somente Admin) -->
             <button id="adminParamsBtn" onclick="openParamsModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
               ⚙️ Parametrizações
             </button>
 
-            <!-- Novo Artigo (Analista e Admin) -->
             <button onclick="openArticleModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mint hover:bg-mint-dark text-espresso shadow-md transition cursor-pointer">
               + Novo Artigo
             </button>
 
-            <!-- Sair -->
             <button onclick="logout()" title="Bloquear tela" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-red-500/80 text-white transition cursor-pointer">
               Sair
             </button>
@@ -206,9 +195,7 @@ const VAULT_CONFIG = {
       </div>
     </header>
 
-    <!-- CONTEÚDO -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <!-- Busca e Filtros Dinâmicos -->
       <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-4 sm:p-5 mb-6">
         <div class="flex flex-col lg:flex-row gap-3">
           <input type="text" id="searchInput" oninput="renderArticles()" placeholder="Pesquisar por erro, sintoma, regra, tag ou analista..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-espresso outline-none text-sm" />
@@ -222,19 +209,17 @@ const VAULT_CONFIG = {
         </div>
       </div>
 
-      <!-- Estado Vazio -->
       <div id="emptyState" class="hidden bg-white rounded-3xl border-2 border-dashed border-purple-200 p-12 text-center max-w-2xl mx-auto my-8">
         <h2 class="text-xl font-bold text-espresso mb-2">Nenhum artigo registrado ainda</h2>
         <p class="text-sm text-gray-600 mb-6">Clique abaixo para criar o primeiro registro da base de conhecimento.</p>
         <button onclick="openArticleModal()" class="px-5 py-3 rounded-xl text-sm font-bold bg-espresso text-white shadow-md cursor-pointer">+ Criar Primeiro Artigo</button>
       </div>
 
-      <!-- Grid de Cards -->
       <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </main>
   </div>
 
-  <!-- MODAL: CRIAR / EDITAR ARTIGO (USA OPÇÕES PARAMETRIZADAS) -->
+  <!-- MODAL: CRIAR / EDITAR ARTIGO -->
   <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="bg-espresso text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
@@ -331,7 +316,6 @@ const VAULT_CONFIG = {
       </div>
 
       <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Escopos -->
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
           <h4 class="text-xs font-bold uppercase text-espresso mb-2">Escopos</h4>
           <div class="flex gap-2 mb-3">
@@ -341,7 +325,6 @@ const VAULT_CONFIG = {
           <ul id="list-scopes" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <!-- Categorias -->
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
           <h4 class="text-xs font-bold uppercase text-espresso mb-2">Categorias</h4>
           <div class="flex gap-2 mb-3">
@@ -351,7 +334,6 @@ const VAULT_CONFIG = {
           <ul id="list-categories" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <!-- Analistas -->
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
           <h4 class="text-xs font-bold uppercase text-espresso mb-2">Analistas Responsáveis</h4>
           <div class="flex gap-2 mb-3">
@@ -361,7 +343,6 @@ const VAULT_CONFIG = {
           <ul id="list-analysts" class="space-y-1.5 text-xs"></ul>
         </div>
 
-        <!-- Tags -->
         <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
           <h4 class="text-xs font-bold uppercase text-espresso mb-2">Tags Padronizadas</h4>
           <div class="flex gap-2 mb-3">
@@ -388,7 +369,6 @@ const VAULT_CONFIG = {
   </div>
 
   <script>
-    // Estado da Sessão (fica apenas na memória da aba, nunca exposto no HTML)
     let session = { role: null, token: null };
     let articles = [];
     let articlesSha = null;
@@ -397,7 +377,6 @@ const VAULT_CONFIG = {
     let selectedFormTags = [];
     let currentViewingArticle = null;
 
-    // Configuração padrão caso config.json ainda não tenha sido salvo
     let kbConfig = {
       scopes: ['Pontual', 'Abrangente'],
       categories: ['Bug / Troubleshooting', 'Workaround / Contorno', 'Regra de Negócio', 'Processo Interno', 'Dúvida Frequente'],
@@ -405,7 +384,6 @@ const VAULT_CONFIG = {
       tags: ['reembolso', 'integracao', 'app', 'cartao', 'faturamento']
     };
 
-    // ================= CRIPTOGRAFIA WEB CRYPTO (AES-GCM 256) =================
     async function deriveKey(password, salt) {
       const enc = new TextEncoder();
       const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -442,7 +420,6 @@ const VAULT_CONFIG = {
       return JSON.parse(new TextDecoder().decode(decrypted));
     }
 
-    // ================= ASSISTENTE DE COFRE =================
     function openVaultWizard() {
       document.getElementById('vaultWizardModal').classList.remove('hidden');
       document.getElementById('vaultWizardModal').classList.add('flex');
@@ -473,7 +450,6 @@ const VAULT_CONFIG = {
       showToast('Bloco VAULT_CONFIG copiado!');
     }
 
-    // ================= AUTENTICAÇÃO =================
     async function handleLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('loginPassword').value;
@@ -487,11 +463,9 @@ const VAULT_CONFIG = {
       }
 
       let unlocked = null;
-      // Tenta descriptografar como Admin primeiro
       if (VAULT_CONFIG.adminBlob) {
         try { unlocked = await decryptPayload(VAULT_CONFIG.adminBlob, pass); } catch {}
       }
-      // Se não for Admin, tenta como Analista
       if (!unlocked && VAULT_CONFIG.analystBlob) {
         try { unlocked = await decryptPayload(VAULT_CONFIG.analystBlob, pass); } catch {}
       }
@@ -527,7 +501,6 @@ const VAULT_CONFIG = {
       document.getElementById('loginScreen').classList.remove('hidden');
     }
 
-    // ================= SINCRONIZAÇÃO GITHUB PRIVADO =================
     async function ghGetFile(path) {
       const res = await fetch(`https://api.github.com/repos/${VAULT_CONFIG.owner}/${VAULT_CONFIG.repo}/contents/${path}?t=${Date.now()}`, {
         headers: {
@@ -601,7 +574,6 @@ const VAULT_CONFIG = {
         kbConfig.analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     }
 
-    // ================= ARTIGOS =================
     function renderArticles() {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cat = document.getElementById('categoryFilter').value;
@@ -786,7 +758,6 @@ const VAULT_CONFIG = {
       setTimeout(() => { document.getElementById('copyBtn').textContent = '📋 Copiar Solução'; }, 2000);
     }
 
-    // ================= PARAMETRIZAÇÕES (ADMIN) =================
     function openParamsModal() {
       if (session.role !== 'admin') return;
       renderParamsLists();
