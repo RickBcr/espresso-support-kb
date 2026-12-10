@@ -108,16 +108,8 @@
 
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative z-10">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md">
-          <svg class="w-8 h-9" viewBox="0 0 64 76" fill="none">
-            <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
-            <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
-            <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
-            <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
-            <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
-            <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
-            <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
-          </svg>
+        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md overflow-hidden p-2">
+          <img src="./logo-espresso.png" alt="Espresso" class="w-full h-full object-contain" />
         </div>
         <h1 class="text-2xl font-extrabold text-brand">Base de Conhecimento</h1>
         <p class="text-xs text-gray-500 mt-1">Espresso • Sankhya Despesas • Sankhya Benefícios</p>
@@ -214,10 +206,12 @@
       </svg>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 relative z-10">
-        <!-- Linha Superior: Logo Oficial Dinâmico + Ações -->
+        <!-- Linha Superior: Imagem Oficial do Produto + Ações -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div id="brandIdentityBox" class="flex items-center gap-3.5 animate-brand-in">
-            <div id="brandLogoSlot" class="w-12 h-12 rounded-2xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0 shadow-sm"></div>
+            <div id="brandLogoSlot" class="h-12 px-3 rounded-2xl bg-white border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+              <img id="brandLogoImg" src="./logo-espresso.png" alt="Logo do Produto" class="h-8 w-auto object-contain" />
+            </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white">Espresso</span>
@@ -245,7 +239,7 @@
           </div>
         </div>
 
-        <!-- Barra de Abas de Produto com Logos Oficiais e Indicador Deslizante -->
+        <!-- Barra de Abas de Produto com Imagens Reais e Indicador Deslizante -->
         <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between flex-wrap gap-3">
           <div id="productTabsContainer" class="relative inline-flex items-center bg-black/25 p-1 rounded-2xl border border-white/15 overflow-x-auto max-w-full">
             <!-- Pílula deslizante animada -->
@@ -253,34 +247,25 @@
 
             <!-- Aba 1: Espresso -->
             <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <svg class="w-4 h-5 shrink-0" viewBox="0 0 64 76" fill="none">
-                <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="currentColor"/>
-                <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="currentColor"/>
-                <path d="M14 23H50L48 33H16L14 23Z" fill="currentColor"/>
-                <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="none" stroke="currentColor" stroke-width="4"/>
-                <ellipse cx="32" cy="44.5" rx="6" ry="8" transform="rotate(28 32 44.5)" fill="currentColor"/>
-                <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="currentColor"/>
-              </svg>
+              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+                <img src="./logo-espresso.png" alt="Espresso" class="w-full h-full object-contain" />
+              </span>
               <span>Espresso</span>
             </button>
 
             <!-- Aba 2: Sankhya Despesas -->
             <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" fill="none">
-                <path d="M27.5 6.5C16.2 7.2 7.5 16.4 7.5 27.8C7.5 31.3 8.4 34.6 10 37.5L21.5 26V16.5L29.5 8.5C28.9 7.8 28.2 7.1 27.5 6.5Z" fill="currentColor"/>
-                <path d="M38 10.5L26.5 22V31.5L18.5 39.5C19.1 40.2 19.8 40.9 20.5 41.5C31.8 40.8 40.5 31.6 40.5 20.2C40.5 16.7 39.6 13.4 38 10.5Z" fill="currentColor"/>
-                <path d="M33.5 7.5L24.5 16.5V27.5L13.5 38.5L16.5 41.5L28.5 29.5V18.5L36.5 10.5L33.5 7.5Z" fill="currentColor"/>
-              </svg>
+              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+                <img src="./logo-sankhya-despesas.png" alt="Sankhya Despesas" class="w-full h-full object-contain" />
+              </span>
               <span>Sankhya Despesas</span>
             </button>
 
             <!-- Aba 3: Sankhya Benefícios -->
             <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" fill="none">
-                <path d="M27.5 6.5C16.2 7.2 7.5 16.4 7.5 27.8C7.5 31.3 8.4 34.6 10 37.5L21.5 26V16.5L29.5 8.5C28.9 7.8 28.2 7.1 27.5 6.5Z" fill="currentColor"/>
-                <path d="M38 10.5L26.5 22V31.5L18.5 39.5C19.1 40.2 19.8 40.9 20.5 41.5C31.8 40.8 40.5 31.6 40.5 20.2C40.5 16.7 39.6 13.4 38 10.5Z" fill="currentColor"/>
-                <path d="M33.5 7.5L24.5 16.5V27.5L13.5 38.5L16.5 41.5L28.5 29.5V18.5L36.5 10.5L33.5 7.5Z" fill="currentColor"/>
-              </svg>
+              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+                <img src="./logo-sankhya-beneficios.png" alt="Sankhya Benefícios" class="w-full h-full object-contain" />
+              </span>
               <span>Sankhya Benefícios</span>
             </button>
           </div>
@@ -469,18 +454,7 @@
   </div>
 
   <script>
-    // SVG Oficial do Símbolo Sankhya (Folha / S duplo em verde claro #74D67B)
-    const SANKHYA_MARK_SVG = `
-      <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
-        <!-- Parte esquerda da folha Sankhya -->
-        <path d="M27.5 6.5C16.2 7.2 7.5 16.4 7.5 27.8C7.5 31.3 8.4 34.6 10 37.5L21.5 26V16.5L29.5 8.5C28.9 7.8 28.2 7.1 27.5 6.5Z" fill="#74D67B"/>
-        <!-- Parte direita da folha Sankhya -->
-        <path d="M38 10.5L26.5 22V31.5L18.5 39.5C19.1 40.2 19.8 40.9 20.5 41.5C31.8 40.8 40.5 31.6 40.5 20.2C40.5 16.7 39.6 13.4 38 10.5Z" fill="#74D67B"/>
-        <!-- Traço diagonal central do S -->
-        <path d="M33.5 7.5L24.5 16.5V27.5L13.5 38.5L16.5 41.5L28.5 29.5V18.5L36.5 10.5L33.5 7.5Z" fill="#74D67B"/>
-      </svg>`;
-
-    // ================= TEMAS E LOGOS OFICIAIS DOS 3 PRODUTOS =================
+    // ================= TEMAS E IMAGENS OFICIAIS DOS 3 PRODUTOS =================
     const PRODUCTS = {
       espresso: {
         id: 'espresso',
@@ -488,6 +462,7 @@
         subSignature: '',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Gestão de Despesas Corporativas',
+        logoSrc: './logo-espresso.png',
         theme: {
           primary: '#360072',
           dark: '#25004F',
@@ -497,17 +472,7 @@
           bg: '#F7F6FA',
           soft: '#F3E8FF',
           border: '#E9D5FF'
-        },
-        logoSvg: `
-          <svg class="w-7 h-8" viewBox="0 0 64 76" fill="none">
-            <path d="M16 10C16 7.79086 17.7909 6 20 6H44C46.2091 6 48 7.79086 48 10V13H16V10Z" fill="white"/>
-            <path d="M11 16C11 14.3431 12.3431 13 14 13H50C51.6569 13 53 14.3431 53 16L55 21H9L11 16Z" fill="white"/>
-            <path d="M14 23H50L48 33H16L14 23Z" fill="white"/>
-            <path d="M13 35H51L48.5 54H15.5L13 35Z" fill="#360072" stroke="white" stroke-width="2.5"/>
-            <ellipse cx="32" cy="44.5" rx="6.5" ry="8.5" transform="rotate(28 32 44.5)" fill="white"/>
-            <path d="M35.5 38.5C32 41.5 32 47.5 28.5 50.5" stroke="#360072" stroke-width="2" stroke-linecap="round"/>
-            <path d="M17.5 56H46.5L44.5 68C44.2 69.7 42.7 71 41 71H23C21.3 71 19.8 69.7 19.5 68L17.5 56Z" fill="white"/>
-          </svg>`
+        }
       },
       sankhya_despesas: {
         id: 'sankhya_despesas',
@@ -515,17 +480,17 @@
         subSignature: 'by Espresso',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Prestação de Contas & Reembolsos no ERP',
+        logoSrc: './logo-sankhya-despesas.png',
         theme: {
-          primary: '#037352',     // Verde exato da imagem enviada
+          primary: '#037352',
           dark: '#02543C',
-          accent: '#74D67B',      // Verde-claro oficial do ícone Sankhya
+          accent: '#74D67B',
           accentHover: '#5EC465',
           accentText: '#023B2A',
           bg: '#F2F9F6',
           soft: '#E1F4EC',
           border: '#BCE4D4'
-        },
-        logoSvg: SANKHYA_MARK_SVG
+        }
       },
       sankhya_beneficios: {
         id: 'sankhya_beneficios',
@@ -533,17 +498,17 @@
         subSignature: 'by Espresso',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Cartão Multibenefícios & Gestão de Vales',
+        logoSrc: './logo-sankhya-beneficios.png',
         theme: {
-          primary: '#037352',     // Mesmo verde institucional Sankhya
+          primary: '#037352',
           dark: '#02543C',
-          accent: '#74D67B',      // Mesmo verde-claro oficial do ícone Sankhya
+          accent: '#74D67B',
           accentHover: '#5EC465',
           accentText: '#023B2A',
           bg: '#F2F9F6',
           soft: '#E1F4EC',
           border: '#BCE4D4'
-        },
-        logoSvg: SANKHYA_MARK_SVG
+        }
       }
     };
 
@@ -589,7 +554,10 @@
       void identityBox.offsetWidth;
       identityBox.classList.add('animate-brand-in');
 
-      document.getElementById('brandLogoSlot').innerHTML = prod.logoSvg;
+      const logoImg = document.getElementById('brandLogoImg');
+      logoImg.src = prod.logoSrc;
+      logoImg.alt = prod.name;
+
       document.getElementById('brandTitle').textContent = prod.name;
 
       const subSig = document.getElementById('brandSubSignature');
