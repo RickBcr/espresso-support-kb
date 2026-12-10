@@ -108,8 +108,8 @@
 
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative z-10">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md overflow-hidden p-2">
-          <img src="./logo-espresso.png" alt="Espresso" class="w-full h-full object-contain" />
+        <div class="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center mb-3 shadow-md overflow-hidden p-2.5">
+          <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
         </div>
         <h1 class="text-2xl font-extrabold text-brand">Base de Conhecimento</h1>
         <p class="text-xs text-gray-500 mt-1">Espresso • Sankhya Despesas • Sankhya Benefícios</p>
@@ -209,8 +209,9 @@
         <!-- Linha Superior: Imagem Oficial do Produto + Ações -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div id="brandIdentityBox" class="flex items-center gap-3.5 animate-brand-in">
-            <div id="brandLogoSlot" class="h-12 px-3 rounded-2xl bg-white border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
-              <img id="brandLogoImg" src="./logo-espresso.png" alt="Logo do Produto" class="h-8 w-auto object-contain" />
+            <!-- Container do Logo com contraste dinâmico por produto -->
+            <div id="brandLogoSlot" class="h-12 px-3 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm theme-transition">
+              <img id="brandLogoImg" src="./logo-espresso.png?v=3" alt="Logo do Produto" class="h-8 w-auto object-contain" />
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
@@ -239,32 +240,32 @@
           </div>
         </div>
 
-        <!-- Barra de Abas de Produto com Imagens Reais e Indicador Deslizante -->
+        <!-- Barra de Abas de Produto com Imagens Reais e Contraste Corrigido -->
         <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between flex-wrap gap-3">
           <div id="productTabsContainer" class="relative inline-flex items-center bg-black/25 p-1 rounded-2xl border border-white/15 overflow-x-auto max-w-full">
             <!-- Pílula deslizante animada -->
             <div id="tabSlider" class="tab-pill-indicator absolute top-1 bottom-1 left-1 rounded-xl bg-accent shadow-sm pointer-events-none"></div>
 
-            <!-- Aba 1: Espresso -->
+            <!-- Aba 1: Espresso (logo branco sobre caixinha roxa #360072 para visibilidade total) -->
             <button type="button" data-product="espresso" onclick="switchProduct('espresso')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
-              <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
-                <img src="./logo-espresso.png" alt="Espresso" class="w-full h-full object-contain" />
+              <span class="w-5 h-5 rounded-md bg-[#360072] flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
+                <img src="./logo-espresso.png?v=3" alt="Espresso" class="w-full h-full object-contain" />
               </span>
               <span>Espresso</span>
             </button>
 
-            <!-- Aba 2: Sankhya Despesas -->
+            <!-- Aba 2: Sankhya Despesas (logo verde sobre caixinha branca) -->
             <button type="button" data-product="sankhya_despesas" onclick="switchProduct('sankhya_despesas')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
               <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
-                <img src="./logo-sankhya-despesas.png" alt="Sankhya Despesas" class="w-full h-full object-contain" />
+                <img src="./logo-sankhya-despesas.png?v=3" alt="Sankhya Despesas" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Despesas</span>
             </button>
 
-            <!-- Aba 3: Sankhya Benefícios -->
+            <!-- Aba 3: Sankhya Benefícios (logo verde sobre caixinha branca) -->
             <button type="button" data-product="sankhya_beneficios" onclick="switchProduct('sankhya_beneficios')" class="product-tab relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 whitespace-nowrap cursor-pointer">
               <span class="w-5 h-5 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 shadow-2xs">
-                <img src="./logo-sankhya-beneficios.png" alt="Sankhya Benefícios" class="w-full h-full object-contain" />
+                <img src="./logo-sankhya-beneficios.png?v=3" alt="Sankhya Benefícios" class="w-full h-full object-contain" />
               </span>
               <span>Sankhya Benefícios</span>
             </button>
@@ -301,7 +302,7 @@
     </main>
   </div>
 
-  <!-- MODAL: CRIAR / EDITAR ARTIGO -->
+  <!-- MODAL: CRIAR / EDITAR ARTIGO (COM SELETOR DE PRODUTO) -->
   <div id="articleModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="bg-brand theme-transition text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
@@ -315,9 +316,19 @@
       <form onsubmit="saveArticle(event)" class="p-6 space-y-4">
         <input type="hidden" id="editArticleId" />
 
-        <div>
-          <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Título *</label>
-          <input type="text" id="artTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Título *</label>
+            <input type="text" id="artTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Produto *</label>
+            <select id="artProduct" onchange="document.getElementById('modalProductLabel').textContent = PRODUCTS[this.value].name" required class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 bg-white">
+              <option value="espresso">Espresso</option>
+              <option value="sankhya_despesas">Sankhya Despesas</option>
+              <option value="sankhya_beneficios">Sankhya Benefícios</option>
+            </select>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -462,7 +473,8 @@
         subSignature: '',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Gestão de Despesas Corporativas',
-        logoSrc: './logo-espresso.png',
+        logoSrc: './logo-espresso.png?v=3',
+        logoBoxBg: 'bg-white/15', // Fundo escuro translúcido para destacar o logo branco do Espresso
         theme: {
           primary: '#360072',
           dark: '#25004F',
@@ -480,7 +492,8 @@
         subSignature: 'by Espresso',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Prestação de Contas & Reembolsos no ERP',
-        logoSrc: './logo-sankhya-despesas.png',
+        logoSrc: './logo-sankhya-despesas.png?v=3',
+        logoBoxBg: 'bg-white', // Fundo branco para destacar o ícone verde da Sankhya
         theme: {
           primary: '#037352',
           dark: '#02543C',
@@ -498,7 +511,8 @@
         subSignature: 'by Espresso',
         badge: 'Suporte',
         subtitle: 'Base de Conhecimento • Cartão Multibenefícios & Gestão de Vales',
-        logoSrc: './logo-sankhya-beneficios.png',
+        logoSrc: './logo-sankhya-beneficios.png?v=3',
+        logoBoxBg: 'bg-white', // Fundo branco para destacar o ícone verde da Sankhya
         theme: {
           primary: '#037352',
           dark: '#02543C',
@@ -553,6 +567,9 @@
       identityBox.classList.remove('animate-brand-in');
       void identityBox.offsetWidth;
       identityBox.classList.add('animate-brand-in');
+
+      const logoSlot = document.getElementById('brandLogoSlot');
+      logoSlot.className = `h-12 px-3 rounded-2xl ${prod.logoBoxBg} border border-white/25 flex items-center justify-center shrink-0 shadow-sm theme-transition`;
 
       const logoImg = document.getElementById('brandLogoImg');
       logoImg.src = prod.logoSrc;
@@ -877,13 +894,15 @@
 
     function openArticleModal(id = null) {
       populateDynamicSelects();
-      document.getElementById('modalProductLabel').textContent = PRODUCTS[currentProduct].name;
 
       if (id) {
         const art = articles.find(a => a.id === id);
         if (!art) return;
+        const targetProduct = art.product || currentProduct;
         document.getElementById('modalTitle').textContent = 'Editar Artigo';
         document.getElementById('editArticleId').value = art.id;
+        document.getElementById('artProduct').value = targetProduct;
+        document.getElementById('modalProductLabel').textContent = PRODUCTS[targetProduct].name;
         document.getElementById('artTitle').value = art.title;
         document.getElementById('artCategory').value = art.category;
         document.getElementById('artScope').value = art.scope;
@@ -894,6 +913,8 @@
       } else {
         document.getElementById('modalTitle').textContent = 'Novo Artigo';
         document.getElementById('editArticleId').value = '';
+        document.getElementById('artProduct').value = currentProduct;
+        document.getElementById('modalProductLabel').textContent = PRODUCTS[currentProduct].name;
         document.getElementById('artTitle').value = '';
         document.getElementById('artSymptom').value = '';
         document.getElementById('artSolution').value = '';
@@ -916,11 +937,11 @@
       btn.textContent = 'Salvando...';
 
       const id = document.getElementById('editArticleId').value;
-      const existing = id ? articles.find(a => a.id === id) : null;
+      const chosenProduct = document.getElementById('artProduct').value;
 
       const entry = {
         id: id || 'art_' + Date.now(),
-        product: existing ? (existing.product || currentProduct) : currentProduct,
+        product: chosenProduct,
         title: document.getElementById('artTitle').value.trim(),
         category: document.getElementById('artCategory').value,
         scope: document.getElementById('artScope').value,
@@ -935,8 +956,14 @@
       try {
         articlesSha = await ghPutFile('artigos.json', updated, articlesSha, `[${PRODUCTS[entry.product].name}] ${entry.title}`);
         articles = updated;
-        renderArticles(false);
         closeArticleModal();
+
+        // Se o usuário escolheu outro produto no formulário, muda suavemente para a aba dele
+        if (chosenProduct !== currentProduct) {
+          switchProduct(chosenProduct, true);
+        } else {
+          renderArticles(false);
+        }
         showToast(`Artigo salvo em ${PRODUCTS[entry.product].name}!`);
       } catch (err) {
         showToast(err.message);
