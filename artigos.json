@@ -1,0 +1,15 @@
+[
+  {
+    "id": "art_1796908407362",
+    "title": "teste",
+    "category": "Bug / Troubleshooting",
+    "scope": "Pontual",
+    "author": "teste",
+    "tags": [
+      "teste"
+    ],
+    "symptom": "teste",
+    "solution": "teste",
+    "updatedAt": "10/12/2026"
+  }
+]
